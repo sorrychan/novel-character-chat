@@ -1,0 +1,50 @@
+"""LLM 공통 인터페이스.
+
+구현이 Anthropic 하나뿐인데도 인터페이스를 두는 이유는 두 가지다.
+1. API 키와 비용 없이 테스트하려고(FakeProvider).
+2. 나중에 다른 회사 모델을 붙일 때 추출·대화·평가 코드를 건드리지 않으려고.
+"""
+from abc import ABC, abstractmethod
+from typing import Literal
+
+from pydantic import BaseModel
+
+
+class Message(BaseModel):
+    """대화 한 턴. system 프롬프트는 대화의 일부가 아니라 설정이라서 여기에 넣지 않고 따로 넘긴다."""
+
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class LLMResponse(BaseModel):
+    """호출 한 번의 결과.
+
+    텍스트만 돌려주지 않는 이유: 비용(토큰)과 응답 시간이 평가 비교표에 들어가므로
+    호출하는 쪽이 따로 재지 않아도 되게 응답에 함께 담는다.
+    """
+
+    text: str
+    model: str
+    input_tokens: int
+    output_tokens: int
+    elapsed_sec: float
+
+
+class Provider(ABC):
+    """LLM 회사 하나에 대한 연결. 모델은 호출할 때마다 고른다.
+
+    모델을 생성자가 아니라 generate의 인자로 받는 이유: 같은 연결로
+    작은 모델·큰 모델·채점 모델을 번갈아 부르기 때문이다.
+    """
+
+    @abstractmethod
+    def generate(
+        self,
+        *,
+        model: str,
+        system: str,
+        messages: list[Message],
+        max_tokens: int,
+    ) -> LLMResponse:
+        """응답 전체를 한 번에 받는다."""
