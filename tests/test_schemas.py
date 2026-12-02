@@ -38,7 +38,7 @@ def test_valid_result_is_accepted() -> None:
 
 def test_fact_without_evidence_is_rejected() -> None:
     """근거 없는 서술을 받아 주면 '지어낸 내용 걸러내기'가 성립하지 않는다."""
-    broken = {"world": [{"text": "1930년대 강원도 산골", "basis": "추론", "evidence": []}]}
+    broken = {"world": [{"text": "마름과 소작인이 있는 산골", "basis": "사실", "evidence": []}]}
 
     with pytest.raises(ValidationError):
         ExtractionResult.model_validate(broken)
