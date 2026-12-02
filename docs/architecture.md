@@ -101,12 +101,13 @@ classDiagram
         list~Fact~ appearance
         list~Fact~ personality
         list~Fact~ speech_style
+        list~Fact~ inner_feelings
         list~Evidence~ speech_examples
         list~Relationship~ relationships
     }
     class Fact {
         str text
-        basis: 명시 | 추론
+        basis: 사실 | 화자의 판단 | 추론
         list~Evidence~ evidence
     }
     class Evidence {
