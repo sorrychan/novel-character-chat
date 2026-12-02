@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "만료 저작물 소설에서 캐릭터를 추출해 챗봇으로 만들고 평가한다"
 requires-python = ">=3.11"
 dependencies = [
+    "anthropic>=2.16.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
 ]
@@ -16,3 +17,8 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+# live 표시가 붙은 테스트는 실제 API를 불러 비용이 든다. 그냥 `uv run pytest`를 치면 빠지게 한다.
+markers = ["live: 실제 Anthropic API를 부른다(비용 발생)"]
+addopts = "-m 'not live'"
