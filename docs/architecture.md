@@ -3,14 +3,15 @@
 지금 어디까지 만들었고 데이터가 어떻게 흐르는지 한눈에 보는 문서다. 단계가 끝날 때마다 고친다.
 아직 만들지 않은 부분은 "예정"이라고 적는다.
 
-마지막 갱신: 2026-12-02 (Provider까지)
+마지막 갱신: 2026-12-02 (추출 스키마까지)
 
 ## 전체 흐름
 
 ```mermaid
 flowchart TD
     subgraph 원문["원문 준비 (완료)"]
-        RAW["data/raw/<br/>동백꽃, 홈즈 원문"] --> SPLIT["문단 정리<br/>split_sherlock.py<br/>(동백꽃 정리는 예정)"]
+        RAW["data/raw/<br/>동백꽃, 홈즈 원문"] --> SPLIT["문단 정리<br/>split_sherlock.py<br/>clean_dongbaekkot.py"]
+        ANN["data/annotations/<br/>동백꽃 잘린 줄 100곳의<br/>붙임·띄움 판단"] --> SPLIT
         SPLIT --> PARAS["data/processed/<br/>문단 한 줄씩"]
         PARAS --> CHUNK["chunking.py"]
         CHUNK --> EC["추출용 청크<br/>1,500단어, 겹침 없음"]
@@ -19,7 +20,7 @@ flowchart TD
 
     subgraph 추출["메타 정보 추출 (예정, 12/2)"]
         EC --> EXT["청크마다 LLM 호출"]
-        EXT --> VAL["Pydantic 검증"]
+        EXT --> VAL["Pydantic 검증<br/>schemas.py (완료)"]
         VAL --> MERGE["청크 결과 병합"]
         MERGE --> CJ["characters.json"]
     end
@@ -89,6 +90,47 @@ classDiagram
     class FakeProvider {
         list calls
     }
+    class ExtractionResult {
+        list~Character~ characters
+        list~Fact~ world
+        list~Event~ events
+    }
+    class Character {
+        str name
+        list~str~ aliases
+        list~Fact~ appearance
+        list~Fact~ personality
+        list~Fact~ speech_style
+        list~Evidence~ speech_examples
+        list~Relationship~ relationships
+    }
+    class Fact {
+        str text
+        basis: 명시 | 추론
+        list~Evidence~ evidence
+    }
+    class Evidence {
+        str quote
+        int para
+    }
+    class Event {
+        str summary
+        list~str~ participants
+        list~Evidence~ evidence
+    }
+    class Relationship {
+        str target
+        Fact description
+    }
+    ExtractionResult *-- Character
+    ExtractionResult *-- Fact
+    ExtractionResult *-- Event
+    Character *-- Fact
+    Character *-- Relationship
+    Relationship *-- Fact
+    Fact *-- Evidence
+    Event *-- Evidence
+    Evidence ..> Chunk : 문단 번호로 원문을 가리킨다
     Provider <|-- AnthropicProvider
     Provider <|-- FakeProvider
     Provider ..> Message : 받는다
