@@ -1,0 +1,190 @@
+{
+  "note": "임베딩 모델을 고르기 위한 작은 확인용 질문. 정답 문단 번호는 data/processed의 정리된 원문에서 직접 찾아 확인했다(0부터). 평가용 질문 세트가 아니다.",
+  "items": [
+    {
+      "id": "dong-1",
+      "group": "동백꽃(한국어 질문)",
+      "corpus": "dongbaekkot",
+      "file": "01_dongbaekkot",
+      "gold_paras": [
+        14
+      ],
+      "question": "점순이가 '나'에게 건넨 것은 무엇인가?"
+    },
+    {
+      "id": "dong-2",
+      "group": "동백꽃(한국어 질문)",
+      "corpus": "dongbaekkot",
+      "file": "01_dongbaekkot",
+      "gold_paras": [
+        50
+      ],
+      "question": "쌈닭에게 고추장을 먹이면 어떻게 된다고 하나?"
+    },
+    {
+      "id": "dong-3",
+      "group": "동백꽃(한국어 질문)",
+      "corpus": "dongbaekkot",
+      "file": "01_dongbaekkot",
+      "gold_paras": [
+        27
+      ],
+      "question": "'나'의 집은 왜 점순네에게 굽실거리나?"
+    },
+    {
+      "id": "dong-4",
+      "group": "동백꽃(한국어 질문)",
+      "corpus": "dongbaekkot",
+      "file": "01_dongbaekkot",
+      "gold_paras": [
+        24
+      ],
+      "question": "동리 어른이 시집가라고 하자 점순이는 뭐라고 대답했나?"
+    },
+    {
+      "id": "dong-5",
+      "group": "동백꽃(한국어 질문)",
+      "corpus": "dongbaekkot",
+      "file": "01_dongbaekkot",
+      "gold_paras": [
+        64
+      ],
+      "question": "점순이가 호드기를 불고 있던 곳은 어디인가?"
+    },
+    {
+      "id": "dong-6",
+      "group": "동백꽃(한국어 질문)",
+      "corpus": "dongbaekkot",
+      "file": "01_dongbaekkot",
+      "gold_paras": [
+        86,
+        87
+      ],
+      "question": "점순이의 어머니는 왜 역정을 냈나?"
+    },
+    {
+      "id": "holmes-1-en",
+      "group": "홈즈(영어 질문)",
+      "corpus": "sherlock",
+      "file": "01_scandal_in_bohemia",
+      "gold_paras": [
+        1
+      ],
+      "question": "Which woman does Sherlock Holmes always call 'the woman'?"
+    },
+    {
+      "id": "holmes-1-ko",
+      "group": "홈즈(한국어 질문)",
+      "corpus": "sherlock",
+      "file": "01_scandal_in_bohemia",
+      "gold_paras": [
+        1
+      ],
+      "question": "셜록 홈즈가 언제나 '그 여인'이라고 부르는 사람은 누구인가?"
+    },
+    {
+      "id": "holmes-2-en",
+      "group": "홈즈(영어 질문)",
+      "corpus": "sherlock",
+      "file": "02_red_headed_league",
+      "gold_paras": [
+        14
+      ],
+      "question": "What did Holmes deduce about Jabez Wilson just by looking at him?"
+    },
+    {
+      "id": "holmes-2-ko",
+      "group": "홈즈(한국어 질문)",
+      "corpus": "sherlock",
+      "file": "02_red_headed_league",
+      "gold_paras": [
+        14
+      ],
+      "question": "홈즈는 자베즈 윌슨을 보기만 하고 무엇을 알아냈나?"
+    },
+    {
+      "id": "holmes-3-en",
+      "group": "홈즈(영어 질문)",
+      "corpus": "sherlock",
+      "file": "08_speckled_band",
+      "gold_paras": [
+        244
+      ],
+      "question": "What kind of snake was the speckled band?"
+    },
+    {
+      "id": "holmes-3-ko",
+      "group": "홈즈(한국어 질문)",
+      "corpus": "sherlock",
+      "file": "08_speckled_band",
+      "gold_paras": [
+        244
+      ],
+      "question": "얼룩 끈의 정체는 어떤 뱀이었나?"
+    },
+    {
+      "id": "holmes-4-en",
+      "group": "홈즈(영어 질문)",
+      "corpus": "sherlock",
+      "file": "07_blue_carbuncle",
+      "gold_paras": [
+        50
+      ],
+      "question": "Where was the blue carbuncle found?"
+    },
+    {
+      "id": "holmes-4-ko",
+      "group": "홈즈(한국어 질문)",
+      "corpus": "sherlock",
+      "file": "07_blue_carbuncle",
+      "gold_paras": [
+        50
+      ],
+      "question": "푸른 카벙클은 어디에서 발견되었나?"
+    },
+    {
+      "id": "holmes-5-en",
+      "group": "홈즈(영어 질문)",
+      "corpus": "sherlock",
+      "file": "05_five_orange_pips",
+      "gold_paras": [
+        129,
+        132
+      ],
+      "question": "What do the letters K. K. K. stand for?"
+    },
+    {
+      "id": "holmes-5-ko",
+      "group": "홈즈(한국어 질문)",
+      "corpus": "sherlock",
+      "file": "05_five_orange_pips",
+      "gold_paras": [
+        129,
+        132
+      ],
+      "question": "K. K. K.라는 글자는 무엇을 뜻하나?"
+    },
+    {
+      "id": "holmes-6-en",
+      "group": "홈즈(영어 질문)",
+      "corpus": "sherlock",
+      "file": "06_man_with_the_twisted_lip",
+      "gold_paras": [
+        195,
+        196
+      ],
+      "question": "Who was the beggar Hugh Boone in reality?"
+    },
+    {
+      "id": "holmes-6-ko",
+      "group": "홈즈(한국어 질문)",
+      "corpus": "sherlock",
+      "file": "06_man_with_the_twisted_lip",
+      "gold_paras": [
+        195,
+        196
+      ],
+      "question": "거지 휴 분의 진짜 정체는 누구였나?"
+    }
+  ]
+}
