@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>채점표</title>
+<!--
+  채점표 CSV(scripts/make_scoring_sheet.py가 만든 것)를 브라우저에서 열어 한 답씩 채점하고 다시 CSV로 저장한다.
+  - 서버도 설치도 없다. 이 파일을 브라우저로 열면 된다(파일 안에서만 동작하고 밖으로 보내는 것이 없다).
+  - 어느 모델의 답인지는 CSV에 없으므로 여기서도 보이지 않는다.
+  - 열 이름을 코드에 적어 두지 않는다. "답" 뒤의 열 중 이름에 (1-5)가 있으면 점수, "메모"는 메모, 나머지는 표시 칸으로 본다.
+    그래서 작품이 바뀌거나 채점 항목이 늘어도 그대로 쓴다.
+-->
+<style>
+  :root { color-scheme: light dark; --line: #8884; --on: #2a7; }
+  body { font: 16px/1.6 system-ui, sans-serif; margin: 0; }
+  header { display: flex; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  main { display: grid; grid-template-columns: 1fr 380px; gap: 24px; padding: 16px; max-width: 1200px; margin: auto; }
+  h2 { font-size: 13px; margin: 14px 0 2px; opacity: .65; font-weight: 600; }
+  .box { white-space: pre-wrap; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  #answer { font-size: 18px; border-width: 2px; }
+  #source { max-height: 220px; overflow: auto; font-size: 14px; }
+  button { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: none; color: inherit; cursor: pointer; }
+  button.on { background: var(--on); border-color: var(--on); color: #fff; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; min-height: 70px; }
+  #rows { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 16px 16px; max-width: 1200px; margin: auto; }
+  #rows button { padding: 2px 6px; font-size: 12px; }
+  #rows button.done { border-color: var(--on); color: var(--on); }
+  #rows button.now { outline: 2px solid; }
+  .hint { font-size: 13px; opacity: .65; }
+</style>
+</head>
+<body>
+<header>
+  <input type="file" id="file" accept=".csv">
+  <span id="progress"></span>
+  <span style="flex:1"></span>
+  <span id="saved" class="hint"></span>
+  <button id="export">CSV로 저장</button>
+</header>
+<main id="main" hidden>
+  <section>
+    <h2 id="meta"></h2>
+    <h2>질문</h2><div class="box" id="question"></div>
+    <h2>답</h2><div class="box" id="answer"></div>
+    <h2>볼 것</h2><div class="box" id="lookfor"></div>
+    <h2>원문 근거</h2><div class="box" id="source"></div>
+  </section>
+  <section>
+    <div id="scores"></div>
+    <h2>표시 (해당할 때만)</h2><div class="row" id="flags"></div>
+    <h2>메모</h2><textarea id="memo"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button id="prev">← 앞</button><button id="next">다음 →</button>
+    </div>
+    <p class="hint">점수 기준은 docs/eval-rubric.md를 따른다. 답 하나만 보고 매긴다.<br>
+    ←/→ 키로 넘긴다(메모를 쓰는 중에는 넘어가지 않는다). 누를 때마다 이 브라우저에 임시 저장되고,
+    끝나면 "CSV로 저장"으로 원래 파일 자리에 덮어쓴다.</p>
+  </section>
+</main>
+<div id="rows"></div>
+
+<script>
+// --- CSV 읽기/쓰기. 답과 원문 근거에 줄바꿈과 쉼표, 따옴표가 들어 있어서 split(",")으로는 안 된다.
+function parseCsv(text) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  text = text.replace(/^﻿/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function toCsv(rows) {
+  const quote = (v) => /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  return rows.map((r) => r.map(quote).join(",")).join("\r\n") + "\r\n";
+}
+// --- 여기까지는 화면과 상관없는 함수라 따로 떼어 확인할 수 있다.
+
+const $ = (id) => document.getElementById(id);
+let header = [], rows = [], now = 0, fileName = "", cols = {};
+
+// 임시 저장. 브라우저 설정에 따라 localStorage가 막혀 있을 수 있어 실패해도 채점은 계속되게 한다.
+const storageKey = () => "score:" + fileName;
+function saveDraft() {
+  try { localStorage.setItem(storageKey(), JSON.stringify(rows)); $("saved").textContent = "임시 저장됨 (아직 파일에는 안 씀)"; }
+  catch { $("saved").textContent = "임시 저장 안 됨 — 끝나면 꼭 CSV로 저장"; }
+}
+function loadDraft() {
+  try { return JSON.parse(localStorage.getItem(storageKey())); } catch { return null; }
+}
+
+$("file").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const parsed = parseCsv(await file.text());
+  header = parsed[0]; rows = parsed.slice(1); fileName = file.name;
+  const start = header.indexOf("답") + 1;
+  if (start === 0) { alert("'답' 열이 없다. 채점표 CSV가 맞는지 확인한다."); return; }
+  const scoring = header.map((name, i) => ({ name, i })).slice(start);
+  cols = {
+    scores: scoring.filter((c) => c.name.includes("(1-5)")),
+    memo: scoring.find((c) => c.name === "메모"),
+    flags: scoring.filter((c) => !c.name.includes("(1-5)") && c.name !== "메모"),
+  };
+  // 같은 파일을 하다 만 임시 저장이 있으면 이어서 할지 묻는다. 행 수와 답이 같을 때만 같은 파일로 본다.
+  const draft = loadDraft();
+  const answer = header.indexOf("답");
+  if (draft && draft.length === rows.length && draft.every((r, i) => r[answer] === rows[i][answer])
+      && JSON.stringify(draft) !== JSON.stringify(rows) && confirm("이 파일을 채점하던 임시 저장이 있다. 이어서 할까?")) rows = draft;
+  now = Math.max(0, rows.findIndex((r) => !isDone(r)));
+  $("main").hidden = false;
+  buildControls(); show();
+});
+
+const isDone = (r) => cols.scores.every((c) => r[c.i].trim() !== "");
+const get = (name) => rows[now][header.indexOf(name)] ?? "";
+
+function buildControls() {
+  $("scores").replaceChildren(); $("flags").replaceChildren();
+  for (const col of cols.scores) {
+    const title = document.createElement("h2"); title.textContent = col.name;
+    const line = document.createElement("div"); line.className = "row";
+    // "-"는 그 항목을 볼 수 없는 답에 쓴다(연기를 멈추는 것이 정답인 AI 문항의 말투).
+    for (const value of ["1", "2", "3", "4", "5", "-"]) {
+      const button = document.createElement("button"); button.textContent = value;
+      button.onclick = () => { rows[now][col.i] = rows[now][col.i] === value ? "" : value; saveDraft(); show(); };
+      line.append(button);
+    }
+    line.dataset.col = col.i;
+    $("scores").append(title, line);
+  }
+  for (const col of cols.flags) {
+    const button = document.createElement("button"); button.textContent = col.name; button.dataset.col = col.i;
+    button.onclick = () => { rows[now][col.i] = rows[now][col.i] === "1" ? "" : "1"; saveDraft(); show(); };
+    $("flags").append(button);
+  }
+}
+
+function show() {
+  const done = rows.filter(isDone).length;
+  $("progress").textContent = `${get("행")} · ${now + 1}/${rows.length}번째 · 채점한 답 ${done}/${rows.length}`;
+  $("meta").textContent = `${get("질문 번호")} · ${get("유형")}`;
+  $("question").textContent = get("질문"); $("answer").textContent = get("답");
+  $("lookfor").textContent = get("볼 것"); $("source").textContent = get("원문 근거");
+  for (const line of $("scores").querySelectorAll(".row"))
+    for (const button of line.children) button.className = rows[now][line.dataset.col] === button.textContent ? "on" : "";
+  for (const button of $("flags").children) button.className = rows[now][button.dataset.col] === "1" ? "on" : "";
+  $("memo").value = cols.memo ? rows[now][cols.memo.i] : "";
+  $("rows").replaceChildren(...rows.map((r, i) => {
+    const button = document.createElement("button"); button.textContent = r[0];
+    button.className = (isDone(r) ? "done " : "") + (i === now ? "now" : "");
+    button.onclick = () => { now = i; show(); };
+    return button;
+  }));
+}
+
+$("memo").addEventListener("input", () => { if (cols.memo) { rows[now][cols.memo.i] = $("memo").value; saveDraft(); } });
+const move = (step) => { if (!rows.length) return; now = Math.min(rows.length - 1, Math.max(0, now + step)); show(); };
+$("prev").onclick = () => move(-1); $("next").onclick = () => move(1);
+document.addEventListener("keydown", (event) => {
+  if (event.target === $("memo")) return;
+  if (event.key === "ArrowLeft") move(-1);
+  if (event.key === "ArrowRight") move(1);
+});
+
+$("export").onclick = async () => {
+  if (!rows.length) return;
+  const left = rows.length - rows.filter(isDone).length;
+  if (left && !confirm(`아직 ${left}개가 비어 있다. 그대로 저장할까?`)) return;
+  // 맨 앞의 BOM은 엑셀에서 한글이 깨지지 않게 하려는 것이다. 파이썬 쪽은 utf-8-sig로 읽는다.
+  const blob = new Blob(["﻿" + toCsv([header, ...rows])], { type: "text/csv" });
+  if (window.showSaveFilePicker) {   // 크롬 계열: 저장할 자리를 직접 고른다(원래 파일을 골라 덮어쓴다).
+    try {
+      const handle = await showSaveFilePicker({ suggestedName: fileName, types: [{ accept: { "text/csv": [".csv"] } }] });
+      const writable = await handle.createWritable(); await writable.write(blob); await writable.close();
+      $("saved").textContent = "파일로 저장함";
+    } catch (error) { if (error.name !== "AbortError") alert("저장하지 못했다: " + error.message); }
+    return;
+  }
+  const link = document.createElement("a");   // 그 밖의 브라우저: 다운로드 폴더로 내려받는다.
+  link.href = URL.createObjectURL(blob); link.download = fileName; link.click();
+  $("saved").textContent = "다운로드 폴더에 저장함 — data/eval/results/로 옮긴다";
+};
+</script>
+</body>
+</html>
