@@ -3,7 +3,7 @@
 지금 어디까지 만들었고 데이터가 어떻게 흐르는지 한눈에 보는 문서다. 단계가 끝날 때마다 고친다.
 아직 만들지 않은 부분은 "예정"이라고 적는다.
 
-마지막 갱신: 2026-12-03 (원문 검색까지)
+마지막 갱신: 2026-12-03 (3단 메모리까지)
 
 ## 전체 흐름
 
@@ -25,14 +25,14 @@ flowchart TD
         MERGE --> CJ["characters.json"]
     end
 
-    subgraph 챗봇["캐릭터 챗봇 (페르소나·최근 대화·원문 검색 완료, 요약 예정)"]
+    subgraph 챗봇["캐릭터 챗봇 (페르소나 + 3단 메모리 완료, 스트리밍·API 예정)"]
         RC --> EMB["로컬 임베딩<br/>harrier-oss-v1-270m"]
         EMB --> RAG["원문 검색<br/>상위 3개 + 앞뒤 1문단"]
         CJ --> PERSONA["페르소나<br/>persona.py (코드로 조립)"]
         PERSONA --> ENGINE["대화 엔진"]
         RAG --> ENGINE
         RECENT["최근 대화"] --> ENGINE
-        SUMMARY["대화 요약"] --> ENGINE
+        SUMMARY["대화 요약<br/>밀려난 대화를 모아<br/>이전 요약에 합침"] --> ENGINE
     end
 
     subgraph 평가["평가 (예정, 12/4)"]

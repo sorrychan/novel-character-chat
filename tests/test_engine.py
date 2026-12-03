@@ -51,3 +51,53 @@ def test_retrieved_passage_is_appended_to_persona() -> None:
     assert system.startswith("너는 점순이다.")
     assert "'감자'로 찾은 대목" in system
     assert engine.last_passages[0].para_start == 3
+
+
+def summarizing_engine(provider: FakeProvider) -> ChatEngine:
+    # 최근 2번을 그대로 두고, 밀려난 대화를 1번씩 요약한다.
+    return ChatEngine(
+        provider, "chat-model", persona="p",
+        max_recent_turns=2, summary_model="summary-model", character_name="점순이", summary_batch=1,
+    )
+
+
+def test_old_turns_are_folded_into_summary_before_they_drop_out() -> None:
+    provider = FakeProvider(["답1", "답2", "답3", "상대는 서울에서 왔다고 했다.", "답4"])
+    engine = summarizing_engine(provider)
+
+    for i in range(1, 5):
+        engine.reply(f"말{i}")
+
+    summary_call, chat_call = provider.calls[3], provider.calls[4]
+    # 요약은 따로 정한 모델로, 가장 오래된 주고받기만 넣어서 한다.
+    assert summary_call["model"] == "summary-model"
+    request = summary_call["messages"][0].content
+    assert "상대: 말1" in request and "점순이: 답1" in request
+    assert "말2" not in request
+    # 그 뒤의 답변 호출에는 요약이 들어가고, 요약된 대화는 메시지에서 빠진다.
+    assert "상대는 서울에서 왔다고 했다." in chat_call["system"]
+    assert [m.content for m in chat_call["messages"]] == ["말2", "답2", "말3", "답3", "말4"]
+    assert len(engine.summary_responses) == 1
+
+
+def test_next_summary_is_built_on_the_previous_one() -> None:
+    provider = FakeProvider(["답1", "답2", "답3", "요약 하나", "답4", "요약 둘", "답5"])
+    engine = summarizing_engine(provider)
+
+    for i in range(1, 6):
+        engine.reply(f"말{i}")
+
+    second_request = provider.calls[5]["messages"][0].content
+    assert "요약 하나" in second_request and "상대: 말2" in second_request
+    assert engine.summary == "요약 둘"
+
+
+def test_no_summary_call_without_summary_model() -> None:
+    provider = FakeProvider([f"답{i}" for i in range(6)])
+    engine = ChatEngine(provider, "fake", persona="p", max_recent_turns=2)
+
+    for i in range(6):
+        engine.reply(f"말{i}")
+
+    assert len(provider.calls) == 6
+    assert engine.summary == ""
