@@ -69,7 +69,9 @@ class AnthropicProvider(Provider):
             model=message.model,
             input_tokens=message.usage.input_tokens,
             output_tokens=message.usage.output_tokens,
-            elapsed_sec=elapsed,
+            # 소수 둘째 자리(0.01초)까지만 남긴다. 호출 한 번이 1초 안팎에서 수십 초라
+            # 모델 간 속도 비교에는 충분하고, 그 아래 자리는 잴 때마다 달라지는 값이다.
+            elapsed_sec=round(elapsed, 2),
         )
         logger.info(
             "LLM 호출 model=%s 입력=%d 출력=%d 토큰 %.1f초",
