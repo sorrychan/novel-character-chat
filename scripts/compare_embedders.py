@@ -8,7 +8,7 @@ import json
 import time
 from pathlib import Path
 
-from charbot.extraction.chunking import RETRIEVAL, Chunk, chunk_paragraphs, load_paragraphs
+from charbot.extraction.chunking import RETRIEVAL, RETRIEVAL_KO, Chunk, chunk_paragraphs, load_paragraphs
 from charbot.retrieval.embedder import LocalEmbedder
 from charbot.retrieval.search import rank_by_similarity
 
@@ -26,13 +26,7 @@ CANDIDATES = [
     # BAAI/bge-m3도 기준선으로 비교했다(12/3). 가장 낮았고 파일이 2.27GB라 목록에서 뺐다. 결과는 docs/experiments.md에 있다.
 ]
 
-# 검색용 청크 설정. 영어는 chunking.py의 값 그대로다.
-# 한국어는 어절 수가 영어 단어 수보다 훨씬 적게 나와서(동백꽃 전체가 1,802어절) 임시로 100어절을 쓴다.
-# 청크 크기 실험은 모델을 고른 뒤에 따로 한다.
-CHUNKING = {
-    "sherlock": RETRIEVAL,
-    "dongbaekkot": {"target_words": 100, "overlap_paras": 1},
-}
+CHUNKING = {"sherlock": RETRIEVAL, "dongbaekkot": RETRIEVAL_KO}
 
 
 def load_chunks(corpus: str) -> list[Chunk]:
@@ -50,6 +44,15 @@ def first_hit_rank(order: list[int], chunks: list[Chunk], file: str, gold_paras:
         if c.source == file and any(c.para_start <= p <= c.para_end for p in gold_paras):
             return rank
     raise ValueError(f"{file}의 문단 {gold_paras}을 담은 청크가 없다")
+
+
+def describe(chunk: Chunk) -> dict:
+    return {
+        "source": chunk.source,
+        "paras": [chunk.para_start, chunk.para_end],
+        "words": chunk.word_count,
+        "text": chunk.text[:300],
+    }
 
 
 def main() -> None:
@@ -82,7 +85,17 @@ def main() -> None:
             order = rank_by_similarity(embedder.embed_query(item["question"]), vectors[item["corpus"]])
             rank = first_hit_rank(order, chunks, item["file"], item["gold_paras"])
             ranks.setdefault(item["group"], []).append(rank)
-            details.append({"id": item["id"], "rank": rank})
+            # 틀린 질문에서 무엇이 대신 올라왔는지 보려고 위쪽 청크와 정답 청크의 앞부분을 남긴다.
+            gold = chunks[order[rank - 1]]
+            details.append(
+                {
+                    "id": item["id"],
+                    "question": item["question"],
+                    "rank": rank,
+                    "gold": describe(gold),
+                    "top": [describe(chunks[i]) for i in order[:5]],
+                }
+            )
 
         print(f"  불러오기 {load_sec:.1f}초, 청크 임베딩 {embed_sec:.1f}초, 벡터 {vectors['sherlock'].shape[1]}차원")
         summary = {}
