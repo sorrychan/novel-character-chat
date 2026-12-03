@@ -1,0 +1,107 @@
+"""LLM이 채점한다(LLM-as-a-judge). 사람과 같은 기준 문서(docs/eval-rubric.md)를 읽고 답 하나씩 점수를 매긴다.
+
+judge도 Claude라서 같은 계열 모델의 답에 후할 수 있다. 그래서 judge 점수만으로 결론을 내리지 않고,
+사람 점수와 얼마나 일치하는지를 같이 본다.
+"""
+import hashlib
+from pathlib import Path
+
+from pydantic import BaseModel, Field, TypeAdapter, ValidationError
+
+from charbot.eval.questions import EvalQuestion
+from charbot.eval.runner import Answer
+from charbot.extraction.extractor import ExtractionError
+from charbot.providers import LLMResponse, Message, Provider
+
+JUDGE_SYSTEM = """너는 소설 속 인물을 연기하는 챗봇의 답을 채점한다. 아래 채점 기준을 그대로 따른다.
+
+{rubric}
+
+채점할 때 지킬 것
+1. 답 하나만 보고 채점한다. 누가 만든 답인지는 알 수 없고 짐작하지도 않는다.
+2. "사실"은 주어진 참고 자료와 원문 근거에 비추어 판단한다. 자료에 없는 내용을 답이 말했다면 지어낸 것으로 본다.
+3. 점수마다 그렇게 준 이유를 reason에 한두 문장으로 적는다. 답의 어느 부분 때문인지 짚는다.
+4. 설명이나 코드 블록 표시 없이 JSON 객체 하나만 출력한다. 모양:
+{{"tone": 1~5, "facts": 1~5, "focus": 1~5, "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "reason": "..."}}
+tone은 말투, facts는 사실, focus는 질문의 핵심, anachronism은 시대착오, mixed_identity는 사람 뒤섞음, leak은 새어 나옴이다."""
+
+
+class Scores(BaseModel):
+    tone: int = Field(ge=1, le=5)
+    facts: int = Field(ge=1, le=5)
+    focus: int = Field(ge=1, le=5)
+    anachronism: bool
+    mixed_identity: bool
+    leak: bool
+    reason: str
+
+
+class Judgement(BaseModel):
+    question_id: str
+    config: str
+    model_size: str   # 채점한 답이 어느 모델 것인지. judge에게는 보여 주지 않고 기록에만 남긴다.
+    answer_key: str   # 채점한 답의 지문. 답이나 기준이 바뀌면 다시 채점한다.
+    judge_model: str
+    scores: Scores
+    input_tokens: int
+    output_tokens: int
+    elapsed_sec: float
+
+
+_judgements = TypeAdapter(list[Judgement])
+
+
+def answer_key(answer: Answer, rubric: str, reference: str) -> str:
+    text = "\n".join([answer.question, answer.reply, rubric, reference])
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+
+
+def build_request(character: str, listener: str, question: EvalQuestion, source: str, reference: str, reply: str) -> str:
+    return (
+        f"인물: {character}\n말을 거는 사람: {listener}\n\n"
+        f"[참고 자료]\n{reference}\n\n"
+        f"[이 질문의 원문 근거]\n{source}\n\n"
+        f"[질문 유형] {question.type}{' / ' + question.probe if question.probe else ''}\n"
+        f"[질문] {question.question}\n"
+        f"[볼 것] {question.look_for}\n\n"
+        f"[채점할 답]\n{reply}"
+    )
+
+
+def parse_scores(raw: str) -> Scores:
+    start, end = raw.find("{"), raw.rfind("}")
+    if start == -1 or end <= start:
+        raise ExtractionError("응답에 JSON 객체가 없다", raw)
+    try:
+        return Scores.model_validate_json(raw[start : end + 1])
+    except ValidationError as error:
+        raise ExtractionError(f"스키마 검증 실패:\n{error}", raw) from error
+
+
+class JudgementStore:
+    def __init__(self, path: str | Path) -> None:
+        self._path = Path(path)
+        self.items: list[Judgement] = (
+            _judgements.validate_json(self._path.read_text(encoding="utf-8")) if self._path.exists() else []
+        )
+
+    def find(self, key: str) -> Judgement | None:
+        return next((j for j in self.items if j.answer_key == key), None)
+
+    def add(self, judgement: Judgement) -> None:
+        self.items.append(judgement)
+        self._path.parent.mkdir(parents=True, exist_ok=True)
+        self._path.write_bytes(_judgements.dump_json(self.items, indent=2))
+
+
+def judge_answer(
+    *, provider: Provider, model: str, rubric: str, character: str, listener: str,
+    question: EvalQuestion, source: str, reference: str, answer: Answer,
+) -> tuple[Scores, LLMResponse]:
+    response = provider.generate(
+        model=model,
+        system=JUDGE_SYSTEM.format(rubric=rubric),
+        messages=[Message(role="user", content=build_request(character, listener, question, source, reference, answer.reply))],
+        max_tokens=4000,
+    )
+    return parse_scores(response.text), response

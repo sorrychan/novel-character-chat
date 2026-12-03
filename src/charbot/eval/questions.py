@@ -11,6 +11,15 @@ class EvalQuestion(BaseModel):
     question: str
     look_for: str        # 채점할 때 볼 것
     source_paras: list[int] = []  # 답의 근거가 되는 원문 문단. 비어 있으면 원문에 답이 없다.
+    # 작품이 여러 파일로 나뉘어 있을 때(홈즈 12편)는 [파일 이름, 문단 번호]로 적는다.
+    source_refs: list[tuple[str, int]] = []
+
+    def source_text(self, paragraphs: dict[str, list[str]]) -> str:
+        """근거 문단을 채점하는 사람이나 judge가 읽을 글로 돌려준다. paragraphs: 파일 이름 → 문단 목록."""
+        only_file = next(iter(paragraphs))
+        refs = [(only_file, p) for p in self.source_paras] + list(self.source_refs)
+        label = (lambda f, p: f"[{p}]") if len(paragraphs) == 1 else (lambda f, p: f"[{f} {p}]")
+        return "\n".join(f"{label(f, p)} {paragraphs[f][p]}" for f, p in refs) or "(원문에 답이 없다)"
 
 
 class QuestionSet(BaseModel):

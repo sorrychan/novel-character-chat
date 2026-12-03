@@ -6,7 +6,7 @@
 """
 
 # 달러 / 100만 토큰 (입력, 출력)
-PRICE_PER_MTOK = {"small": (0.10, 0.50), "large": (2.0, 10.0)}
+PRICE_PER_MTOK = {"small": (0.10, 0.50), "large": (2.0, 10.0), "judge": (4.0, 20.0)}
 
 
 def cost_usd(size: str, input_tokens: int, output_tokens: int) -> float:

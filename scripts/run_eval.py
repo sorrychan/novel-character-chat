@@ -1,26 +1,22 @@
-"""점순이 평가 질문을 조건마다 돌려 답을 모은다.
+"""평가 질문을 조건마다 돌려 답을 모은다. 작품은 jeomsun(기본) 또는 holmes.
 
 실행
   uv run python scripts/run_eval.py --configs rag --limit 3              # 먼저 3개만 시험
   uv run python scripts/run_eval.py --configs rag                        # 모델 비교용: 원문 검색 구성, 두 모델
   uv run python scripts/run_eval.py --configs persona fulltext rag       # 메모리 구성 비교용
+  uv run python scripts/run_eval.py holmes --configs rag --limit 3       # 홈즈
 
-- 받은 답은 data/eval/results/jeomsun_answers.json에 쌓이고, 다시 실행하면 이미 있는 답은 건너뛴다.
+- 받은 답은 data/eval/results/<작품>_answers.json에 쌓이고, 다시 실행하면 이미 있는 답은 건너뛴다.
 - 실행 전에 호출 횟수를 보여 준다. 끝나면 조건별 토큰과 비용을 보여 준다.
 """
 import argparse
-import json
 import logging
 from collections import defaultdict
 from pathlib import Path
 
-from charbot.chat import prompts
-from charbot.chat.persona import build_persona
 from charbot.config import get_settings
-from charbot.eval.questions import load_question_set
 from charbot.eval.runner import Answer, AnswerStore, MemoryConfig, persona_key, run_eval
-from charbot.extraction.chunking import RETRIEVAL_KO, load_paragraphs
-from charbot.extraction.schemas import ExtractionResult
+from charbot.eval.works import ROOT, WORKS
 from charbot.pricing import cost_usd
 from charbot.providers import AnthropicProvider
 from charbot.retrieval.retriever import FullText
@@ -31,45 +27,41 @@ logging.basicConfig(level=logging.INFO, format="    (%(message)s)")
 logging.getLogger("httpx2").setLevel(logging.WARNING)
 logging.getLogger("sentence_transformers").setLevel(logging.WARNING)
 
-ROOT = Path(__file__).resolve().parents[1]
-QUESTIONS = ROOT / "data/eval/jeomsun_questions.json"
-ANSWERS = ROOT / "data/eval/results/jeomsun_answers.json"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("work", nargs="?", choices=list(WORKS), default="jeomsun")
     parser.add_argument("--configs", nargs="+", choices=["persona", "fulltext", "rag"], default=["rag"])
     parser.add_argument("--models", nargs="+", choices=["small", "large"], default=["small", "large"])
     parser.add_argument("--limit", type=int, help="새로 만드는 답을 이만큼으로 제한한다")
     args = parser.parse_args()
 
-    question_set = load_question_set(QUESTIONS)
+    work = WORKS[args.work]
+    question_set = work.question_set()
     questions = question_set.questions + question_set.extra
-    corpus = ROOT / "data/processed" / question_set.source
+    answers_path = work.result_path("answers.json")
 
     settings = get_settings()
     models = {size: {"small": settings.model_small, "large": settings.model_large}[size] for size in args.models}
-    work = json.loads((ROOT / "data/processed/characters.json").read_text(encoding="utf-8"))[question_set.source]
-    persona = build_persona(
-        work["title"], ExtractionResult.model_validate(work), question_set.character, question_set.listener
-    )
+    persona = work.persona()
 
     configs = []
     for name in args.configs:
         if name == "persona":
-            configs.append(MemoryConfig(name=name))
+            configs.append(MemoryConfig(name=name, header=work.pack.retrieved))
         elif name == "fulltext":
-            paragraphs = {p.stem: load_paragraphs(p)[1] for p in sorted(corpus.glob("[0-9]*.txt"))}
-            configs.append(MemoryConfig(name=name, retriever=FullText(paragraphs), header=prompts.FULL_TEXT))
+            configs.append(MemoryConfig(name=name, retriever=FullText(work.paragraphs()), header=work.pack.full_text))
         else:
             # 임베딩 모델은 원문 검색 구성을 돌릴 때만 불러온다.
             from charbot.retrieval.embedder import EMBEDDING_MODEL, EMBEDDING_QUERY_KWARGS, LocalEmbedder
             from charbot.retrieval.retriever import build_retriever
 
             embedder = LocalEmbedder(EMBEDDING_MODEL, EMBEDDING_QUERY_KWARGS)
-            configs.append(MemoryConfig(name=name, retriever=build_retriever(corpus, RETRIEVAL_KO, embedder)))
+            retriever = build_retriever(work.corpus(), work.chunking, embedder)
+            configs.append(MemoryConfig(name=name, retriever=retriever, header=work.pack.retrieved))
 
-    store = AnswerStore(ANSWERS)
+    store = AnswerStore(answers_path)
     total = len(configs) * len(models) * len(questions)
     saved = sum(
         store.find(q, c.name, size, persona_key(persona, c)) is not None
@@ -100,7 +92,7 @@ def main() -> None:
             f"{config}/{size}: 답 {len(group)}개, 입력 {tokens_in:,} 출력 {tokens_out:,} 토큰, "
             f"약 ${cost_usd(size, tokens_in, tokens_out):.2f}, 답 하나에 평균 {seconds:.1f}초"
         )
-    print(f"\n→ {ANSWERS.relative_to(ROOT)}")
+    print(f"\n→ {answers_path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
