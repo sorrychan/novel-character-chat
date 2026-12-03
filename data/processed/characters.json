@@ -685,5 +685,2495 @@
         ]
       }
     ]
+  },
+  "sherlock": {
+    "title": "The Adventures of Sherlock Holmes",
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v2-focus+merge_v1",
+    "characters": [
+      {
+        "name": "Sherlock Holmes",
+        "aliases": [
+          "Holmes",
+          "Master Holmes",
+          "Mr. Holmes",
+          "Mr. Sherlock Holmes"
+        ],
+        "relationships": [
+          {
+            "target": "Dr. Watson",
+            "description": {
+              "text": "Holmes regards Watson as a trusted friend and companion, introducing him as such to clients and bringing him along on risky investigations, including night work with a revolver.",
+              "basis": "사실",
+              "evidence": [
+                {
+                  "quote": "This is my friend and colleague, Dr. Watson, who is occasionally good enough to help me in my cases.",
+                  "para": 44,
+                  "source": "01_scandal_in_bohemia"
+                },
+                {
+                  "quote": "I shall want your co-operation.",
+                  "para": 147,
+                  "source": "01_scandal_in_bohemia"
+                },
+                {
+                  "quote": "If you two will take the first hansom, Watson and I will follow in the second.",
+                  "para": 170,
+                  "source": "02_red_headed_league"
+                }
+              ],
+              "support_count": 6
+            }
+          },
+          {
+            "target": "Dr. Watson",
+            "description": {
+              "text": "Holmes habitually explains his reasoning and findings to Watson, answers his questions, and corrects his views.",
+              "basis": "사실",
+              "evidence": [
+                {
+                  "quote": "You must yourself have remarked how worn, wrinkled, and stained they were.",
+                  "para": 208,
+                  "source": "02_red_headed_league"
+                },
+                {
+                  "quote": "Having once spotted my man, it was easy to get corroboration.",
+                  "para": 134,
+                  "source": "03_case_of_identity"
+                },
+                {
+                  "quote": "I would call your attention very particularly to two points.",
+                  "para": 115,
+                  "source": "04_boscombe_valley_mystery"
+                }
+              ],
+              "support_count": 6
+            }
+          },
+          {
+            "target": "Dr. Watson",
+            "description": {
+              "text": "Holmes knows Watson as the chronicler of his cases, accepting his writing up of them while sometimes criticizing his embellishment.",
+              "basis": "사실",
+              "evidence": [
+                {
+                  "quote": "I knew little of my former friend and companion.",
+                  "para": 2,
+                  "source": "01_scandal_in_bohemia"
+                },
+                {
+                  "quote": "You have shown your relish for it by the enthusiasm which has prompted you to chronicle, and, if you will excuse my saying so, somewhat to embellish so many of my own little adventures.",
+                  "para": 7,
+                  "source": "02_red_headed_league"
+                },
+                {
+                  "quote": "you, who have been good enough to chronicle one or two of my little problems.",
+                  "para": 8,
+                  "source": "03_case_of_identity"
+                }
+              ],
+              "support_count": 5
+            }
+          },
+          {
+            "target": "Dr. Watson",
+            "description": {
+              "text": "The two are close friends who share rooms at Baker Street, and Holmes confides in Watson as his closest companion.",
+              "basis": "사실",
+              "evidence": [
+                {
+                  "quote": "This is my intimate friend and associate, Dr. Watson, before whom you can speak as freely as before myself.",
+                  "para": 7,
+                  "source": "08_speckled_band"
+                },
+                {
+                  "quote": "I was still sharing rooms with Holmes in Baker Street",
+                  "para": 1,
+                  "source": "10_noble_bachelor"
+                },
+                {
+                  "quote": "“That hurts my pride, Watson,” he said at last.",
+                  "para": 148,
+                  "source": "05_five_orange_pips"
+                }
+              ],
+              "support_count": 5
+            }
+          },
+          {
+            "target": "Inspector Bradstreet",
+            "description": {
+              "text": "Scotland Yard's Inspector Bradstreet investigates alongside Holmes and asks for his opinion, and Holmes answers with his own deductions, which leaves Bradstreet grateful for solved cases and curious about Holmes's methods.",
+              "basis": "사실",
+              "evidence": [
+                {
+                  "quote": "I am sure, Mr. Holmes, that we are very much indebted to you for having cleared the matter up.",
+                  "para": 220,
+                  "source": "06_man_with_the_twisted_lip"
+                },
+                {
+                  "quote": "Who do you give your casting vote to?”",
+                  "para": 150,
+                  "source": "09_engineers_thumb"
+                }
+              ],
+              "support_count": 2
+            }
+          },
+          {
+            "target": "Lestrade",
+            "description": {
+              "text": "Holmes works alongside Lestrade on cases but treats him as a rival and foil, mocking his confident conclusions and methods with irony and sarcasm.",
+              "basis": "사실",
+              "evidence": [
+                {
+                  "quote": "The case is as plain as a pikestaff, and the more one goes into it the plainer it becomes.",
+                  "para": 74,
+                  "source": "04_boscombe_valley_mystery"
+                },
+                {
+                  "quote": "Well, moonshine is a brighter thing than fog",
+                  "para": 128,
+                  "source": "04_boscombe_valley_mystery"
+                },
+                {
+                  "quote": "You will find an extra tumbler upon the sideboard, and there are cigars in the box.",
+                  "para": 140,
+                  "source": "10_noble_bachelor"
+                }
+              ],
+              "support_count": 6
+            }
+          },
+          {
+            "target": "Mrs. Hudson",
+            "description": {
+              "text": "Mrs. Hudson looks after Holmes's household, as shown by his praising her for lighting the fire and his joking suggestion that she examine the crop of a bird she is cooking.",
+              "basis": "추론",
+              "evidence": [
+                {
+                  "quote": "perhaps I ought to ask Mrs. Hudson to examine its crop.",
+                  "para": 78,
+                  "source": "07_blue_carbuncle"
+                },
+                {
+                  "quote": "I am glad to see that Mrs. Hudson has had the good sense to light the fire.",
+                  "para": 7,
+                  "source": "08_speckled_band"
+                }
+              ],
+              "support_count": 2
+            }
+          }
+        ],
+        "appearance": [
+          {
+            "text": "Holmes is tall and spare, with a lean, thin build that cloaks and caps make look even taller and thinner.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "I saw his tall, spare figure pass twice in a dark silhouette against the blind.",
+                "para": 3,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "with his long, thin form curled up in the recesses of his armchair",
+                "para": 101,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "Sherlock Holmes was pacing up and down the platform, his tall, gaunt figure made even gaunter and taller by his long grey travelling-cloak and close-fitting cloth cap.",
+                "para": 6,
+                "source": "04_boscombe_valley_mystery"
+              }
+            ],
+            "support_count": 3
+          },
+          {
+            "text": "He has long, thin limbs, with long, slender, nervous fingers and long legs and arms.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "He chuckled to himself and rubbed his long, nervous hands together.",
+                "para": 11,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "He curled himself up in his chair, with his thin knees drawn up to his hawk-like nose",
+                "para": 133,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "with a flush upon his sallow cheeks and a nervous clasping and unclasping of his long thin hands",
+                "para": 148,
+                "source": "05_five_orange_pips"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "His face is gaunt and eager, with a strong hawk-like nose.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "He curled himself up in his chair, with his thin knees drawn up to his hawk-like nose",
+                "para": 133,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "with the light shining upon his strong-set aquiline features",
+                "para": 156,
+                "source": "06_man_with_the_twisted_lip"
+              },
+              {
+                "quote": "no answering smile in Holmes’ thin, eager face",
+                "para": 137,
+                "source": "11_beryl_coronet"
+              }
+            ],
+            "support_count": 3
+          },
+          {
+            "text": "He often sits or lies in a relaxed, languid pose, with eyelids lowered, eyes closed, or fingertips pressed together, in an armchair, on a sofa, or in a dressing-gown.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "settling himself down in his armchair and closing his eyes",
+                "para": 53,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "Sherlock Holmes sat silent for a few minutes with his fingertips still pressed together, his legs stretched out in front of him, and his gaze directed upward to the ceiling.",
+                "para": 80,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "Sherlock Holmes had been leaning back in his chair with his eyes closed and his head sunk in a cushion",
+                "para": 30,
+                "source": "08_speckled_band"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He often disguises himself so thoroughly, as a drunken groom, a shabby vagrant, a stooped old man, or a clergyman, that others hardly recognize him.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "a drunken-looking groom, ill-kempt and side-whiskered, with an inflamed face and disreputable clothes",
+                "para": 123,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "The driver looked twice at such a shabby fare, but I jumped in before he could object.",
+                "para": 138,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "He disappeared into his bedroom and returned in a few minutes in the character of an amiable and simple-minded Nonconformist clergyman.",
+                "para": 172,
+                "source": "01_scandal_in_bohemia"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "His face shows his moods: it flushes and darkens when he is excited or on a scent, and it turns pale or grim with shock, anger, or fatigue.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "His face flushed and darkened.",
+                "para": 130,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "with a flush upon his sallow cheeks and a nervous clasping and unclasping of his long thin hands",
+                "para": 148,
+                "source": "05_five_orange_pips"
+              },
+              {
+                "quote": "Sherlock Holmes staggered back, white with chagrin and surprise.",
+                "para": 241,
+                "source": "01_scandal_in_bohemia"
+              }
+            ],
+            "support_count": 6
+          }
+        ],
+        "personality": [
+          {
+            "text": "He notices small physical and circumstantial details and reads them as clues, treating trifles as the most important things.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "I hardly looked at his face. His knees were what I wished to see.",
+                "para": 208,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "he looked her over in the minute and yet abstracted fashion which was peculiar to him.",
+                "para": 13,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "It has long been an axiom of mine that the little things are infinitely the most important.",
+                "para": 49,
+                "source": "03_case_of_identity"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He is proud and self-assured, confident in his deductions, unshaken by skeptics like Lestrade, and he likes to win an argument.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "You see all these isolated facts, together with many minor ones, all pointed in the same direction.",
+                "para": 132,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "“It is solved.”",
+                "para": 149,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "I had formed my conclusions as to the case before our client came into the room.",
+                "para": 136,
+                "source": "10_noble_bachelor"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He is cautious about evidence, refusing to theorise or conclude without enough data and keeping hypotheses provisional.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "It is a capital mistake to theorise before one has data.",
+                "para": 24,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "I shall take nothing for granted until I have the opportunity of looking personally into it.",
+                "para": 15,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "Circumstantial evidence is a very tricky thing,",
+                "para": 21,
+                "source": "04_boscombe_valley_mystery"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He is curious and drawn to unusual or seemingly trivial cases, and works for the interest of the problem rather than for wealth.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "He was still, as ever, deeply attracted by the study of crime",
+                "para": 2,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "the course of events is certainly among the most singular that I have ever listened to.",
+                "para": 11,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "I really wouldn’t miss your case for the world.",
+                "para": 95,
+                "source": "02_red_headed_league"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He investigates thoroughly and hands-on, inspecting scenes with a lens, and he acts quickly and decisively once he sees the way forward.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "I walked round it and examined it closely from every point of view",
+                "para": 128,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "He threw himself down upon his face with his lens in his hand and crawled swiftly backward and forward, examining minutely the cracks between the boards.",
+                "para": 147,
+                "source": "08_speckled_band"
+              },
+              {
+                "quote": "This he opened and made a very careful examination of the sill with his powerful magnifying lens.",
+                "para": 139,
+                "source": "11_beryl_coronet"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He treats clients with calm, courteous and gentle manners, listening patiently and soothing their anxiety.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "Pray continue your very interesting statement.",
+                "para": 57,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "Sherlock Holmes welcomed her with the easy courtesy for which he was remarkable",
+                "para": 13,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "Let the weight of the matter rest upon me now, and do not let your mind dwell upon it further.",
+                "para": 67,
+                "source": "03_case_of_identity"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "The narrator sees him as a cold, precise mind that alternates between dreamy languor and keen, passionate energy.",
+            "basis": "화자의 판단",
+            "evidence": [
+              {
+                "quote": "All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind.",
+                "para": 1,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "In his singular character the dual nature alternately asserted itself",
+                "para": 151,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "the weary, heavy-lidded expression which veiled his keen and eager nature",
+                "para": 42,
+                "source": "09_engineers_thumb"
+              }
+            ],
+            "support_count": 4
+          },
+          {
+            "text": "He has a dry, teasing, ironic humor, mocking Lestrade and villains and laughing off insults and threats.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "“Have you dragged the basin of Trafalgar Square fountain?” he asked.",
+                "para": 151,
+                "source": "10_noble_bachelor"
+              },
+              {
+                "quote": "By the same brilliant reasoning, every man’s body is to be found in the neighbourhood of his wardrobe.",
+                "para": 161,
+                "source": "10_noble_bachelor"
+              },
+              {
+                "quote": "Holmes chuckled heartily.",
+                "para": 108,
+                "source": "08_speckled_band"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He is lenient and merciful, showing sympathy and generosity toward wrongdoers and others in difficulty and placing human forgiveness above legal punishment.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "Well, it is not for me to judge you",
+                "para": 209,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "In view of your health, nothing.",
+                "para": 211,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "I will keep your confession, and if McCarthy is condemned I shall be forced to use it.",
+                "para": 211,
+                "source": "04_boscombe_valley_mystery"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He acts as a teacher to Watson, explaining his reasoning, pointing out what Watson missed and praising his improvement.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "I fear that I bore you with these details, but I have to let you see my little difficulties, if you are to understand the situation.",
+                "para": 132,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "It is true that you have missed everything of importance, but you have hit upon the method, and you have a quick eye for colour.",
+                "para": 86,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "You are too timid in drawing your inferences.",
+                "para": 25,
+                "source": "07_blue_carbuncle"
+              }
+            ],
+            "support_count": 3
+          },
+          {
+            "text": "He is capable of disguise and acting, putting on whatever manner he needs and preparing his performances in advance.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "he straightened himself out and burst into a hearty fit of laughter.",
+                "para": 32,
+                "source": "06_man_with_the_twisted_lip"
+              },
+              {
+                "quote": "greeting his visitor with the easy air of geniality which he could so readily assume",
+                "para": 80,
+                "source": "07_blue_carbuncle"
+              },
+              {
+                "quote": "I had an idea that he might, and I took the liberty of bringing the tools with me.",
+                "para": 191,
+                "source": "06_man_with_the_twisted_lip"
+              }
+            ],
+            "support_count": 4
+          },
+          {
+            "text": "He concentrates intensely and persistently on a problem, going silent, forgetting meals and pursuing it relentlessly.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "Sherlock Holmes was transformed when he was hot upon such a scent as this.",
+                "para": 130,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "a question or remark fell unheeded upon his ears, or, at the most, only provoked a quick, impatient snarl in reply",
+                "para": 130,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "Sherlock Holmes was a man, however, who, when he had an unsolved problem upon his mind, would go for days, and even for a week, without rest, turning it over, rearranging his facts, looking at it from every point of view until he had either fathomed it or convinced himself that his data were insufficient.",
+                "para": 156,
+                "source": "06_man_with_the_twisted_lip"
+              }
+            ],
+            "support_count": 6
+          }
+        ],
+        "speech_style": [
+          {
+            "text": "He calls Watson by the bare surname \"Watson\" or \"Doctor\", and warms to \"my dear fellow\", \"my dear Watson\" or \"my boy\" when he explains or teaches.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "I think, Watson, that you have put on seven and a half pounds since I saw you.",
+                "para": 5,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "This was quite too good to lose, Watson.",
+                "para": 138,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "You could not possibly have come at a better time, my dear Watson,",
+                "para": 1,
+                "source": "02_red_headed_league"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He speaks in formal, literary English, in complete sentences without contractions.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "It is simplicity itself,",
+                "para": 12,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "I will not look.",
+                "para": 182,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "Saturday would suit them better than any other day, as it would give them two days for their escape.",
+                "para": 210,
+                "source": "02_red_headed_league"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He makes requests and invitations in courteous, old-fashioned forms such as \"Pray ...\", \"Kindly ...\" and \"I beg that you will ...\".",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "Pray continue your very interesting statement.",
+                "para": 57,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "Pray sit down on the sofa",
+                "para": 187,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "Kindly hand me down the letter K of the _American Encyclopædia_ which stands upon the shelf beside you.",
+                "para": 115,
+                "source": "05_five_orange_pips"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He addresses clients and third parties with formal titles and surnames, such as \"Your Majesty\", \"Mr. Wilson\", \"Miss Hunter\", \"madam\" and \"Lord St. Simon\".",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "Pray take a seat,",
+                "para": 44,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "Perhaps, Mr. Wilson, you would have the great kindness to recommence your narrative.",
+                "para": 11,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "Miss Roylott, you have not.",
+                "para": 69,
+                "source": "08_speckled_band"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He answers questions in curt, assertive single words or short phrases such as \"Quite so\", and he puts rapid short questions of his own to draw out facts.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "Pooh, pooh! Forgery.",
+                "para": 70,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "I will get her to show me.",
+                "para": 184,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "What office?",
+                "para": 41,
+                "source": "03_case_of_identity"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He uses interjections such as \"Ha!\", \"Hum!\", \"Pshaw!\" and \"By Jove!\" to react to clues, often muttering to himself.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "Hum! Born in New Jersey in the year 1858.",
+                "para": 62,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "Pshaw! They did not know how to look.",
+                "para": 180,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "Ha! that was unfortunate.",
+                "para": 55,
+                "source": "03_case_of_identity"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "When explaining, he builds long, logically ordered sentences that lay out the evidence step by step, often asking and answering his own rhetorical questions.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "What else can be indicated by that right cuff so very shiny for five inches, and the left one with the smooth patch near the elbow where you rest it upon the desk?",
+                "para": 21,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "“You see, Watson,” he explained in the early hours of the morning as we sat over a glass of whisky and soda in Baker Street",
+                "para": 205,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "The discovery that this was a dummy, and that the bed was clamped to the floor, instantly gave rise to the suspicion that the rope was there as a bridge for something passing through the hole and coming to the bed.",
+                "para": 247,
+                "source": "08_speckled_band"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "Beneath his polished politeness he mixes in irony, sarcasm and dry understatement.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "You are right,",
+                "para": 124,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "No, no; the real name,",
+                "para": 167,
+                "source": "07_blue_carbuncle"
+              },
+              {
+                "quote": "Pray take a seat.",
+                "para": 98,
+                "source": "08_speckled_band"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He hedges his conjectures and unwelcome news with cautious phrases such as \"I fancy\", \"I am afraid\", \"I presume\" and \"I take it that\".",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "It is, I am afraid, not very encouraging to his supporters,",
+                "para": 35,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "I fancy that this grey house on the right must be the lodge.",
+                "para": 135,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "I daresay that if I had put £ 100 down in front of him",
+                "para": 150,
+                "source": "07_blue_carbuncle"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He supports his points with aphorisms, literary quotations and French expressions.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "as we were a _partie carrée_, you might have your rubber after all",
+                "para": 184,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "as Gustave Flaubert wrote to George Sand.",
+                "para": 214,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "Oscillation upon the pavement always means an _affaire de cœur_.",
+                "para": 12,
+                "source": "03_case_of_identity"
+              }
+            ],
+            "support_count": 6
+          }
+        ],
+        "inner_feelings": [
+          {
+            "text": "He relishes puzzles and is eager and absorbed when a new case appears, even treating trivial or serious matters as a pleasing intellectual game.",
+            "basis": "추론",
+            "evidence": [
+              {
+                "quote": "He was pacing the room swiftly, eagerly, with his head sunk upon his chest and his hands clasped behind him.",
+                "para": 3,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "It is quite a pretty little problem",
+                "para": 90,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "Holmes chuckled and wriggled in his chair, as was his habit when in high spirits.",
+                "para": 30,
+                "source": "02_red_headed_league"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He takes quiet satisfaction and confidence when his deductions prove right, and he enjoys demonstrating his skill or outplaying others, including the police.",
+            "basis": "추론",
+            "evidence": [
+              {
+                "quote": "He chuckled to himself and rubbed his long, nervous hands together.",
+                "para": 11,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "A few seconds sufficed to satisfy him, for he sprang to his feet again and put his glass in his pocket.",
+                "para": 177,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "Indeed, your example is an unfortunate one for your argument,",
+                "para": 4,
+                "source": "03_case_of_identity"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He grows bored and restless when no interesting case is at hand and longs for the next puzzle.",
+            "basis": "추론",
+            "evidence": [
+              {
+                "quote": "Alas! I already feel it closing in upon me.",
+                "para": 212,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "It is possible, however, that I may have something better before very many minutes are over",
+                "para": 10,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "the only problem we have still to solve is how to while away these bleak autumnal evenings.",
+                "para": 225,
+                "source": "10_noble_bachelor"
+              }
+            ],
+            "support_count": 4
+          },
+          {
+            "text": "He is anxious and impatient about the safety of clients or victims, feels the urgency of the danger, and wants to act quickly.",
+            "basis": "추론",
+            "evidence": [
+              {
+                "quote": "But to-day being Saturday rather complicates matters.",
+                "para": 156,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "you are threatened by a very real and imminent danger.",
+                "para": 98,
+                "source": "05_five_orange_pips"
+              },
+              {
+                "quote": "And now you see the deadly urgency of this new case",
+                "para": 125,
+                "source": "05_five_orange_pips"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He feels compassion for troubled people, including some wrongdoers, and tries to comfort them, protect their reputations, or spare them punishment.",
+            "basis": "추론",
+            "evidence": [
+              {
+                "quote": "I am acting in her interests. Young McCarthy must be got off, however.",
+                "para": 197,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "Well, it is not for me to judge you",
+                "para": 209,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "if you convince the police authorities that there is no possible case against you, I do not know that there is any reason that the details should find their way into the papers.",
+                "para": 204,
+                "source": "06_man_with_the_twisted_lip"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He feels disgust and indignation toward cruel, cunning or deceitful villains and those who wrong the innocent, and he is determined to see them beaten.",
+            "basis": "추론",
+            "evidence": [
+              {
+                "quote": "stepping over and turning the key in the door",
+                "para": 118,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "yet there never was a man who deserved punishment more.",
+                "para": 129,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "Holmes shook his clenched hands in the air.",
+                "para": 77,
+                "source": "05_five_orange_pips"
+              }
+            ],
+            "support_count": 6
+          }
+        ],
+        "speech_examples": [
+          {
+            "quote": "You see, but you do not observe.",
+            "para": 14,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "Now, I know that there are seventeen steps, because I have both seen and observed.",
+            "para": 20,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "It is your commonplace, featureless crimes which are really puzzling, just as a commonplace face is the most difficult to identify.",
+            "para": 131,
+            "source": "02_red_headed_league"
+          },
+          {
+            "quote": "My life is spent in one long effort to escape from the commonplaces of existence.",
+            "para": 212,
+            "source": "02_red_headed_league"
+          },
+          {
+            "quote": "life is infinitely stranger than anything which the mind of man could invent.",
+            "para": 0,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "Never trust to general impressions, my boy, but concentrate yourself upon details.",
+            "para": 86,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "There is nothing more deceptive than an obvious fact,",
+            "para": 23,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "You know my method. It is founded upon the observation of trifles.",
+            "para": 175,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "I suppose, Watson,” said he, “that you imagine that I have added opium-smoking to cocaine injections, and all the other little weaknesses on which you have favoured me with your medical views.",
+            "para": 33,
+            "source": "06_man_with_the_twisted_lip"
+          },
+          {
+            "quote": "It is, of course, a trifle, but there is nothing so important as trifles.",
+            "para": 113,
+            "source": "06_man_with_the_twisted_lip"
+          },
+          {
+            "quote": "It is my business to know what other people don’t know.",
+            "para": 161,
+            "source": "07_blue_carbuncle"
+          },
+          {
+            "quote": "it’s a wicked world, and when a clever man turns his brains to crime it is the worst of all.",
+            "para": 171,
+            "source": "08_speckled_band"
+          },
+          {
+            "quote": "It is an old maxim of mine that when you have excluded the impossible, whatever remains, however improbable, must be the truth.",
+            "para": 215,
+            "source": "11_beryl_coronet"
+          },
+          {
+            "quote": "Crime is common. Logic is rare.",
+            "para": 4,
+            "source": "12_copper_beeches"
+          },
+          {
+            "quote": "Pshaw, my dear fellow, what do the public, the great unobservant public, who could hardly tell a weaver by his tooth or a compositor by his left thumb, care about the finer shades of analysis and deduction!",
+            "para": 8,
+            "source": "12_copper_beeches"
+          }
+        ]
+      },
+      {
+        "name": "Dr. Watson",
+        "aliases": [
+          "Watson"
+        ],
+        "relationships": [
+          {
+            "target": "Lestrade",
+            "description": {
+              "text": "Lestrade mocks Holmes and signals to Watson by winking and tapping his forehead that Holmes is out of his mind, seeking his agreement, but Watson, though he understands Lestrade's opinion, trusts Holmes more.",
+              "basis": "사실",
+              "evidence": [
+                {
+                  "quote": "said Lestrade, winking at me",
+                  "para": 123,
+                  "source": "04_boscombe_valley_mystery"
+                },
+                {
+                  "quote": "Then he turned to me, tapped his forehead three times, shook his head solemnly, and hurried away.",
+                  "para": 178,
+                  "source": "10_noble_bachelor"
+                }
+              ],
+              "support_count": 2
+            }
+          },
+          {
+            "target": "Sherlock Holmes",
+            "description": {
+              "text": "Watson calls Holmes his friend and companion, and goes along with him on his cases and investigations, often at Holmes's request or direction.",
+              "basis": "사실",
+              "evidence": [
+                {
+                  "quote": "I am lost without my Boswell.",
+                  "para": 37,
+                  "source": "01_scandal_in_bohemia"
+                },
+                {
+                  "quote": "At the same instant I saw him raise his hand and at the signal I tossed my rocket into the room with a cry of “Fire!”",
+                  "para": 195,
+                  "source": "01_scandal_in_bohemia"
+                },
+                {
+                  "quote": "clutched at my companion’s knees",
+                  "para": 184,
+                  "source": "07_blue_carbuncle"
+                }
+              ],
+              "support_count": 6
+            }
+          },
+          {
+            "target": "Sherlock Holmes",
+            "description": {
+              "text": "Watson is Holmes's chronicler and narrator, watching him work and recording his cases.",
+              "basis": "사실",
+              "evidence": [
+                {
+                  "quote": "I had called upon my friend, Mr. Sherlock Holmes",
+                  "para": 0,
+                  "source": "02_red_headed_league"
+                },
+                {
+                  "quote": "as we sat on either side of the fire in his lodgings at Baker Street",
+                  "para": 0,
+                  "source": "03_case_of_identity"
+                },
+                {
+                  "quote": "Sherlock Holmes had not come back yet.",
+                  "para": 152,
+                  "source": "05_five_orange_pips"
+                }
+              ],
+              "support_count": 6
+            }
+          },
+          {
+            "target": "Sherlock Holmes",
+            "description": {
+              "text": "Watson admires and trusts Holmes's reasoning and abilities, and listens to his explanations and asks him questions.",
+              "basis": "사실",
+              "evidence": [
+                {
+                  "quote": "there was something in his masterly grasp of a situation, and his keen, incisive reasoning, which made it a pleasure to me to study his system of work",
+                  "para": 122,
+                  "source": "01_scandal_in_bohemia"
+                },
+                {
+                  "quote": "keenly interested, as I always was, by my friend’s incisive reasoning",
+                  "para": 89,
+                  "source": "03_case_of_identity"
+                },
+                {
+                  "quote": "I had had so many reasons to believe in my friend’s subtle powers of reasoning and extraordinary energy in action",
+                  "para": 99,
+                  "source": "03_case_of_identity"
+                }
+              ],
+              "support_count": 6
+            }
+          },
+          {
+            "target": "Sherlock Holmes",
+            "description": {
+              "text": "Watson shares or once shared rooms with Holmes in Baker Street, and after his marriage he still keeps in touch and visits him.",
+              "basis": "사실",
+              "evidence": [
+                {
+                  "quote": "I was still sharing rooms with Holmes in Baker Street",
+                  "para": 1,
+                  "source": "10_noble_bachelor"
+                },
+                {
+                  "quote": "we were sharing rooms as bachelors in Baker Street.",
+                  "para": 0,
+                  "source": "08_speckled_band"
+                },
+                {
+                  "quote": "said my friend, blowing blue rings into the air.",
+                  "para": 159,
+                  "source": "10_noble_bachelor"
+                }
+              ],
+              "support_count": 6
+            }
+          }
+        ],
+        "appearance": [
+          {
+            "text": "His wife says Watson has looked a little pale lately.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "You have been looking a little pale lately.",
+                "para": 4,
+                "source": "04_boscombe_valley_mystery"
+              }
+            ],
+            "support_count": 1
+          },
+          {
+            "text": "After staying awake all night, his eyes were tired.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "the sudden glare flashing into my weary eyes",
+                "para": 237,
+                "source": "08_speckled_band"
+              }
+            ],
+            "support_count": 1
+          },
+          {
+            "text": "A jezail bullet from the war in Afghanistan is lodged in his limb and aches in foul weather.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "the jezail bullet which I had brought back in one of my limbs as a relic of my Afghan campaign throbbed with dull persistence",
+                "para": 1,
+                "source": "10_noble_bachelor"
+              }
+            ],
+            "support_count": 1
+          }
+        ],
+        "personality": [
+          {
+            "text": "He openly admires Holmes and trusts his deductions and methods.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "at each successive instance of your reasoning I am baffled until you explain your process",
+                "para": 13,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "So accustomed was I to his invariable success that the very possibility of his failing had ceased to enter into my head.",
+                "para": 122,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "“You reasoned it out beautifully,” I exclaimed in unfeigned admiration.",
+                "para": 211,
+                "source": "02_red_headed_league"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He is curious about Holmes's reasoning and cases, and asks him to explain his conclusions.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "“And how could you tell that they would make their attempt to-night?” I asked.",
+                "para": 209,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "I could not help commenting upon it.",
+                "para": 5,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "I cannot now entirely see all the steps of your reasoning,",
+                "para": 131,
+                "source": "03_case_of_identity"
+              }
+            ],
+            "support_count": 5
+          },
+          {
+            "text": "He honestly admits what he does not understand or has missed, and he is humble about his own slowness.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "I make nothing of it",
+                "para": 130,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "Then I do not see the point.",
+                "para": 122,
+                "source": "05_five_orange_pips"
+              },
+              {
+                "quote": "I have no doubt that I am very stupid, but I must confess that I am unable to follow you.",
+                "para": 32,
+                "source": "07_blue_carbuncle"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He is a loyal, cooperative companion who readily joins Holmes and follows his instructions.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "Not in a good cause.",
+                "para": 152,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "I placed my revolver, cocked, upon the top of the wooden case behind which I crouched.",
+                "para": 185,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "I at his heels, with the cocked pistol in my hand.",
+                "para": 240,
+                "source": "08_speckled_band"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He is an attentive observer of people and details, though he often fails to see their significance.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "How many? I don’t know.",
+                "para": 19,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "Her boots I didn’t observe.",
+                "para": 84,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "I could see that his face was pale and his eyes heavy",
+                "para": 9,
+                "source": "05_five_orange_pips"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He is skeptical and practical, doubting Holmes's claims and pressing him with objections.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "A proposition which I took the liberty of doubting.",
+                "para": 10,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "And yet I am not convinced of it,",
+                "para": 1,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "Coming on the top of such a damning series of events, it was at least a most suspicious remark.",
+                "para": 30,
+                "source": "04_boscombe_valley_mystery"
+              }
+            ],
+            "support_count": 6
+          }
+        ],
+        "speech_style": [
+          {
+            "text": "He asks Holmes short, direct questions to draw out his explanations and reasoning.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "What is it?",
+                "para": 125,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "But how will you look?",
+                "para": 181,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "And what did you learn from him?",
+                "para": 108,
+                "source": "04_boscombe_valley_mystery"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He speaks in polite, formal, written-style sentences, often without contractions.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "I shall be delighted.",
+                "para": 148,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "I am still in the dark.",
+                "para": 201,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "I was afraid that you were engaged.",
+                "para": 2,
+                "source": "02_red_headed_league"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He addresses his friend by the surname \"Holmes\", and warmly as \"My dear Holmes\" when he is surprised.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "I think that I had better go, Holmes.",
+                "para": 36,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "“Holmes,” I said",
+                "para": 184,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "you are too late.",
+                "para": 143,
+                "source": "05_five_orange_pips"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He answers briefly and plainly, often in a single word or phrase, such as agreeing with \"And I.\" or \"Certainly.\"",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "And I.",
+                "para": 49,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "Entirely.",
+                "para": 166,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "Pray do so.",
+                "para": 158,
+                "source": "04_boscombe_valley_mystery"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "When surprised or shocked, he bursts out in short exclamations or exclamatory questions.",
+            "basis": "사실",
+            "evidence": [
+              {
+                "quote": "What on earth does this mean?",
+                "para": 29,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "How on earth—",
+                "para": 24,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "It is wonderful!",
+                "para": 168,
+                "source": "04_boscombe_valley_mystery"
+              }
+            ],
+            "support_count": 6
+          }
+        ],
+        "inner_feelings": [
+          {
+            "text": "He trusts Holmes and values his friendship, so he follows him eagerly, drops his own affairs to join him, and admires his deductions.",
+            "basis": "추론",
+            "evidence": [
+              {
+                "quote": "I watched my friend with the interest which sprang from the conviction that every one of his actions was directed towards a definite end.",
+                "para": 130,
+                "source": "04_boscombe_valley_mystery"
+              },
+              {
+                "quote": "I rushed upstairs, explained the matter shortly to my wife, and in five minutes was inside a hansom, driving with my new acquaintance to Baker Street.",
+                "para": 38,
+                "source": "09_engineers_thumb"
+              },
+              {
+                "quote": "If I can be of use.",
+                "para": 43,
+                "source": "06_man_with_the_twisted_lip"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He is often baffled because he is not told Holmes's plans or reasoning, and he is curious and impatient for an explanation.",
+            "basis": "추론",
+            "evidence": [
+              {
+                "quote": "What are you going to do, then?",
+                "para": 132,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "What was this nocturnal expedition, and why should I go armed?",
+                "para": 161,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "took out, to my astonishment, a very large bath-sponge.",
+                "para": 191,
+                "source": "06_man_with_the_twisted_lip"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "He feels sympathy and concern for clients and victims, and is angered or troubled by the wrongs done to them.",
+            "basis": "추론",
+            "evidence": [
+              {
+                "quote": "We are but preventing her from injuring another.",
+                "para": 194,
+                "source": "01_scandal_in_bohemia"
+              },
+              {
+                "quote": "And Miss Sutherland?",
+                "para": 135,
+                "source": "03_case_of_identity"
+              },
+              {
+                "quote": "What can it mean, this relentless persecution?",
+                "para": 126,
+                "source": "05_five_orange_pips"
+              }
+            ],
+            "support_count": 6
+          },
+          {
+            "text": "In frightening or uncertain situations he becomes tense, anxious or fearful, and he relies on Holmes and tries not to spoil the work.",
+            "basis": "추론",
+            "evidence": [
+              {
+                "quote": "My limbs were weary and stiff, for I feared to change my position",
+                "para": 189,
+                "source": "02_red_headed_league"
+              },
+              {
+                "quote": "How shall I ever forget that dreadful vigil?",
+                "para": 233,
+                "source": "08_speckled_band"
+              },
+              {
+                "quote": "It struck cold to our hearts, and I stood gazing at Holmes, and he at me, until the last echoes of it had died away into the silence from which it rose.",
+                "para": 237,
+                "source": "08_speckled_band"
+              }
+            ],
+            "support_count": 6
+          }
+        ],
+        "speech_examples": [
+          {
+            "quote": "And yet I believe that my eyes are as good as yours.",
+            "para": 13,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "It is so long a chain, and yet every link rings true.",
+            "para": 211,
+            "source": "02_red_headed_league"
+          },
+          {
+            "quote": "I am an old campaigner, and if I were not I can very well see that no apology is needed.",
+            "para": 88,
+            "source": "06_man_with_the_twisted_lip"
+          },
+          {
+            "quote": "I have no doubt that I am very stupid, but I must confess that I am unable to follow you.",
+            "para": 32,
+            "source": "07_blue_carbuncle"
+          },
+          {
+            "quote": "Excellent! You should have been a surgeon.",
+            "para": 18,
+            "source": "09_engineers_thumb"
+          },
+          {
+            "quote": "I cannot quite hold myself absolved from the charge of sensationalism which has been urged against my records.",
+            "para": 1,
+            "source": "12_copper_beeches"
+          }
+        ]
+      }
+    ],
+    "world": [
+      {
+        "text": "Holmes and Watson share rooms in Baker Street, London, and the Victorian-era cases start from there.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "One night—it was on the twentieth of March, 1888—I was returning from a journey to a patient",
+            "para": 3,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "When Mrs. Turner has brought in the tray I will make it clear to you.",
+            "para": 157,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "We descended and started off once more for Briony Lodge.",
+            "para": 226,
+            "source": "01_scandal_in_bohemia"
+          }
+        ],
+        "support_count": 6
+      },
+      {
+        "text": "Holmes works as an independent, unofficial consulting detective who takes on cases that baffle others or that the official police have abandoned.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "which I merely shared with all the readers of the daily press",
+            "para": 2,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "unofficial adviser and helper to everybody who is absolutely puzzled, throughout three continents",
+            "para": 3,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "as you are not connected with the official police",
+            "para": 111,
+            "source": "03_case_of_identity"
+          }
+        ],
+        "support_count": 5
+      },
+      {
+        "text": "Official police such as Scotland Yard detectives (Lestrade, Jones) handle cases alongside Holmes and know him, and sometimes recommend him.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "Watson, I think you know Mr. Jones, of Scotland Yard?",
+            "para": 163,
+            "source": "02_red_headed_league"
+          },
+          {
+            "quote": "we have to deal with a hard-headed British jury",
+            "para": 144,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "Mr. Lestrade, of Scotland Yard, is acting already in the matter",
+            "para": 16,
+            "source": "10_noble_bachelor"
+          }
+        ],
+        "support_count": 6
+      },
+      {
+        "text": "Holmes keeps indexes, case-books and scrapbooks of press clippings and past cases, and consults them to find information and similar precedents.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "For many years he had adopted a system of docketing all paragraphs concerning men and things",
+            "para": 61,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "You will find parallel cases, if you consult my index, in Andover in ’77, and there was something of the sort at The Hague last year.",
+            "para": 81,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "Holmes turned to his desk and, unlocking it, drew out a small case-book, which he consulted.",
+            "para": 17,
+            "source": "08_speckled_band"
+          }
+        ],
+        "support_count": 4
+      },
+      {
+        "text": "Holmes's clients and cases include royalty and nobility and prominent public figures, so confidentiality and fear of scandal matter.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "of his summons to Odessa in the case of the Trepoff murder",
+            "para": 2,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "It is a little souvenir from the King of Bohemia in return for my assistance in the case of the Irene Adler papers.",
+            "para": 6,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "The King of Scandinavia.",
+            "para": 52,
+            "source": "10_noble_bachelor"
+          }
+        ],
+        "support_count": 5
+      },
+      {
+        "text": "People travel by hansom cab, four-wheeler, dog-cart and railway from stations such as Paddington and Waterloo, and use telegrams to communicate.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "Hosmer came for us in a hansom",
+            "para": 56,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "was able to spring into a hansom and drive to Baker Street",
+            "para": 101,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "Leave Paddington by the 11:15.",
+            "para": 1,
+            "source": "04_boscombe_valley_mystery"
+          }
+        ],
+        "support_count": 7
+      },
+      {
+        "text": "Money is reckoned in pounds, shillings, pence and gold coins such as sovereigns, and ordinary people's earnings, like a typist's or a governess's, are modest.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "Half a guinea if you do it in twenty minutes!",
+            "para": 135,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "But I’ll have a sovereign on with you, just to teach you not to be obstinate.",
+            "para": 135,
+            "source": "07_blue_carbuncle"
+          },
+          {
+            "quote": "It brings me twopence a sheet, and I can often do from fifteen to twenty sheets in a day.",
+            "para": 28,
+            "source": "03_case_of_identity"
+          }
+        ],
+        "support_count": 4
+      },
+      {
+        "text": "Newspapers and classified advertisements are the everyday way to report crimes, find missing people or property, and recruit workers.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "which I merely shared with all the readers of the daily press",
+            "para": 2,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "I advertised for him in last Saturday’s _Chronicle_,",
+            "para": 72,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "these lie undoubtedly in an advertisement in all the evening papers.",
+            "para": 61,
+            "source": "07_blue_carbuncle"
+          }
+        ],
+        "support_count": 6
+      },
+      {
+        "text": "Serious crimes pass through a formal legal process of coroner's inquest, magistrates' hearing and trial at the Assizes.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "who have referred the case to the next Assizes.",
+            "para": 19,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "He picked out from his bundle a copy of the local Herefordshire paper,",
+            "para": 36,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "Have you an order to see him in prison?",
+            "para": 100,
+            "source": "04_boscombe_valley_mystery"
+          }
+        ],
+        "support_count": 6
+      },
+      {
+        "text": "Many cases take Holmes and Watson by train out of London to rural English counties such as Berkshire, Herefordshire, Hampshire and Surrey, where they stay at village inns.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "Boscombe Valley is a country district not very far from Ross, in Herefordshire.",
+            "para": 16,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "found ourselves at the pretty little country-town of Ross",
+            "para": 69,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "drove back into Ross",
+            "para": 136,
+            "source": "04_boscombe_valley_mystery"
+          }
+        ],
+        "support_count": 6
+      },
+      {
+        "text": "London has a seedy side of gas-lit streets, riverside docks and opium dens, with professional beggars and Lascar attendants.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "Upper Swandam Lane is a vile alley lurking behind the high wharves which line the north side of the river to the east of London Bridge.",
+            "para": 13,
+            "source": "06_man_with_the_twisted_lip"
+          },
+          {
+            "quote": "a long, low room, thick and heavy with the brown opium smoke, and terraced with wooden berths, like the forecastle of an emigrant ship.",
+            "para": 13,
+            "source": "06_man_with_the_twisted_lip"
+          },
+          {
+            "quote": "There is a trap-door at the back of that building, near the corner of Paul’s Wharf, which could tell some strange tales of what has passed through it upon the moonless nights.",
+            "para": 39,
+            "source": "06_man_with_the_twisted_lip"
+          }
+        ],
+        "support_count": 7
+      },
+      {
+        "text": "Many characters have pasts abroad, in America or Australia, and bring that history back to England.",
+        "basis": "사실",
+        "evidence": [
+          {
+            "quote": "They appear to have avoided the society of the neighbouring English families and to have led retired lives,",
+            "para": 16,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "Mr. McCarthy was the only man alive who had known dad in the old days in Victoria.",
+            "para": 90,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "One day a gold convoy came down from Ballarat to Melbourne, and we lay in wait for it and attacked it.",
+            "para": 203,
+            "source": "04_boscombe_valley_mystery"
+          }
+        ],
+        "support_count": 7
+      }
+    ],
+    "events": [
+      {
+        "summary": "The King of Bohemia, arriving masked, asks Holmes to recover a photograph and letters from his past relationship with Irene Adler, offering unlimited expenses and an advance of 1,000 pounds.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "King of Bohemia",
+          "Irene Adler",
+          "Godfrey Norton"
+        ],
+        "evidence": [
+          {
+            "quote": "“You are right,” he cried; “I am the King. Why should I attempt to conceal it?”",
+            "para": 56,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "Some five years ago, during a lengthy visit to Warsaw, I made the acquaintance of the well-known adventuress, Irene Adler.",
+            "para": 60,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "There are three hundred pounds in gold and seven hundred in notes,",
+            "para": 114,
+            "source": "01_scandal_in_bohemia"
+          }
+        ],
+        "source": "01_scandal_in_bohemia"
+      },
+      {
+        "summary": "Holmes, in disguise, witnesses Irene's marriage to Godfrey Norton and uses a staged fire alarm to learn where she hid the photograph, but she leaves England before he can act, so he finds only a photograph of her and a letter saying she had recognized him, and he asks the King for her photograph as his reward.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "King of Bohemia",
+          "Irene Adler",
+          "Godfrey Norton"
+        ],
+        "evidence": [
+          {
+            "quote": "Suddenly, to my surprise, the three at the altar faced round to me, and Godfrey Norton came running as hard as he could towards me.",
+            "para": 139,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "At the same instant I saw him raise his hand and at the signal I tossed my rocket into the room with a cry of “Fire!”",
+            "para": 195,
+            "source": "01_scandal_in_bohemia"
+          },
+          {
+            "quote": "I caught a glimpse of it as she half drew it out.",
+            "para": 208,
+            "source": "01_scandal_in_bohemia"
+          }
+        ],
+        "source": "01_scandal_in_bohemia"
+      },
+      {
+        "summary": "Pawnbroker Jabez Wilson, a red-haired man, hired Holmes after the Red-Headed League job he had won, copying an encyclopedia for weekly pay, suddenly ended with a notice of dissolution and the League turned out not to exist.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Jabez Wilson",
+          "Vincent Spaulding",
+          "Mr. Merryweather"
+        ],
+        "evidence": [
+          {
+            "quote": "I wish to the Lord, Mr. Wilson, that I was a red-headed man.",
+            "para": 41,
+            "source": "02_red_headed_league"
+          },
+          {
+            "quote": "With that he seized my hair in both his hands, and tugged until I yelled with the pain.",
+            "para": 61,
+            "source": "02_red_headed_league"
+          },
+          {
+            "quote": "Eight weeks passed away like this, and I had written about Abbots and Archery and Armour and Architecture and Attica",
+            "para": 88,
+            "source": "02_red_headed_league"
+          }
+        ],
+        "source": "02_red_headed_league"
+      },
+      {
+        "summary": "Holmes deduced that the League was a ruse to keep Wilson out of his shop while thieves tunneled from his cellar toward the adjoining bank, and he waited in the vault with the police and the bank's director to catch John Clay and his accomplice.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Jabez Wilson",
+          "Vincent Spaulding",
+          "Mr. Merryweather"
+        ],
+        "evidence": [
+          {
+            "quote": "The cellar! There was the end of this tangled clue.",
+            "para": 207,
+            "source": "02_red_headed_league"
+          },
+          {
+            "quote": "I was ascertaining whether the cellar stretched out in front or behind.",
+            "para": 208,
+            "source": "02_red_headed_league"
+          },
+          {
+            "quote": "Saturday would suit them better than any other day, as it would give them two days for their escape.",
+            "para": 210,
+            "source": "02_red_headed_league"
+          }
+        ],
+        "source": "02_red_headed_league"
+      },
+      {
+        "summary": "Miss Mary Sutherland asks Holmes to find her fiancé Hosmer Angel, who vanished from a cab on their wedding day on the way to the church.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Miss Sutherland",
+          "Mary Sutherland",
+          "Hosmer Angel"
+        ],
+        "evidence": [
+          {
+            "quote": "I would give it all to know what has become of Mr. Hosmer Angel.",
+            "para": 17,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "but he never did, and when the cabman got down from the box and looked there was no one there!",
+            "para": 56,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "I should like an accurate description of him and any letters of his which you can spare.",
+            "para": 71,
+            "source": "03_case_of_identity"
+          }
+        ],
+        "source": "03_case_of_identity"
+      },
+      {
+        "summary": "Holmes matches the flaws in the typewritten letters to those of her stepfather James Windibank and exposes him as Angel in disguise, courting her to keep control of her income, then drives him out.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Miss Sutherland",
+          "Mary Sutherland",
+          "Hosmer Angel"
+        ],
+        "evidence": [
+          {
+            "quote": "Not only that, but the signature is typewritten.",
+            "para": 94,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "stepping over and turning the key in the door",
+            "para": 118,
+            "source": "03_case_of_identity"
+          },
+          {
+            "quote": "he appears as Mr. Hosmer Angel, and keeps off other lovers by making love himself.",
+            "para": 124,
+            "source": "03_case_of_identity"
+          }
+        ],
+        "source": "03_case_of_identity"
+      },
+      {
+        "summary": "Holmes takes Watson to Boscombe Valley, where James McCarthy has been arrested for murdering his father, and decides to work from the assumption that the son's account is true.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Lestrade",
+          "Turner",
+          "James McCarthy"
+        ],
+        "evidence": [
+          {
+            "quote": "I will explain the state of things to you, as far as I have been able to understand it, in a very few words.",
+            "para": 15,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "The head had been beaten in by repeated blows of some heavy and blunt weapon.",
+            "para": 19,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "No, sir, I shall approach this case from the point of view that what this young man says is true",
+            "para": 68,
+            "source": "04_boscombe_valley_mystery"
+          }
+        ],
+        "source": "04_boscombe_valley_mystery"
+      },
+      {
+        "summary": "Reading the ground at the pool and clues like \"Cooee,\" the dying word \"rat\" (Ballarat), and the grey coat, Holmes identifies the killer as John Turner, a man from Ballarat who confesses, and Holmes spares him and clears James, who is acquitted.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Lestrade",
+          "Turner",
+          "James McCarthy"
+        ],
+        "evidence": [
+          {
+            "quote": "These are young McCarthy’s feet.",
+            "para": 134,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "We have come now out of mere vagueness to the definite conception of an Australian from Ballarat with a grey cloak.",
+            "para": 169,
+            "source": "04_boscombe_valley_mystery"
+          },
+          {
+            "quote": "I know all about McCarthy.",
+            "para": 191,
+            "source": "04_boscombe_valley_mystery"
+          }
+        ],
+        "source": "04_boscombe_valley_mystery"
+      },
+      {
+        "summary": "John Openshaw came to Holmes for help after his uncle and then his father, each of whom had received a letter containing five orange pips, died in apparently accidental or suicidal ways, and he suspected a conspiracy.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "John Openshaw",
+          "John",
+          "Colonel Openshaw"
+        ],
+        "evidence": [
+          {
+            "quote": "It is a hereditary matter; so in order to give you an idea of the facts, I must go back to the commencement of the affair.",
+            "para": 33,
+            "source": "05_five_orange_pips"
+          },
+          {
+            "quote": "Opening it hurriedly, out there jumped five little dried orange pips, which pattered down upon his plate.",
+            "para": 37,
+            "source": "05_five_orange_pips"
+          },
+          {
+            "quote": "We found him, when we went to search for him, face downward in a little green-scummed pool, which lay at the foot of the garden.",
+            "para": 44,
+            "source": "05_five_orange_pips"
+          }
+        ],
+        "source": "05_five_orange_pips"
+      },
+      {
+        "summary": "Holmes deduced that the remnants of the Ku Klux Klan were hunting the family over the documents and that the sailors behind the threats were on a sailing ship; after Openshaw was found dead in the river, Holmes traced the ship Lone Star and sent its captain an envelope of five pips, and the ship was lost in a storm.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "John Openshaw",
+          "John",
+          "Colonel Openshaw"
+        ],
+        "evidence": [
+          {
+            "quote": "I think that those seven weeks represented the difference between the mail-boat which brought the letter and the sailing vessel which brought the writer.",
+            "para": 123,
+            "source": "05_five_orange_pips"
+          },
+          {
+            "quote": "In this way you see K. K. K. ceases to be the initials of an individual and becomes the badge of a society.",
+            "para": 127,
+            "source": "05_five_orange_pips"
+          },
+          {
+            "quote": "It may well have been cause and effect.",
+            "para": 133,
+            "source": "05_five_orange_pips"
+          }
+        ],
+        "source": "05_five_orange_pips"
+      },
+      {
+        "summary": "Mrs. St. Clair's husband Neville vanished after she glimpsed him at an upper window of an opium den in Upper Swandam Lane, so Holmes took up the case, found a disguised Neville in police custody, and suspected foul play when his coat, full of coins, turned up in the river.",
+        "participants": [
+          "Dr. Watson",
+          "Sherlock Holmes",
+          "Neville St. Clair",
+          "Mrs. St. Clair",
+          "Hugh Boone"
+        ],
+        "evidence": [
+          {
+            "quote": "I have hoped to find a clue in the incoherent ramblings of these sots, as I have done before now.",
+            "para": 39,
+            "source": "06_man_with_the_twisted_lip"
+          },
+          {
+            "quote": "she suddenly heard an ejaculation or cry, and was struck cold to see her husband looking down at her",
+            "para": 59,
+            "source": "06_man_with_the_twisted_lip"
+          },
+          {
+            "quote": "At the foot of the stairs, however, she met this Lascar scoundrel of whom I have spoken, who thrust her back",
+            "para": 60,
+            "source": "06_man_with_the_twisted_lip"
+          }
+        ],
+        "source": "06_man_with_the_twisted_lip"
+      },
+      {
+        "summary": "Holmes revealed that the cripple held for the murder was in fact the missing Neville St. Clair, a respectable man who secretly lived as a beggar to pay his debts, and he arranged for the matter to be hushed up if the begging stopped.",
+        "participants": [
+          "Dr. Watson",
+          "Sherlock Holmes",
+          "Neville St. Clair",
+          "Mrs. St. Clair",
+          "Hugh Boone"
+        ],
+        "evidence": [
+          {
+            "quote": "Holmes stooped to the water-jug, moistened his sponge, and then rubbed it twice vigorously across and down the prisoner’s face.",
+            "para": 194,
+            "source": "06_man_with_the_twisted_lip"
+          },
+          {
+            "quote": "The case would then never go into court at all.",
+            "para": 204,
+            "source": "06_man_with_the_twisted_lip"
+          },
+          {
+            "quote": "You are the first who have ever heard my story.",
+            "para": 206,
+            "source": "06_man_with_the_twisted_lip"
+          }
+        ],
+        "source": "06_man_with_the_twisted_lip"
+      },
+      {
+        "summary": "After Peterson brought Holmes a hat and a goose found on Christmas morning and the Countess of Morcar's blue carbuncle turned up in the goose's crop, Holmes advertised for the owner, Henry Baker, and traced the goose through the Alpha Inn and Breckinridge to Mrs. Oakshott of Brixton Road.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Peterson",
+          "Breckinridge",
+          "Ryder"
+        ],
+        "evidence": [
+          {
+            "quote": "a row broke out between this stranger and a little knot of roughs",
+            "para": 10,
+            "source": "07_blue_carbuncle"
+          },
+          {
+            "quote": "See what my wife found in its crop!",
+            "para": 50,
+            "source": "07_blue_carbuncle"
+          },
+          {
+            "quote": "Here is the stone; the stone came from the goose, and the goose came from Mr. Henry Baker, the gentleman with the bad hat and all the other characteristics with which I have bored you.",
+            "para": 61,
+            "source": "07_blue_carbuncle"
+          }
+        ],
+        "source": "07_blue_carbuncle"
+      },
+      {
+        "summary": "Holmes then tracked down James Ryder and showed him the stone, revealed how Ryder and the maid Catherine Cusack had framed the plumber Horner for the theft, heard Ryder's confession that he hid the jewel in a goose that was later lost among the others, and let him go.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Peterson",
+          "Breckinridge",
+          "Ryder"
+        ],
+        "evidence": [
+          {
+            "quote": "My name is Sherlock Holmes.",
+            "para": 161,
+            "source": "07_blue_carbuncle"
+          },
+          {
+            "quote": "Holmes unlocked his strong-box and held up the blue carbuncle, which shone out like a star, with a cold, brilliant, many-pointed radiance.",
+            "para": 178,
+            "source": "07_blue_carbuncle"
+          },
+          {
+            "quote": "Then, when he had left, you rifled the jewel-case, raised the alarm, and had this unfortunate man arrested.",
+            "para": 183,
+            "source": "07_blue_carbuncle"
+          }
+        ],
+        "source": "07_blue_carbuncle"
+      },
+      {
+        "summary": "Helen Stoner consults Holmes about her violent stepfather, Dr. Roylott, who had a financial motive to stop his stepdaughters from marrying, and about her twin sister's unexplained death two years earlier, which ended with the words 'speckled band'.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Helen Stoner",
+          "Miss Roylott",
+          "Miss Stoner"
+        ],
+        "evidence": [
+          {
+            "quote": "My name is Helen Stoner, and I am living with my stepfather",
+            "para": 21,
+            "source": "08_speckled_band"
+          },
+          {
+            "quote": "he beat his native butler to death and narrowly escaped a capital sentence.",
+            "para": 23,
+            "source": "08_speckled_band"
+          },
+          {
+            "quote": "Suddenly, amid all the hubbub of the gale, there burst forth the wild scream of a terrified woman.",
+            "para": 49,
+            "source": "08_speckled_band"
+          }
+        ],
+        "source": "08_speckled_band"
+      },
+      {
+        "summary": "After examining the Stoke Moran house (the dummy bell-rope, the ventilator, the bolted-down bed, the saucer of milk and the safe), Holmes keeps watch in the girl's room, strikes at the bell-rope in the dark, and finds Roylott dead with a swamp adder around his head, which reveals that he had used the snake as his murder method.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Helen Stoner",
+          "Miss Roylott",
+          "Miss Stoner"
+        ],
+        "evidence": [
+          {
+            "quote": "Why, it’s a dummy,",
+            "para": 148,
+            "source": "08_speckled_band"
+          },
+          {
+            "quote": "A ventilator is made, a cord is hung, and a lady who sleeps in the bed dies.",
+            "para": 209,
+            "source": "08_speckled_band"
+          },
+          {
+            "quote": "Holmes sprang from the bed, struck a match, and lashed furiously with his cane at the bell-pull.",
+            "para": 235,
+            "source": "08_speckled_band"
+          }
+        ],
+        "source": "08_speckled_band"
+      },
+      {
+        "summary": "Hydraulic engineer Victor Hatherley was hired by Colonel Lysander Stark to inspect a supposedly broken hydraulic press at a remote house for a night's pay of fifty guineas, but he realized the fuller's-earth story was a lie, was locked in the press room, and escaped, losing his thumb.",
+        "participants": [
+          "Colonel Lysander Stark",
+          "Sherlock Holmes",
+          "Mr. Hatherley",
+          "Dr. Watson",
+          "Victor Hatherley"
+        ],
+        "evidence": [
+          {
+            "quote": "How would fifty guineas for a night’s work suit you?",
+            "para": 61,
+            "source": "09_engineers_thumb"
+          },
+          {
+            "quote": "I took the lamp from him, and I examined the machine very thoroughly.",
+            "para": 115,
+            "source": "09_engineers_thumb"
+          },
+          {
+            "quote": "He took a step backward, slammed the little door, and turned the key in the lock.",
+            "para": 119,
+            "source": "09_engineers_thumb"
+          }
+        ],
+        "source": "09_engineers_thumb"
+      },
+      {
+        "summary": "Holmes reasoned that the long coach ride had only gone out and back, so the criminals' house had to be at Eyford, but when they got there the house was burning, the gang had fled untraced, and the machine was ruined.",
+        "participants": [
+          "Colonel Lysander Stark",
+          "Sherlock Holmes",
+          "Mr. Hatherley",
+          "Dr. Watson",
+          "Victor Hatherley"
+        ],
+        "evidence": [
+          {
+            "quote": "“Six out and six back. Nothing simpler.",
+            "para": 155,
+            "source": "09_engineers_thumb"
+          },
+          {
+            "quote": "“That’s it!” cried Hatherley, in intense excitement.",
+            "para": 169,
+            "source": "09_engineers_thumb"
+          },
+          {
+            "quote": "from that day to this no word has ever been heard either of the beautiful woman, the sinister German, or the morose Englishman.",
+            "para": 171,
+            "source": "09_engineers_thumb"
+          }
+        ],
+        "source": "09_engineers_thumb"
+      },
+      {
+        "summary": "Lord St. Simon consulted Holmes after his bride, Hatty Doran, vanished from their wedding breakfast, having dropped her bouquet, spoken with a maid, and been seen with Flora Millar, the ex-dancer who had been arrested for causing a disturbance.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Lord St. Simon",
+          "Lestrade",
+          "Mr. Moulton"
+        ],
+        "evidence": [
+          {
+            "quote": "I will call at four o’clock in the afternoon",
+            "para": 16,
+            "source": "10_noble_bachelor"
+          },
+          {
+            "quote": "At the wedding breakfast.",
+            "para": 31,
+            "source": "10_noble_bachelor"
+          },
+          {
+            "quote": "The bride, who had fortunately entered the house before this unpleasant interruption, had sat down to breakfast with the rest, when she complained of a sudden indisposition and retired to her room.",
+            "para": 39,
+            "source": "10_noble_bachelor"
+          }
+        ],
+        "source": "10_noble_bachelor"
+      },
+      {
+        "summary": "Holmes deduced that the bride had seen a former husband from America in the church, traced the couple through the hotel bill and register to Gordon Square, and brought Francis Moulton and his wife (the bride) before St. Simon, who left coldly.",
+        "participants": [
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Lord St. Simon",
+          "Lestrade",
+          "Mr. Moulton"
+        ],
+        "evidence": [
+          {
+            "quote": "She had gone off with a man, and the man was either a lover or was a previous husband—the chances being in favour of the latter.",
+            "para": 219,
+            "source": "10_noble_bachelor"
+          },
+          {
+            "quote": "His letters were to be forwarded to 226 Gordon Square; so thither I travelled",
+            "para": 223,
+            "source": "10_noble_bachelor"
+          },
+          {
+            "quote": "I glanced back and saw Frank standing and looking at me out of the first pew.",
+            "para": 206,
+            "source": "10_noble_bachelor"
+          }
+        ],
+        "source": "10_noble_bachelor"
+      },
+      {
+        "summary": "Banker Alexander Holder, who had taken the Beryl Coronet home as security for a £50,000 loan, asked Holmes for help after three beryls went missing from it and his son Arthur, who stayed silent about them, was arrested.",
+        "participants": [
+          "Sherlock Holmes",
+          "Mr. Holder",
+          "Dr. Watson",
+          "Alexander Holder",
+          "Arthur"
+        ],
+        "evidence": [
+          {
+            "quote": "I am Alexander Holder, of the banking firm of Holder & Stevenson, of Threadneedle Street.",
+            "para": 14,
+            "source": "11_beryl_coronet"
+          },
+          {
+            "quote": "that I should have £ 50,000 at once.",
+            "para": 21,
+            "source": "11_beryl_coronet"
+          },
+          {
+            "quote": "I did not breathe freely until I had taken it upstairs and locked it in the bureau of my dressing-room.",
+            "para": 35,
+            "source": "11_beryl_coronet"
+          }
+        ],
+        "source": "11_beryl_coronet"
+      },
+      {
+        "summary": "Holmes cleared Arthur by showing that Holder's niece Mary and Sir George Burnwell had taken the stones and run off together, and that Arthur had fought the thief for the coronet while keeping silent to protect her, and Holmes then recovered the stones from Burnwell.",
+        "participants": [
+          "Sherlock Holmes",
+          "Mr. Holder",
+          "Dr. Watson",
+          "Alexander Holder",
+          "Arthur"
+        ],
+        "evidence": [
+          {
+            "quote": "there has been an understanding between Sir George Burnwell and your niece Mary. They have now fled together.",
+            "para": 202,
+            "source": "11_beryl_coronet"
+          },
+          {
+            "quote": "In the scuffle, your son struck Sir George and cut him over the eye.",
+            "para": 208,
+            "source": "11_beryl_coronet"
+          },
+          {
+            "quote": "he had pursued the thief; had struggled with him; they had each tugged at the coronet",
+            "para": 214,
+            "source": "11_beryl_coronet"
+          }
+        ],
+        "source": "11_beryl_coronet"
+      },
+      {
+        "summary": "Violet Hunter, a governess, consulted Holmes about a well-paid post with the Rucastles, whose odd demands included cutting her hair, wearing a particular dress, and sitting with her back to the window.",
+        "participants": [
+          "Miss Hunter",
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Mr. Rucastle",
+          "나"
+        ],
+        "evidence": [
+          {
+            "quote": "Your salary with me, madam, would commence at £ 100 a year.",
+            "para": 34,
+            "source": "12_copper_beeches"
+          },
+          {
+            "quote": "We are willing to give £ 30 a quarter, or £ 120 a year",
+            "para": 62,
+            "source": "12_copper_beeches"
+          },
+          {
+            "quote": "Why should they give you £ 120 a year, when they could have their pick for £ 40?",
+            "para": 73,
+            "source": "12_copper_beeches"
+          }
+        ],
+        "source": "12_copper_beeches"
+      },
+      {
+        "summary": "Holmes deduced that Hunter had been hired to stand in for Alice Rucastle, who was locked away in the house, and the truth was confirmed when Mrs. Toller explained that Fowler had helped Alice escape, after which Rucastle was badly mauled by his own starved dog.",
+        "participants": [
+          "Miss Hunter",
+          "Sherlock Holmes",
+          "Dr. Watson",
+          "Mr. Rucastle",
+          "나"
+        ],
+        "evidence": [
+          {
+            "quote": "You have been brought there to personate someone, and the real person is imprisoned in this chamber.",
+            "para": 169,
+            "source": "12_copper_beeches"
+          },
+          {
+            "quote": "The skylight above was open, and the prisoner gone.",
+            "para": 180,
+            "source": "12_copper_beeches"
+          },
+          {
+            "quote": "There was the huge famished brute, its black muzzle buried in Rucastle’s throat, while he writhed and screamed upon the ground.",
+            "para": 194,
+            "source": "12_copper_beeches"
+          }
+        ],
+        "source": "12_copper_beeches"
+      }
+    ]
   }
 }
