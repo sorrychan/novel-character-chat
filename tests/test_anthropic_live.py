@@ -20,3 +20,24 @@ def test_small_model_answers_and_reports_usage() -> None:
     assert response.input_tokens > 0
     assert response.output_tokens > 0
     assert response.elapsed_sec > 0
+
+
+@pytest.mark.live
+def test_small_model_streams_pieces_then_usage() -> None:
+    from charbot.providers import LLMResponse
+
+    settings = get_settings()
+
+    items = list(
+        AnthropicProvider().stream(
+            model=settings.model_small,
+            system="한 문장으로만 답한다.",
+            messages=[Message(role="user", content="하늘은 왜 파래?")],
+            max_tokens=500,
+        )
+    )
+
+    *pieces, last = items
+    assert isinstance(last, LLMResponse)
+    assert "".join(pieces) == last.text != ""
+    assert last.output_tokens > 0

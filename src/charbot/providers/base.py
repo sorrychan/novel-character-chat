@@ -5,6 +5,7 @@
 2. 나중에 다른 회사 모델을 붙일 때 추출·대화·평가 코드를 건드리지 않으려고.
 """
 from abc import ABC, abstractmethod
+from collections.abc import Iterator
 from typing import Literal
 
 from pydantic import BaseModel
@@ -48,3 +49,18 @@ class Provider(ABC):
         max_tokens: int,
     ) -> LLMResponse:
         """응답 전체를 한 번에 받는다."""
+
+    @abstractmethod
+    def stream(
+        self,
+        *,
+        model: str,
+        system: str,
+        messages: list[Message],
+        max_tokens: int,
+    ) -> Iterator[str | LLMResponse]:
+        """글자 조각을 차례로 내놓고, 맨 마지막에 LLMResponse 하나를 내놓는다.
+
+        조각과 최종 결과를 한 줄기로 보내는 이유: 토큰 수와 걸린 시간은 응답이 다 끝나야 알 수 있다.
+        따로 물어보는 메서드를 두면 "스트림을 다 읽은 뒤에만 불러야 한다"는 순서를 호출하는 쪽이 기억해야 한다.
+        """

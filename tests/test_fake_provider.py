@@ -43,3 +43,18 @@ def test_extra_call_fails_loudly() -> None:
 
     with pytest.raises(AssertionError):
         ask(provider, "둘")
+
+
+def test_stream_gives_pieces_then_the_full_response() -> None:
+    from charbot.providers import LLMResponse
+
+    provider = FakeProvider(["감자 세 개"])
+
+    items = list(
+        provider.stream(model="fake", system="s", messages=[Message(role="user", content="q")], max_tokens=10)
+    )
+
+    *pieces, last = items
+    assert all(isinstance(p, str) for p in pieces) and len(pieces) > 1
+    assert isinstance(last, LLMResponse)
+    assert "".join(pieces) == last.text == "감자 세 개"

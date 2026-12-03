@@ -1,4 +1,6 @@
 """테스트용 가짜 Provider. 네트워크를 쓰지 않고, 미리 정해 둔 답을 순서대로 돌려준다."""
+from collections.abc import Iterator
+
 from charbot.providers.base import LLMResponse, Message, Provider
 
 
@@ -32,3 +34,17 @@ class FakeProvider(Provider):
             output_tokens=len(text.split()),
             elapsed_sec=0.0,
         )
+
+    def stream(
+        self,
+        *,
+        model: str,
+        system: str,
+        messages: list[Message],
+        max_tokens: int,
+    ) -> Iterator[str | LLMResponse]:
+        # 답을 두 글자씩 끊어서 내놓는다. 조각을 이어 붙이면 원래 답이 되는지 테스트할 수 있다.
+        response = self.generate(model=model, system=system, messages=messages, max_tokens=max_tokens)
+        for start in range(0, len(response.text), 2):
+            yield response.text[start : start + 2]
+        yield response

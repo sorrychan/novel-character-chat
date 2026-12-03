@@ -101,3 +101,25 @@ def test_no_summary_call_without_summary_model() -> None:
 
     assert len(provider.calls) == 6
     assert engine.summary == ""
+
+
+def test_streamed_reply_is_recorded_like_a_normal_reply() -> None:
+    provider = FakeProvider(["왜 불러?", "또 왜?"])
+    engine = ChatEngine(provider, "fake", persona="p")
+
+    pieces = [p for p in engine.reply_stream("얘") if isinstance(p, str)]
+    engine.reply("얘 2")
+
+    assert "".join(pieces) == "왜 불러?"
+    # 스트리밍으로 받은 답도 기록에 남아서 다음 호출에 같이 간다.
+    assert [m.content for m in provider.calls[1]["messages"]] == ["얘", "왜 불러?", "얘 2"]
+
+
+def test_reply_abandoned_midway_is_not_recorded() -> None:
+    engine = ChatEngine(FakeProvider(["왜 불러?"]), "fake", persona="p")
+
+    stream = engine.reply_stream("얘")
+    next(stream)  # 첫 조각만 받고 그만둔다(사용자가 화면을 닫은 경우)
+    stream.close()
+
+    assert engine.history == []

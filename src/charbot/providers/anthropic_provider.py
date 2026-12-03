@@ -5,6 +5,7 @@ SDK 사용법 확인: https://platform.claude.com/docs/en/api/messages 와
 """
 import logging
 import time
+from collections.abc import Iterator
 
 import anthropic
 
@@ -35,8 +36,30 @@ class AnthropicProvider(Provider):
             system=system,
             messages=[m.model_dump() for m in messages],
         )
-        elapsed = time.perf_counter() - started
+        return self._to_response(message, time.perf_counter() - started, max_tokens)
 
+    def stream(
+        self,
+        *,
+        model: str,
+        system: str,
+        messages: list[Message],
+        max_tokens: int,
+    ) -> Iterator[str | LLMResponse]:
+        started = time.perf_counter()
+        with self._client.messages.stream(
+            model=model,
+            max_tokens=max_tokens,
+            system=system,
+            messages=[m.model_dump() for m in messages],
+        ) as stream:
+            # text_stream은 답의 글자 조각만 준다. 모델이 생각한 내용(thinking)은 여기로 오지 않는다.
+            yield from stream.text_stream
+            message = stream.get_final_message()
+        yield self._to_response(message, time.perf_counter() - started, max_tokens)
+
+    def _to_response(self, message: anthropic.types.Message, elapsed: float, max_tokens: int) -> LLMResponse:
+        """SDK의 응답을 우리 LLMResponse로 바꾸고 로그를 남긴다. generate와 stream이 같이 쓴다."""
         # content는 블록 목록이고, 모델이 생각한 내용(thinking 블록)이 섞여 올 수 있다.
         # 그래서 첫 블록만 읽지 않고 text 블록만 골라 잇는다.
         text = "".join(block.text for block in message.content if block.type == "text")

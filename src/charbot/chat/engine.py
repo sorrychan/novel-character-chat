@@ -2,6 +2,7 @@
 
 요약과 검색은 각각 끌 수 있다. 메모리 구성 비교에서 조건을 하나씩 바꾸기 위해서다.
 """
+from collections.abc import Iterator
 from typing import Protocol
 
 from charbot.chat import prompts
@@ -111,7 +112,23 @@ class ChatEngine:
             messages=self.recent_messages(user_text),
             max_tokens=self._max_tokens,
         )
-        # 호출이 성공한 뒤에만 기록한다. 실패했을 때 사용자 말만 남으면 쌍이 깨진다.
+        self._record(user_text, response)
+        return response
+
+    def reply_stream(self, user_text: str) -> Iterator[str | LLMResponse]:
+        """reply와 같은 일을 하되 답을 글자 조각으로 흘려보낸다. 마지막에 LLMResponse가 나온다."""
+        self._fold_old_turns()
+        for piece in self._provider.stream(
+            model=self._model,
+            system=self.system_prompt(user_text),
+            messages=self.recent_messages(user_text),
+            max_tokens=self._max_tokens,
+        ):
+            if isinstance(piece, LLMResponse):
+                self._record(user_text, piece)
+            yield piece
+
+    def _record(self, user_text: str, response: LLMResponse) -> None:
+        # 호출이 성공한 뒤에만 기록한다. 실패하거나 중간에 끊겼을 때 사용자 말만 남으면 쌍이 깨진다.
         self.history.append(Message(role="user", content=user_text))
         self.history.append(Message(role="assistant", content=response.text))
-        return response

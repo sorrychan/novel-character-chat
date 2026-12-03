@@ -31,6 +31,7 @@ class LocalEmbedder:
 
     def _encode(self, texts: list[str], **kwargs) -> np.ndarray:
         # normalize_embeddings=True: 벡터 길이를 1로 맞춰 내적만으로 코사인 유사도를 구한다.
-        vectors = self._model.encode(texts, normalize_embeddings=True, **kwargs)
+        # 진행 막대를 끈다. 질문 하나를 임베딩할 때마다 막대가 찍혀서 터미널 대화 화면을 덮어썼다.
+        vectors = self._model.encode(texts, normalize_embeddings=True, show_progress_bar=False, **kwargs)
         # 반정밀도(bf16)로 도는 모델도 있어서 비교 계산은 float32로 통일한다.
         return np.asarray(vectors, dtype=np.float32)
