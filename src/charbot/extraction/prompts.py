@@ -25,12 +25,44 @@ SYSTEM = """너는 소설 원문에서 인물, 세계관, 사건 정보를 뽑�
 10. 설명이나 코드 블록 표시 없이 JSON 객체 하나만 출력한다."""
 
 
-def build_user_prompt(title: str, numbered_text: str) -> str:
+# 긴 작품을 청크로 나눠 추출할 때 덧붙이는 지시. 단편 하나를 통째로 넣을 때는 붙이지 않는다.
+FOCUS = """추가 지시
+- characters에는 다음 인물만 넣는다: {names}. 이 청크에 그 인물이 나오지 않으면 characters는 빈 목록으로 둔다.
+- 다른 인물은 따로 항목을 만들지 않는다. 위 인물의 relationships에서 target으로만 적는다.
+- world와 events는 인물과 상관없이 이 청크에 나온 것을 적는다. events는 이 청크에서 가장 중요한 것 3개까지만 적는다.
+- text, summary, description은 원문과 같은 언어로 쓴다. basis의 값은 스키마에 적힌 그대로 쓴다."""
+
+
+def build_user_prompt(title: str, numbered_text: str, focus: list[str] | None = None) -> str:
     # 스키마를 손으로 다시 적지 않고 Pydantic 모델에서 뽑는다.
     # 모델을 고치면 프롬프트도 같이 바뀌어서 둘이 어긋나지 않는다.
     schema = json.dumps(ExtractionResult.model_json_schema(), ensure_ascii=False)
+    extra = FOCUS.format(names=", ".join(focus)) + "\n\n" if focus else ""
     return (
         f"작품: {title}\n\n"
         f"출력할 JSON의 스키마:\n{schema}\n\n"
+        f"{extra}"
         f"원문:\n{numbered_text}"
     )
+
+
+# 병합: 청크마다 따로 뽑은 서술을 겹치는 것끼리 묶어 줄일 때 쓴다.
+CONSOLIDATE_SYSTEM = """소설의 여러 대목에서 따로 뽑은 서술 목록을, 겹치는 것끼리 묶어 줄인다.
+
+규칙
+1. 목록에 있는 내용만 쓴다. 새 내용이나 작품에 대해 이미 알고 있는 지식을 보태지 않는다.
+2. 뜻이 같은 서술은 하나로 합친다. 여러 대목에서 되풀이되는 것을 앞에 두고, 한 대목에만 나오는 사소한 것은 버려도 된다.
+3. 합친 항목마다 support에 그 근거가 된 서술의 번호를 적는다. 1개 이상, 많으면 대표적인 것 6개까지.
+4. basis가 다른 서술은 한 항목으로 합치지 않는다. 합친 항목의 basis는 묶인 서술의 basis와 같다.
+5. text는 {language}로 쓴다. 한 항목은 한 문장이다.
+6. 항목은 {max_items}개를 넘기지 않는다.
+7. 설명이나 코드 블록 표시 없이 JSON 객체 하나만 출력한다. 모양: {{"items": [{{"text": "...", "basis": "사실", "support": [3, 17]}}]}}"""
+
+# 병합: 대사 예시가 수백 개일 때 대표적인 것만 고른다. 대사는 고쳐 쓰지 않고 번호로만 고른다.
+SELECT_SYSTEM = """한 인물의 대사 목록에서, 그 인물의 말투와 사고방식이 가장 잘 드러나는 대사를 {max_items}개 고른다.
+
+규칙
+1. 서로 비슷한 대사는 하나만 고른다. 여러 편에서 고르게 고른다.
+2. 한 사건의 줄거리를 알아야만 뜻이 통하는 대사보다, 그것만 읽어도 인물이 드러나는 대사를 고른다.
+3. 대사를 고쳐 쓰지 않는다. 번호만 적는다.
+4. 설명이나 코드 블록 표시 없이 JSON 객체 하나만 출력한다. 모양: {{"ids": [4, 31, 120]}}"""

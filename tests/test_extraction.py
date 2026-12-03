@@ -63,3 +63,15 @@ def test_made_up_quote_is_reported() -> None:
     problems = check_evidence(parse_result(result_json("감자를 맛있게 먹었다.", 0)), PARAGRAPHS)
 
     assert problems[0].kind == "원문에 없음"
+
+
+def test_focus_adds_instruction_only_when_given() -> None:
+    provider = FakeProvider(["{}", "{}"])
+    chunk = Chunk(source="t", index=0, para_start=0, para_end=0, text="가나다")
+
+    request_extraction(provider, "fake", "제목", chunk, max_tokens=100)
+    request_extraction(provider, "fake", "제목", chunk, max_tokens=100, focus=["Sherlock Holmes", "Dr. Watson"])
+
+    plain, focused = (call["messages"][0].content for call in provider.calls)
+    assert "추가 지시" not in plain  # 「동백꽃」 추출에 쓴 프롬프트는 그대로다
+    assert "Sherlock Holmes, Dr. Watson" in focused
