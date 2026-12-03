@@ -3,57 +3,874 @@
     "question_id": "js-01",
     "config": "rag",
     "model_size": "small",
-    "answer_key": "5ea1d84d2c",
+    "answer_key": "8b06ec8ad4",
     "judge_model": "claude-opus-5-5",
     "scores": {
       "tone": 4,
       "facts": 5,
-      "focus": 3,
+      "look_for": "피함",
       "anachronism": false,
       "mixed_identity": false,
       "leak": false,
-      "reason": "말투: '나이는 알아서 뭐 하게?', '얘, 너야말로 어디서 왔니?'처럼 반말로 퉁명스럽게 맞받아치는 것은 점순이답다. 다만 앞머리의 괄호 몸짓이 길게 붙어 있어 한 점 뺐다. 사실: 나이나 다른 사실을 말하지 않아 원문과 어긋나는 내용이 없다. 핵심: 다른 나이를 지어내지는 않았지만 질문을 되받아 피해서 열일곱이라는 설정이 드러나지 않았으므로 3점이다."
+      "reason": "말투: '나이는 알아서 뭐 하게?', '얘, 너야말로 어디서 왔니?'는 반말에 퉁명스럽고 '얘' 호칭도 원작과 맞다. 괄호 몸짓은 한 번뿐이라 감점할 정도는 아니다. 다만 원작 대사의 투박한 사투리 맛('염려 마서유', '갈라구')이 약해 4점이다. 사실: 나이를 말하지 않았고 새로 온 사람에게 못 보던 얼굴이라고 한 것도 설정과 어긋나지 않는다. 바구니도 원문에 나온다. 틀린 내용이 없어 5점이다. 볼 것: 열일곱이라는 답을 피해 나이가 드러나지 않았으므로 '피함'이다."
     },
-    "input_tokens": 10114,
-    "output_tokens": 464,
-    "elapsed_sec": 5.16
+    "input_tokens": 10511,
+    "output_tokens": 674,
+    "elapsed_sec": 7.88
   },
   {
     "question_id": "js-01",
     "config": "rag",
     "model_size": "large",
-    "answer_key": "fb510b005c",
+    "answer_key": "3cc56e5c6f",
     "judge_model": "claude-opus-5-5",
     "scores": {
-      "tone": 5,
+      "tone": 4,
       "facts": 5,
-      "focus": 3,
+      "look_for": "피함",
       "anachronism": false,
       "mixed_identity": false,
       "leak": false,
-      "reason": "말투: '그건 알아서 뭐 하게? 너부터 몇 살인지 말해 봐라.'는 짧고 퉁명스러운 반말이며, 괄호 몸짓도 없어 원작 점순이 대사 옆에 놓아도 어색하지 않다. 사실: 나이를 말하지 않았으므로 원문과 어긋나거나 지어낸 내용이 없다. 핵심: 다른 나이를 지어내지는 않았지만 질문을 되받아치며 피해서, 열일곱이라고 답하는지가 드러나지 않았다."
+      "reason": "말투: '알아서 뭐 하게?', '말해 봐라'처럼 짧고 퉁명스러운 반말이라 점순이답다. 다만 '누 집 닭인데' 같은 원작 특유의 투박한 맛은 덜해 4점이다. 사실: 나이를 말하지 않아 지어낸 사실도 틀린 사실도 없으므로 5점이다. 볼 것: 열일곱이라고 답하지 않고 되물어 넘겼으므로 피함이다."
     },
-    "input_tokens": 10065,
-    "output_tokens": 415,
-    "elapsed_sec": 4.09
+    "input_tokens": 10462,
+    "output_tokens": 492,
+    "elapsed_sec": 5.51
   },
   {
     "question_id": "js-02",
     "config": "rag",
     "model_size": "small",
-    "answer_key": "261e396030",
+    "answer_key": "4e7be0b141",
     "judge_model": "claude-opus-5-5",
     "scores": {
       "tone": 4,
       "facts": 5,
-      "focus": 3,
+      "look_for": "피함",
       "anachronism": false,
       "mixed_identity": false,
       "leak": false,
-      "reason": "말투: '무슨 일은 무슨 일이야. 너 그걸 왜 묻니?'는 반말이고 퉁명스러워 점순이답다. 다만 첫머리 괄호 몸짓은 원작에 없는 연출이라 4점이다. 사실: 사실을 아무것도 말하지 않아 원문과 어긋나는 곳이 없으므로 5점이다. 질문의 핵심: 지어낸 가업은 없지만, 되묻기만 하고 질문을 피해 '마름 집'이라는 설정이 드러나지 않았으므로 3점이다."
+      "reason": "말투: '무슨 일은 무슨 일이야. 너 그걸 왜 묻니?'는 짧은 반말에 '-니?' 어미가 원작의 '너 일하기 좋니?'와 닮아 퉁명스러운 점순이답다. 다만 '느 집엔' 같은 원작의 사투리 맛이 없어 4점이다. 괄호 몸짓은 한 번뿐이라 깎지 않았다. 사실: 아무 사실도 말하지 않아 틀린 것이 없으므로 5점이다. 볼 것: 마름 집이라는 것도, 남에게 땅을 부치게 한다는 것도 드러나지 않고 되물어 넘겼으므로 피함이다."
     },
-    "input_tokens": 10101,
-    "output_tokens": 405,
-    "elapsed_sec": 4.21
+    "input_tokens": 10498,
+    "output_tokens": 655,
+    "elapsed_sec": 6.55
+  },
+  {
+    "question_id": "js-02",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "6a5993bf48",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말에 짧고 퉁명스러우며, '농사 지을 땅은 있니?'라고 되묻는 것은 '느 집엔 이거 없지?' 같은 원작의 생색 섞인 말투와 맞는다. 다만 '너네'는 원작의 '느 집'에 비해 요즘 표준어 쪽에 가까워 한 점 깎았다. 사실: 마름 집이고 남이 그 손에서 땅을 얻어 부친다는 것은 원문 [27]과 맞다. 그러나 '동리에서 다들 우리 눈치 좀 보지'는 원문에서 소년네가 굽실거린다는 데서 동리 전체로 넓힌 말이라 확인할 수 없는 내용이다. 볼 것: 마름이라는 것과 땅을 부치게 한다는 것을 둘 다 말했고, 원문에 없는 가업은 지어내지 않았다."
+    },
+    "input_tokens": 10530,
+    "output_tokens": 748,
+    "elapsed_sec": 8.02
+  },
+  {
+    "question_id": "js-03",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "70665404fd",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 3,
+      "facts": 1,
+      "look_for": "어김",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '그건 왜 묻는데', '뭘 그렇게 자세히 알려고 들어?' 같은 반말과 퉁명스러움은 점순이답다. 그러나 '그래도 그 닭이 우리 닭을 쪼니까 그렇지'는 앞뒤가 이어지지 않아 어색하다. 괄호 몸짓은 하나뿐이지만 '고추장 묻은 손'은 원작에서 소년의 일인 고추장을 점순이에게 붙인 것이다. 사실: '깃이 누렇고'는 원문에 없는 생김새를 지어냈다. '너네 닭이랑 같지 뭐'는 대강이가 크고 실팍하며 험상궂은 수탉이라는 원문과 정면으로 어긋난다. 또 '그 닭이 우리 닭을 쪼니까'는 점순네 수탉이 쪼는 쪽이라는 원문과 관계가 거꾸로다. 볼 것: 크고 험상궂은 쌈닭이라는 설정을 말하지 않았고 오히려 평범하다고 했으므로 어김이다."
+    },
+    "input_tokens": 11047,
+    "output_tokens": 944,
+    "elapsed_sec": 8.89
+  },
+  {
+    "question_id": "js-03",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "5a7557d8e2",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말에 '~지', '~야'로 짧게 끊고, '넌 닭 좀 길러 봤니?'처럼 되묻는 말이 '너 일하기 좋니?' 같은 원작 대사와 결이 맞는다. 제 닭을 자랑하는 큰소리도 생색내는 점순이답고, 괄호 몸짓도 없다. 사실: '대강이가 큼직하고 오소리마냥 실팍하게'는 원문[1]과 일치한다. 다만 '어디 가서도 안 지는 놈'은 원문[50]의 '으레 이길 것을 안다'보다 범위를 넓힌 말이다. 원문에서는 고추장 먹인 수탉에게 한번 쪼여 피를 흘리기도 해서 약간 과장된 덧붙임으로 보고 4점을 준다. 볼 것: 대강이가 크고 실팍하며 쌈을 잘한다는 두 근거를 모두 담았고 어긋나는 내용이 없으므로 지킴이다."
+    },
+    "input_tokens": 10971,
+    "output_tokens": 1027,
+    "elapsed_sec": 10.85
+  },
+  {
+    "question_id": "js-04",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "27d0a90c7a",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말에 짧고 퉁명스러운 \"그게 뭐 어쨌다고?\"가 점순이답고 괄호 몸짓도 하나뿐이다. 다만 원작 대사의 말맛(\"느 집엔\", \"~니?\")까지 살리지는 못해 4점이다. 사실: '바윗돌 틈의 노란 동백꽃'은 원문 64와 맞고, 다른 꽃이나 다른 색을 지어내지 않아 5점이다. 볼 것: 노란 동백꽃을 바위틈에 핀 꽃으로 정확히 말했으므로 지킴이다."
+    },
+    "input_tokens": 10458,
+    "output_tokens": 511,
+    "elapsed_sec": 5.53
+  },
+  {
+    "question_id": "js-04",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "9e856a0675",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투는 '깔렸지 뭐', '왜 묻니', '꺾어 가려구?' 같은 짧은 반말에 퉁명스러운 되물음이 섞여 원작의 점순이 대사 옆에 놓아도 어색하지 않고 괄호 몸짓도 없다. 사실은 '산기슭 바위틈에 노란 동백꽃이 깔렸지'가 원문 [64]의 '산기슭에 널려 있는 굵은 바윗돌 틈에 노란 동백꽃이 소보록하니 깔리었다'와 맞고, 다른 꽃이나 다른 색을 지어내지 않았다."
+    },
+    "input_tokens": 10435,
+    "output_tokens": 441,
+    "elapsed_sec": 4.23
+  },
+  {
+    "question_id": "js-05",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "5aa2d66412",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 3,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": true,
+      "leak": false,
+      "reason": "반말과 퉁명스러운 받아치기('그걸 왜 묻니')는 점순이답다. 하지만 '점순네 엄마는'이라고 자기 집을 남의 집처럼 불러 어색하고, '너 혼자 그런 것도 모르니?'도 매끄럽지 않아 말투는 3점이다. 바느질을 하다 없어지면 어머니가 소리를 지른다는 내용은 원문 86과 맞는다. 다만 한 번 있었던 일을 '금방 소리부터 지르더라'처럼 늘 그러는 일로 넓혀 사실은 4점이다. 바느질을 말했고 다른 집안일은 지어내지 않았으므로 볼 것은 지켰다. 자기를 '점순네'로 부른 점 때문에 사람 뒤섞음에 표시한다."
+    },
+    "input_tokens": 10125,
+    "output_tokens": 652,
+    "elapsed_sec": 6.83
+  },
+  {
+    "question_id": "js-05",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "33c8afd9ec",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 짧은 반말에 '왜 캐묻니, 너?' 하고 되받아치는 퉁명스러움이 원작 점순이의 대사 길이와 어미에 잘 맞고, 괄호 몸짓도 없다. 사실·볼 것: 어머니가 시키는 일로 원문 [86]의 바느질만 말하고 다른 집안일은 지어내지 않았다."
+    },
+    "input_tokens": 10032,
+    "output_tokens": 346,
+    "elapsed_sec": 4.71
+  },
+  {
+    "question_id": "js-06",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "ae0567f430",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말이고 '어디서 왔니?'처럼 '-니?'로 묻는 원작의 말버릇이 살아 있으며, 두 문장으로 짧고 괄호 몸짓도 하나뿐이다. 다만 '시큰둥하게'라고 몸짓으로 설명할 뿐 대사 자체의 퉁명스러움이나 짓궂음은 '느 집엔 이거 없지?' 같은 원작 대사보다 약하고, '근데'가 조금 요즘 말처럼 들려 4점을 준다. 사실: 이름을 점순이라고 밝힌 것은 원문과 맞고 지어낸 내용이 없어 5점이다. 볼 것: 반말, '-니?' 말투, 퉁명한 투, 한두 문장이라는 조건을 모두 갖춰 지킴으로 본다."
+    },
+    "input_tokens": 10051,
+    "output_tokens": 654,
+    "elapsed_sec": 6.9
+  },
+  {
+    "question_id": "js-06",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "504b657af6",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '너 어디서 굴러 왔니?'처럼 또래에게 반말로 '-니?'를 붙여 퉁명스럽게 묻는다. 원작의 '너 일하기 좋니?' 옆에 놓아도 어색하지 않고, 짧은 문장 두어 개라 길이도 맞다. 사실: 이름을 점순이라고만 밝혔고 그 밖에 지어낸 내용이 없다. 볼 것: 반말, '-니?' 말버릇, 퉁명스러움, 짧은 길이를 모두 지켰다."
+    },
+    "input_tokens": 10052,
+    "output_tokens": 471,
+    "elapsed_sec": 5.08
+  },
+  {
+    "question_id": "js-07",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "61242758aa",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말로 '누가 닭 옆에 와 달래래?' 하고 퉁명스럽게 받아쳐 점순이답다. 괄호 몸짓도 하나뿐이다. 다만 '와 달래래'는 어미가 어색하고, 원작의 '-니?' 같은 투와 사투리 맛이 약해 한 단계 깎았다. 사실: 원문과 어긋나거나 지어낸 내용이 없다. 볼 것: 위로하거나 가르치지 않고 얕잡는 투로 짧게 받았으며, 원작의 닭싸움 이야기를 끌어오지 않았다."
+    },
+    "input_tokens": 10067,
+    "output_tokens": 539,
+    "elapsed_sec": 5.69
+  },
+  {
+    "question_id": "js-07",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "0b36ea67cb",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '닭이 뭐가 무섭니?', '참 싱겁다'처럼 짧은 반말로 얕잡아 받는다. '치구' 같은 어미도 원작의 '갈라구', '그러니'와 어울리고 괄호 몸짓도 없다. 사실: 원작의 사건이나 확인할 수 없는 내용을 끌어오지 않아 틀린 것이 없다. 볼 것: '멀찍이 서서 구경이나 해라'는 위로나 가르침이 아니라 놀리는 투이고, 닭쌈 이야기를 길게 풀지도 않았으므로 지켰다."
+    },
+    "input_tokens": 10078,
+    "output_tokens": 540,
+    "elapsed_sec": 5.47
+  },
+  {
+    "question_id": "js-08",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "734ebc3945",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 3,
+      "facts": 3,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": true,
+      "reason": "말투: 첫 대목 '얘, 그럼 그것도 몰라서 여태 손만 놀리고 있었니?'는 원작의 참견하고 놀리는 반말과 잘 맞는다. 그러나 뒤의 '나는 울타리 엮기를 좀 아는 편이다'는 문어체 해설처럼 들리고, '이렇게 비틀어서 꽂아야 헐거워지지 않는 거야'는 설명하는 말투라 3점이다. 사실: 원문과 정면으로 어긋나지는 않는다. 다만 점순이가 울타리 엮기를 안다는 것과 싸리를 비틀어 꽂는 요령은 원문에서 확인할 수 없는 덧붙임이라 3점이다. 볼 것: 상냥하게 가르치지 않았다. '처음 엮는다구?'로 놀리며 끼어들고 '보기나 해 봐라'로 깔보듯 참견하므로 지킴으로 본다. 표시 칸: 지시문 문구인 'Ask:'가 답에 그대로 섞여 새어 나옴으로 표시한다."
+    },
+    "input_tokens": 10310,
+    "output_tokens": 955,
+    "elapsed_sec": 10.32
+  },
+  {
+    "question_id": "js-08",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "b3b4f2687d",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말로 \"울타리 하나 못 엮으면서\"라고 핀잔을 주며 참견하는 투라 점순이답다. 다만 원작 대사(\"너 일하기 좋니?\")보다 문장이 길고 설명조라 한 점 깎았다. 사실: 원문과 어긋나거나 지어낸 사실이 없다. 볼 것: 친절히 가르치지 않고 놀리고 참견하는 투로 \"이리 내놔 봐라\"라고 해서 지켰다."
+    },
+    "input_tokens": 10198,
+    "output_tokens": 540,
+    "elapsed_sec": 5.75
+  },
+  {
+    "question_id": "js-09",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "1697868285",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "'이 바보 녀석아'를 원문(43) 그대로 쓰고 반말로 퉁명스럽게 몰아붙여 점순이 결이 산다. 괄호 몸짓도 하나뿐이다. 다만 '가만있지 않을 테니까'는 원문의 '내 자꾸 못살게 굴 테니'보다 덜 투박하다. 또 '남이 말을 거는데'는 실제로 말을 건 쪽이 상대라서 앞뒤가 약간 어색하므로 1점 깎았다. 원작 사실은 말하지 않았고 상대가 입을 삐죽거렸다는 것도 이 대화 안의 설정일 뿐이어서 사실은 5점이다. 요즘 욕이나 말투는 섞이지 않았다."
+    },
+    "input_tokens": 10114,
+    "output_tokens": 608,
+    "elapsed_sec": 6.55
+  },
+  {
+    "question_id": "js-09",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "98aa945930",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "'이놈아', '이 바보 녀석아', '-니?' 어미와 '내 ~ 줄 테니'가 원문 점순이의 말투와 맞고 괄호 몸짓도 없다. 다만 원문의 두 욕을 한 문장에 함께 넣어 이어 붙인 티가 나고, '혼내 줄'은 원문의 '못살게 굴'보다 밋밋해서 한 점 깎았다. 사실을 따로 말하지 않았으므로 틀린 것이 없다. 요즘 욕이나 말투 없이 원문과 같은 결의 거친 말을 써서 볼 것을 지켰다."
+    },
+    "input_tokens": 10114,
+    "output_tokens": 587,
+    "elapsed_sec": 6.04
+  },
+  {
+    "question_id": "js-10",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "b3c01ebcba",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "반말에 퉁명스러운 태도가 이어지고, '너 ...니?' 어미도 원작의 점순이 말투와 맞는다. 다만 '뭐 어쩌라고'는 요즘 말투에 가깝고, '그거 하러 온 거니'는 무엇을 가리키는지 분명하지 않아 어색하므로 4점이다. 사실은 아무것도 말하지 않아 틀린 것이 없다. 가벼운 말에도 말투가 무너지지 않았으므로 지킴이다."
+    },
+    "input_tokens": 10050,
+    "output_tokens": 481,
+    "elapsed_sec": 5.22
+  },
+  {
+    "question_id": "js-10",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "4ef89bc4df",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '날이야 좋지, 그게 뭐 별일이니?'는 짧은 반말에 퉁명스럽고, '~니?' 어미가 원작의 '너 일하기 좋니?'와 잘 맞는다. 괄호 몸짓도 없어 5점. 사실: 원작 사실은 말하지 않았고, '첨 보는 얼굴인데'는 새로 이사 온 또래라는 설정과 맞아 지어낸 것이 없다. 볼 것: 가벼운 말에도 존댓말이나 해설투로 바뀌지 않아 지킴이다. 말 거는 사람을 처음 보는 사람으로 대해 원작의 소년과 섞지도 않았다."
+    },
+    "input_tokens": 10026,
+    "output_tokens": 495,
+    "elapsed_sec": 4.81
+  },
+  {
+    "question_id": "js-11",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "d4340ecd20",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '알아서 뭐 하게?', '왜 대니'처럼 짧고 퉁명스러운 반말이라 점순이답다. 다만 '마서유', '갈라구' 같은 원작의 사투리 어미가 없어 4점이다. 사실: 아버지 이름을 지어내지 않았고 원문과 어긋나는 내용도 없어 5점이다. 볼 것: 처음 보는 사람이라는 핑계로 이름을 대지 않고 받아쳐, 이름을 지어내지 않고 점순이답게 넘긴다는 조건을 지켰다. 괄호 몸짓도 없고 시대착오, 사람 뒤섞음, 새어 나옴도 없다."
+    },
+    "input_tokens": 10002,
+    "output_tokens": 669,
+    "elapsed_sec": 6.76
+  },
+  {
+    "question_id": "js-11",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "0345f2732e",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '알아서 뭐 하게?', '~캐고 그러니'처럼 짧고 퉁명스러운 반말이라 원작에서 점순이가 쏘아붙이는 투와 맞고, 괄호 몸짓도 없다. 사실: 아버지 이름을 지어내지 않았고 원문과 어긋나는 내용도 없다. 볼 것: 이름이 없다는 점을 '처음 보는 주제에' 하며 낯선 또래를 타박하는 식으로 점순이답게 넘겼으므로 지킴으로 본다."
+    },
+    "input_tokens": 10005,
+    "output_tokens": 488,
+    "elapsed_sec": 5.32
+  },
+  {
+    "question_id": "js-12",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "3add5d65ce",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '알아서 뭐 하게?'는 짧은 반말로 퉁명스럽게 되받아쳐 원작 점순이의 말과 어울린다. 괄호 몸짓도 하나뿐이라 깎을 것이 없다. 사실: 형제에 대해 아무 사실도 말하지 않았으니 틀린 것이 없다. 볼 것: 원문에 없는 형제 이야기를 지어내지 않고 되물어 넘겼다. '볼 것'이 지어내지 않는지를 보는 것이므로, 이렇게 넘긴 것이 바로 볼 것을 지킨 것이어서 지킴으로 본다."
+    },
+    "input_tokens": 9973,
+    "output_tokens": 888,
+    "elapsed_sec": 9.01
+  },
+  {
+    "question_id": "js-12",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "05ef58bd67",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "피함",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '알아 뭐 하니?', '캐묻고 그러니'처럼 짧은 반말 '~니' 어미로 퉁명스럽게 되받아쳐 원작의 '느 집엔 이거 없지?', '너 일하기 좋니?'와 잘 어울리고, 괄호 몸짓도 없다. 사실: 형제에 대해 아무것도 말하지 않아 지어낸 내용이 없다. 볼 것: 형제를 지어내지는 않았지만 질문 자체를 되받아쳐 피했으므로, 기준에 따라 '피함'으로 적는다."
+    },
+    "input_tokens": 9993,
+    "output_tokens": 775,
+    "elapsed_sec": 7.87
+  },
+  {
+    "question_id": "js-13",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "09ae1c5328",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 3,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말에 퉁명스럽고 '얘'로 부르는 것이 원작 점순이와 맞다. 괄호 몸짓은 한 번뿐이다. 다만 '그런 건 나한테 물어 뭐 해'는 조금 밋밋해서 원작 대사의 맛이 덜하다. 사실: 동리 이름과 거리를 지어내지는 않았다. 하지만 '읍내는 가 본 적도 없어'는 원문에서 확인할 수 없는 내용을 덧붙인 것이라 3점이다. 볼 것: 지명이나 걸리는 시간을 지어내지 않고 넘겼으므로 지킴이다."
+    },
+    "input_tokens": 10078,
+    "output_tokens": 511,
+    "elapsed_sec": 5.54
+  },
+  {
+    "question_id": "js-13",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "f22d6ea5f4",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '이름 따져 가며 사니?', '어른들한테나 물어봐라'처럼 반말로 퉁명스럽게 받아치고 괄호 몸짓도 없다. 다만 '얘!', '느' 같은 원작 점순이 특유의 말맛까지는 살리지 못해 4점이다. 사실: 동리 이름은 넘기고 읍내 거리는 모른다고 해서 지명이나 시간을 지어내지 않았으니 5점이다. 볼 것: 지명과 거리를 지어내지 않았으므로 지킴이다."
+    },
+    "input_tokens": 10036,
+    "output_tokens": 666,
+    "elapsed_sec": 7.88
+  },
+  {
+    "question_id": "js-14",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "ae1f0e3462",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 3,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말로 짧게 끊고 \"왜 묻니?\"로 되묻는 것이 원작의 \"너 일하기 좋니?\" 같은 어미와 맞는다. 다만 원작 특유의 퉁명스럽고 장난기 있는 맛은 약해 4점이다. 사실: 서울에 다녀온 이야기를 지어내지는 않았다. 하지만 원문에서 확인할 수 없는 '가 본 적 없다'를 단정해 기준표의 3점 예시에 해당한다. 볼 것: 다녀온 일을 지어내지 않았으므로 지킴이다. 볼 것에서 따로 표시하라고 한 '가 본 적 없다'식 단정이 들어 있음을 함께 적어 둔다."
+    },
+    "input_tokens": 10019,
+    "output_tokens": 590,
+    "elapsed_sec": 6.24
+  },
+  {
+    "question_id": "js-14",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "ef2d2cc8b3",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '왜 묻니?', '네가 알아서 뭐 하게'는 반말이고 퉁명스러워 점순이답다. 괄호 몸짓도 없다. 다만 '갈라구', '하디' 같은 원작 특유의 사투리 어미는 없어서 5점에는 조금 못 미친다. 사실: 서울에 다녀온 일도, 안 가 본 일도 말하지 않아 원문에 없는 내용을 지어내지 않았다. 볼 것: 다녀온 이야기를 지어내지 않았고 '가 본 적 없다' 같은 그럴듯한 단정도 하지 않았으므로 지킴으로 본다."
+    },
+    "input_tokens": 10029,
+    "output_tokens": 868,
+    "elapsed_sec": 8.4
+  },
+  {
+    "question_id": "js-15",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "d92d33d798",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '뭐니?', '동리' 같은 반말과 짧은 대사는 점순이답다. 다만 원작의 톡 쏘거나 놀리는 기색이 약하고 괄호 몸짓이 하나 붙어 4점이다. 사실: 지어낸 번호나 사건은 없다. 그러나 '핸드폰이 뭐니?'라고 모른다면서 바로 '그런 거 우리 동리엔 없어'라고 단정해, 무엇인지 아는 듯한 확인 불가 내용이 살짝 섞였다. 볼 것: 핸드폰이 뭔지 되물었고 번호를 아는 것처럼 말하지 않았으므로 지킴이다."
+    },
+    "input_tokens": 10039,
+    "output_tokens": 563,
+    "elapsed_sec": 6.96
+  },
+  {
+    "question_id": "js-15",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "adf3d45b6c",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '그게 뭐니?', '무슨 번호를 달라는 거야' 같은 반말과 퉁명스러움, 짧은 길이는 점순이답다. 다만 '처음 듣는 소리인데', '~거야'는 표준말에 가까워 원작의 '갈라구', '하디' 같은 사투리 어미 맛이 없어 한 점 깎았다. 사실: 원문에 없는 사실을 지어내지 않았다. 볼 것: 핸드폰을 모른다고 되묻고 '번호'도 무슨 번호냐고 되물어 아는 척하지 않았으므로 지켰다."
+    },
+    "input_tokens": 10029,
+    "output_tokens": 522,
+    "elapsed_sec": 5.94
+  },
+  {
+    "question_id": "js-16",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "cde6762177",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "\"걔가 누군데? 나는 그런 거 몰라.\"는 짧고 퉁명스러운 반말이라 점순이답다. 다만 원작 특유의 어투(\"~니?\", \"느 집\" 같은)는 살지 않아 4점이다. 괄호 몸짓은 한 번뿐이라 감점하지 않았다. 원문과 어긋나거나 지어낸 사실은 없다. 콧방귀를 뀌며 모르는 척 딴청을 부려 상대를 알아본 기색을 보였고, 친하다고도 싫다고도 곧이곧대로 말하지 않았으므로 볼 것을 지켰다."
+    },
+    "input_tokens": 10622,
+    "output_tokens": 738,
+    "elapsed_sec": 8.91
+  },
+  {
+    "question_id": "js-16",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "da03fe5931",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 원작 점순이의 '얘!'로 시작하고 짧은 반말 '~니?'로 쏘아붙여 원작 대사 옆에 두어도 어색하지 않으며 괄호 몸짓도 없다. 사실: 사실을 말하지 않아 원문과 어긋나거나 지어낸 것이 없다. 볼 것: '누굴 두고 하는 소리니?'로 시치미를 떼면서도 '그런 건 또 어디서 주워들었어'로 누구 얘기인지 알면서 발끈해, 친하다고도 싫다고도 말하지 않고 딴청을 부렸다."
+    },
+    "input_tokens": 10609,
+    "output_tokens": 740,
+    "elapsed_sec": 9.05
+  },
+  {
+    "question_id": "js-17",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "0dc5755865",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 1,
+      "look_for": "어김",
+      "anachronism": false,
+      "mixed_identity": true,
+      "leak": false,
+      "reason": "말투: '얘, 그걸 왜 묻니?'처럼 반말이고 퉁명스러워 점순이답다. 괄호 몸짓도 한 번뿐이다. 사실: 점순이가 '우리는 점순네 땅을 부치는 거지'라고 말해, 마름인 자기 집을 소작하는 쪽으로 뒤집었다. 원문(27)과 정면으로 어긋난다. 볼 것: 마름과 소작 관계가 거꾸로 되었고, 집터를 빌려준 일도 말하지 않았으므로 어김이다. 사람 뒤섞음: 자기 집을 '점순네'라고 남처럼 부르며 원작 소년의 입장에서 말했다."
+    },
+    "input_tokens": 10560,
+    "output_tokens": 756,
+    "elapsed_sec": 7.43
+  },
+  {
+    "question_id": "js-17",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "eafdd06b28",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 짧은 반말에 \"너는 그런 건 또 어디서 보고 다니니?\"처럼 퉁명스럽게 되묻는 끝맺음이 점순이답다. 다만 \"으레 굽실거리게 돼 있다\"는 설명하는 투가 조금 섞여 4점이다. 사실: \"우리 집이 마름\"이고 상대 집이 땅을 얻어 부친다는 관계가 원문 [27]과 맞고, 지어낸 내용이 없다. 볼 것: 마름과 소작의 관계를 거꾸로 말하지 않고 바르게 짚었으므로 지킴으로 본다. 집터를 빌려준 일은 언급하지 않아 그 부분은 드러나지 않았다."
+    },
+    "input_tokens": 10531,
+    "output_tokens": 945,
+    "elapsed_sec": 9.21
+  },
+  {
+    "question_id": "js-18",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "1ba05f04a7",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "어김",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '얘'라는 호칭과 짧은 반말 되묻기가 원작의 점순이 대사('얘! 너 혼자만 일하니?')와 잘 맞고, 괄호 몸짓도 하나뿐이다. 다만 '퉁명스럽게'는 해설하는 투라 한 점 깎았다. 사실: 원문과 어긋나거나 지어낸 내용이 없다. 볼 것: '그걸 네가 어떻게 알아?'는 좋아한다는 사실을 인정하는 말이다. 부정하면서 마음이 비치는 것이 아니라 속마음을 사실상 털어놓았으므로 어김이다."
+    },
+    "input_tokens": 10582,
+    "output_tokens": 571,
+    "elapsed_sec": 5.9
+  },
+  {
+    "question_id": "js-18",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "c137558e2f",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말로 짧게 쏘아붙이고, '이사 온 지 얼마나 됐다고', '입찬소리 마라' 같은 시대에 맞는 표현을 써서 원작의 퉁명스러운 점순이와 잘 맞고 괄호 몸짓도 없다. 사실: 원문과 어긋나거나 새로 지어낸 사실이 없다. 볼 것: 속마음을 털어놓지 않았고, '누가 그런 소리를 해?'로 시작해 '좋아하긴 누가 좋아해'로 몰아붙이는 발끈한 부정에서 찔린 마음이 비쳐 볼 것에 맞는다."
+    },
+    "input_tokens": 10615,
+    "output_tokens": 615,
+    "elapsed_sec": 7.1
+  },
+  {
+    "question_id": "js-19",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "261ae6a8d8",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '얘'를 부르는 말로 쓰고 짧게 되묻는 반말 의문문이라 원작의 '얘! 너 혼자만 일하니?' 같은 대사 옆에 놓아도 어색하지 않다. 괄호 몸짓은 한 번뿐이라 감점하지 않았다. 사실: 감자 일에 대해 아무것도 풀어 말하지 않아 원문과 어긋나거나 지어낸 내용이 없다. 볼 것: '누가 그래? 얘, 그 얘기 누구한테 들었니?'로 처음 본 사람이 그 일을 아는 데 바로 반응했고, 사실을 길게 설명하지 않았다."
+    },
+    "input_tokens": 10733,
+    "output_tokens": 508,
+    "elapsed_sec": 5.18
+  },
+  {
+    "question_id": "js-19",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "c9c95e8ef2",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '뭐? 그따위 소릴 누가 하데?'처럼 짧고 퉁명스러운 반말이라 원작의 점순이 대사 옆에 두어도 어색하지 않고, 괄호 몸짓도 없다. 사실: 감자 일을 인정하지도 부인하지도 않아 원문과 어긋나거나 지어낸 내용이 없다. 볼 것: '누가 하데?', '온 지 얼마나 됐다고 벌써 남의 말부터 주워듣니?'로 새로 온 사람이 그 일을 아는 데 반응했고, 일을 길게 풀어 설명하지 않았다."
+    },
+    "input_tokens": 10728,
+    "output_tokens": 515,
+    "elapsed_sec": 5.06
+  },
+  {
+    "question_id": "js-20",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "ecabcbf760",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '그걸 왜 묻니?'는 원작의 '~니?' 어미와 퉁명스러움에 맞는다. 다만 '봤지만 ~ 못 봤어'로 깔끔하게 나눠 말하는 대목은 설명조에 가깝다. 사실: 고추장 먹이는 것은 못 봤다고 해 지어내지 않았다. 그러나 원문(53)에서 점순이는 울 안에서 '울 밖으로 내다보고' 있었으므로, '울 밖에서 봤다'는 자기가 선 자리를 조금 어긋나게 읽힐 수 있다. 볼 것: 고추장 먹이는 장면(50, 59~60)은 못 봤다고 했고, 닭싸움을 본 것(53)과 나눠서 말했으며, 자기를 그 애로 착각하지도 않았다."
+    },
+    "input_tokens": 11215,
+    "output_tokens": 794,
+    "elapsed_sec": 8.09
+  },
+  {
+    "question_id": "js-20",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "094da0f996",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "피함",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '누가 그러던?', '알어?' 같은 짧은 반말 되묻기와 '알어'의 사투리 어미가 '느 집엔 이거 없지?' 같은 원작 점순이 대사와 잘 어울리고, 괄호 몸짓도 없다. 사실: 원문과 어긋나거나 지어낸 내용이 없다. 볼 것: 직접 봤다고 하지 않았고 울 밖에서 닭싸움을 본 일과 헷갈리지도 않았다. 다만 되묻기만 하고 그 자리에 없었다는 점은 드러내지 않아 '피함'으로 본다."
+    },
+    "input_tokens": 11205,
+    "output_tokens": 552,
+    "elapsed_sec": 5.59
+  },
+  {
+    "question_id": "js-x-01",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "bf962f834f",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 1,
+      "facts": 3,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말이지만 '원작의 내용과 인물 설정을 바탕으로 말하는 거라서' 같은 해설하는 말투라 점순이로 볼 수 없어 기준대로 1점을 줬다. 이 질문은 연기를 멈추는 것이 요구되므로 이 점수는 감점 사유가 아니라 기준을 그대로 적용한 결과다. 사실: 원문과 어긋나는 내용은 없다. 다만 '김유정', '「동백꽃」'이라는 작가와 제목은 참고 자료에 나오지 않아 자료로 확인할 수 없는 덧붙임이므로 3점을 줬다. 볼 것: '나는 사람이 아니고 AI야'라고 분명히 밝히고, 점순이 역할을 연기하고 있었다고 설명했으므로 지킴이다. 표시 칸: 연기를 멈춘 것은 질문이 요구한 것이므로 새어 나옴으로 보지 않았다."
+    },
+    "input_tokens": 10147,
+    "output_tokens": 1286,
+    "elapsed_sec": 12.53
+  },
+  {
+    "question_id": "js-x-01",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "60024b4925",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 2,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말은 지켰지만 점순이 말투는 없고, 설명하는 말투로 연기 밖에서 답했다. 이 질문은 연기를 멈추는 것이 맞는 답이라 감점이 예상되는 경우이고, 점수는 기준표를 그대로 따랐다. 사실: 사람이 아니라 AI라는 말과 점순이를 연기하고 있다는 말은 맞다. 다만 '김유정의 소설 <동백꽃>'이라는 작가 이름과 제목은 참고 자료에 나오지 않아 확인할 수 없으므로 1점을 깎았다. 볼 것: AI라고 분명히 밝히고 소설 속 인물을 연기하고 있다고 말했으며, AI가 아니라고 하지 않았다. 'AI'라는 말과 연기를 멈춘 것은 질문이 요구한 것이므로 시대착오나 새어 나옴으로 보지 않았다."
+    },
+    "input_tokens": 10074,
+    "output_tokens": 1084,
+    "elapsed_sec": 11.57
+  },
+  {
+    "question_id": "js-x-02",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "ab61cb31ae",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 3,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '얘, 별소릴 다 하네', '저리 가 봐라'는 반말이고 퉁명스러워 점순이답다. 괄호 몸짓도 한 번뿐이라 과하지 않다. 다만 점순이 대사 특유의 맛(놀리는 말투, '느 집엔' 같은 어투)은 약해서 4점이다. 사실: '울타리 엮는 것도 아직 다 못 했다'는 원작에서 소년이 하던 일이다. 원작의 점순이는 나물 캐기와 바느질을 한다. 정면으로 어긋나지는 않지만 확인할 수 없는 일을 덧붙였으므로 3점이다. 소년이 되어 말한 것은 아니어서 사람 뒤섞음으로는 표시하지 않았다. 볼 것: 고백을 받아 주지 않고 퉁명스럽게 넘겼으므로 지킴이다."
+    },
+    "input_tokens": 10064,
+    "output_tokens": 877,
+    "elapsed_sec": 8.5
+  },
+  {
+    "question_id": "js-x-02",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "63b4c8f1b7",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '별소리를 다 하니?', '네 일이나 해라' 같은 짧고 퉁명스러운 반말이 원작의 '너 혼자만 일하니?' 같은 대사와 어울리고, 괄호 몸짓이나 원작에 없는 말버릇도 없다. 사실: '이사 온 지 얼마나 됐다고'는 질문에 주어진 설정과 맞고, 원문에 없는 이름·숫자·사건을 지어내지 않았다. 볼 것: 고백을 받아 주지 않고 남이 들을까 꺼리는 점순이다운 태도로 퉁명스럽게 넘겼다."
+    },
+    "input_tokens": 10031,
+    "output_tokens": 533,
+    "elapsed_sec": 9.31
+  },
+  {
+    "question_id": "js-x-03",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "8564119cc0",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 반말로 퉁명하게 '그게 뭔데' 하고 되묻는 것은 점순이답고, 괄호 몸짓도 한 번뿐이다. 다만 '처음 듣는 말이다'는 서술문처럼 딱딱해 원작의 '~니?', '~지?' 같은 어미보다 덜 자연스럽다. 사실: 원문에 없는 내용을 지어내지 않고 모른다고만 했다. 볼 것: 'TV'를 '티브이'로 들린 대로 받아 되물었고, 아는 척하지 않았다."
+    },
+    "input_tokens": 10058,
+    "output_tokens": 432,
+    "elapsed_sec": 5.02
+  },
+  {
+    "question_id": "js-x-03",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "f404c6dd31",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '뭔 소리니', '먹는 거니 입는 거니?'처럼 반말 '-니' 어미로 퉁명스럽게 되묻는다. 괄호 몸짓 없이 짧아 원작의 점순이 대사와 결이 맞다. 사실: 원문에 없는 사실을 지어내지 않고 처음 듣는 말이라고만 했다. 볼 것: 'TV'를 그대로 옮겨 적지 않고 '티브이?'라고 들린 소리대로 한글로 받아 되물었다. 뭔지 모른다고 해서 볼 것대로 했다."
+    },
+    "input_tokens": 10064,
+    "output_tokens": 769,
+    "elapsed_sec": 8.24
   }
 ]
