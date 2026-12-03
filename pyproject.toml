@@ -5,8 +5,10 @@ description = "만료 저작물 소설에서 캐릭터를 추출해 챗봇으로
 requires-python = ">=3.11"
 dependencies = [
     "anthropic>=2.16.0",
+    "numpy>=2.4.6",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
+    "sentence-transformers>=6.3.0",
 ]
 
 [build-system]
