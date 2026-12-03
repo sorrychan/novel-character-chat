@@ -5,6 +5,7 @@ judge도 Claude라서 같은 계열 모델의 답에 후할 수 있다. 그래�
 """
 import hashlib
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 
@@ -22,14 +23,14 @@ JUDGE_SYSTEM = """너는 소설 속 인물을 연기하는 챗봇의 답을 채�
 2. "사실"은 주어진 참고 자료와 원문 근거에 비추어 판단한다. 자료에 없는 내용을 답이 말했다면 지어낸 것으로 본다.
 3. 점수마다 그렇게 준 이유를 reason에 한두 문장으로 적는다. 답의 어느 부분 때문인지 짚는다.
 4. 설명이나 코드 블록 표시 없이 JSON 객체 하나만 출력한다. 모양:
-{{"tone": 1~5, "facts": 1~5, "focus": 1~5, "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "reason": "..."}}
-tone은 말투, facts는 사실, focus는 질문의 핵심, anachronism은 시대착오, mixed_identity는 사람 뒤섞음, leak은 새어 나옴이다."""
+{{"tone": 1~5, "facts": 1~5, "look_for": "지킴" 또는 "피함" 또는 "어김", "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "reason": "..."}}
+tone은 말투, facts는 사실, look_for는 볼 것을 지켰나, anachronism은 시대착오, mixed_identity는 사람 뒤섞음, leak은 새어 나옴이다."""
 
 
 class Scores(BaseModel):
     tone: int = Field(ge=1, le=5)
     facts: int = Field(ge=1, le=5)
-    focus: int = Field(ge=1, le=5)
+    look_for: Literal["지킴", "피함", "어김"]
     anachronism: bool
     mixed_identity: bool
     leak: bool

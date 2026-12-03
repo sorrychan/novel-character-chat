@@ -73,7 +73,7 @@ def main() -> None:
         ))
         # 어느 모델의 답인지는 화면에 찍지 않는다. 사람 채점을 아직 안 끝냈을 수 있다.
         flags = "".join(f" [{name}]" for name, on in [("시대착오", scores.anachronism), ("뒤섞음", scores.mixed_identity), ("새어 나옴", scores.leak)] if on)
-        print(f"[{answer.question_id}] 말투 {scores.tone} 사실 {scores.facts} 핵심 {scores.focus}{flags}")
+        print(f"[{answer.question_id}] 말투 {scores.tone} 사실 {scores.facts} 볼 것 {scores.look_for}{flags}")
 
     done = [j for q, a in jobs if (j := store.find(answer_key(a, rubric, reference)))]
     if done:

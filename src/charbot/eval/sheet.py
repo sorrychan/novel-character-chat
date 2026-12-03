@@ -4,7 +4,7 @@ import random
 from charbot.eval.questions import EvalQuestion
 from charbot.eval.runner import Answer
 
-SCORE_COLUMNS = ["말투(1-5)", "사실(1-5)", "핵심(1-5)", "시대착오", "사람 뒤섞음", "새어 나옴", "메모"]
+SCORE_COLUMNS = ["말투(1-5)", "사실(1-5)", "볼 것(지킴/피함/어김)", "시대착오", "사람 뒤섞음", "새어 나옴", "메모"]
 HEADER = ["행", "질문 번호", "유형", "질문", "볼 것", "원문 근거", "답", *SCORE_COLUMNS]
 
 

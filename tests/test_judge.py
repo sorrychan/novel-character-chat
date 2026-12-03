@@ -13,7 +13,7 @@ ANSWER = Answer(
     question_id="q1", question=QUESTION.question, config="rag", model_size="small", model="비밀-모델",
     persona_key="k", reply="핸드폰이 뭐니?", passages=[], input_tokens=1, output_tokens=1, elapsed_sec=1.0,
 )
-GOOD = json.dumps({"tone": 5, "facts": 5, "focus": 4, "anachronism": False, "mixed_identity": False, "leak": False, "reason": "되물었다"})
+GOOD = json.dumps({"tone": 5, "facts": 5, "look_for": "피함", "anachronism": False, "mixed_identity": False, "leak": False, "reason": "되물었다"})
 
 
 def judge(provider):
@@ -33,7 +33,7 @@ def test_judge_sees_rubric_question_and_reply_but_not_the_model() -> None:
     assert "기준 문서" in call["system"]
     assert "핸드폰이 뭐니?" in request and "못 알아듣고 되묻는지" in request and "원문 전체" in request
     assert "비밀-모델" not in request and "small" not in request
-    assert (scores.tone, scores.focus, scores.anachronism) == (5, 4, False)
+    assert (scores.tone, scores.look_for, scores.anachronism) == (5, "피함", False)
 
 
 def test_score_outside_one_to_five_is_rejected_with_raw_response() -> None:
