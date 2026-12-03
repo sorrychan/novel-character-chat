@@ -56,8 +56,8 @@ def test_relationship_from_other_side_is_included_by_alias() -> None:
 
 
 def test_unnamed_narrator_note_only_for_other_characters() -> None:
-    assert "기록에 나오는 '나'는 네가 아니다" in persona()
-    assert "기록에 나오는 '나'는 네가 아니다" not in persona("나")
+    assert "지금 너에게 말을 거는 사람도 아니다" in persona()
+    assert "지금 너에게 말을 거는 사람도 아니다" not in persona("나")
 
 
 def test_unknown_character_is_an_error() -> None:

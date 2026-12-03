@@ -32,3 +32,22 @@ def test_only_recent_turns_are_sent_but_history_keeps_everything() -> None:
     assert sent == ["말3", "답3", "말4"]  # 직전 한 번의 주고받기 + 이번 말
     assert provider.calls[4]["messages"][0].role == "user"
     assert len(engine.history) == 10
+
+
+class FakeRetriever:
+    def search(self, query: str):
+        from charbot.retrieval.retriever import Passage
+
+        return [Passage(source="s", para_start=3, para_end=4, text=f"'{query}'로 찾은 대목")]
+
+
+def test_retrieved_passage_is_appended_to_persona() -> None:
+    provider = FakeProvider(["답"])
+    engine = ChatEngine(provider, "fake", persona="너는 점순이다.", retriever=FakeRetriever())
+
+    engine.reply("감자")
+
+    system = provider.calls[0]["system"]
+    assert system.startswith("너는 점순이다.")
+    assert "'감자'로 찾은 대목" in system
+    assert engine.last_passages[0].para_start == 3
