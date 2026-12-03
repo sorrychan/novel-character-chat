@@ -3,7 +3,7 @@
 지금 어디까지 만들었고 데이터가 어떻게 흐르는지 한눈에 보는 문서다. 단계가 끝날 때마다 고친다.
 아직 만들지 않은 부분은 "예정"이라고 적는다.
 
-마지막 갱신: 2026-12-03 (3단 메모리까지)
+마지막 갱신: 2026-12-03 (대화 API까지)
 
 ## 전체 흐름
 
@@ -25,7 +25,7 @@ flowchart TD
         MERGE --> CJ["characters.json"]
     end
 
-    subgraph 챗봇["캐릭터 챗봇 (페르소나 + 3단 메모리 완료, 스트리밍·API 예정)"]
+    subgraph 챗봇["캐릭터 챗봇 (완료)"]
         RC --> EMB["로컬 임베딩<br/>harrier-oss-v1-270m"]
         EMB --> RAG["원문 검색<br/>상위 3개 + 앞뒤 1문단"]
         CJ --> PERSONA["페르소나<br/>persona.py (코드로 조립)"]
@@ -44,7 +44,10 @@ flowchart TD
         JUDGE --> TABLE
     end
 
-    PROVIDER["providers/<br/>Provider 인터페이스 (완료)"]
+    API["FastAPI<br/>POST /chat, /chat/stream(SSE)"] --> ENGINE
+    ENGINE --> DB[("SQLite<br/>대화 기록")]
+    APP["Flutter 채팅 화면 (예정, 12/5)"] --> API
+    PROVIDER["providers/<br/>Provider 인터페이스 (완료)<br/>generate, stream"]
     EXT -.-> PROVIDER
     ENGINE -.-> PROVIDER
     RUN -.-> PROVIDER
