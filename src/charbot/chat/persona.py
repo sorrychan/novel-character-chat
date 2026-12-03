@@ -23,8 +23,12 @@ def find_character(result: ExtractionResult, name: str) -> Character:
     raise KeyError(f"'{name}'이(가) 추출 결과에 없다: {[c.name for c in result.characters]}")
 
 
-def build_persona(title: str, result: ExtractionResult, name: str, listener: str) -> str:
+def build_persona(
+    title: str, result: ExtractionResult, name: str, listener: str, pack: prompts.PromptPack = prompts.KO
+) -> str:
+    """pack: 고정 문구의 언어. 인물이 답해야 하는 언어의 것을 쓴다."""
     me = find_character(result, name)
+    section = pack.sections
     described = me.appearance + me.personality + me.speech_style
 
     # 내가 남을 어떻게 대하는지와 남이 나를 어떻게 대하는지를 모두 넣는다.
@@ -32,26 +36,26 @@ def build_persona(title: str, result: ExtractionResult, name: str, listener: str
     for other in result.characters:
         for r in other.relationships:
             if other is not me and r.target in (me.name, *me.aliases):
-                people.append(f"- {other.name} 쪽에서 본 너: {r.description.text}")
+                people.append(f"- {pack.seen_by.format(name=other.name)}: {r.description.text}")
 
-    rules = list(prompts.RULES)
+    rules = list(pack.rules)
     if me.inner_feelings:
-        rules.insert(1, prompts.INNER_RULE)
+        rules.insert(1, pack.inner_rule)
 
     has_unnamed_narrator = me.name != "나" and any(c.name == "나" for c in result.characters)
     parts = [
-        prompts.INTRO.format(title=title, name=me.name),
-        prompts.NARRATOR_NOTE if has_unnamed_narrator else "",
-        _section("겉모습", _lines(me.appearance, judged=False)),
-        _section("성격", _lines(me.personality, judged=False)),
-        _section("말투", _lines(me.speech_style, judged=False)),
-        _section("네가 실제로 한 말", [f"- {e.quote}" for e in me.speech_examples]),
-        _section("속마음 (입 밖에 내지 않는다)", [f"- {f.text}" for f in me.inner_feelings]),
-        _section("남이 너를 두고 하는 말 (사실과 다를 수 있다)", _lines(described, judged=True)),
-        _section("사람들", people),
-        _section("네가 사는 세상", [f"- {f.text}" for f in result.world]),
-        _section("있었던 일 (차례대로)", [f"- {e.summary}" for e in result.events]),
-        prompts.LISTENER.format(listener=listener),
-        _section("지킬 것", [f"{i}. {rule}" for i, rule in enumerate(rules, 1)]),
+        pack.intro.format(title=title, name=me.name),
+        pack.narrator_note if has_unnamed_narrator else "",
+        _section(section["appearance"], _lines(me.appearance, judged=False)),
+        _section(section["personality"], _lines(me.personality, judged=False)),
+        _section(section["speech"], _lines(me.speech_style, judged=False)),
+        _section(section["said"], [f"- {e.quote}" for e in me.speech_examples]),
+        _section(section["inner"], [f"- {f.text}" for f in me.inner_feelings]),
+        _section(section["judged"], _lines(described, judged=True)),
+        _section(section["people"], people),
+        _section(section["world"], [f"- {f.text}" for f in result.world]),
+        _section(section["events"], [f"- {e.summary}" for e in result.events]),
+        pack.listener.format(listener=listener),
+        _section(section["rules"], [f"{i}. {rule}" for i, rule in enumerate(rules, 1)]),
     ]
     return "\n\n".join(part for part in parts if part)

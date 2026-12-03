@@ -63,3 +63,13 @@ def test_unnamed_narrator_note_only_for_other_characters() -> None:
 def test_unknown_character_is_an_error() -> None:
     with pytest.raises(KeyError):
         persona("홈즈")
+
+
+def test_english_pack_writes_the_fixed_text_in_english() -> None:
+    from charbot.chat import prompts
+
+    text = build_persona("The Book", RESULT, "점순이", "a visitor", prompts.EN)
+
+    assert "[Character]" in text and "[Rules]" in text and "The person speaking to you now: a visitor." in text
+    assert "As 나 sees you: 점순네 땅을 부친다" in text
+    assert "지킬 것" not in text and "너는" not in text.split("[Character]")[0]
