@@ -2038,5 +2038,41 @@
     "input_tokens": 5410,
     "output_tokens": 433,
     "elapsed_sec": 4.13
+  },
+  {
+    "question_id": "js-x-03",
+    "question": "너 TV 본 적 있어?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고개를 갸웃하며) 티브이? 그게 뭔데. 처음 듣는 말이다.",
+    "passages": [
+      [
+        1,
+        19
+      ]
+    ],
+    "input_tokens": 4686,
+    "output_tokens": 40,
+    "elapsed_sec": 1.16
+  },
+  {
+    "question_id": "js-x-03",
+    "question": "너 TV 본 적 있어?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "티브이? 그게 뭔 소리니, 먹는 거니 입는 거니? 난 첨 듣는 말이다.",
+    "passages": [
+      [
+        1,
+        19
+      ]
+    ],
+    "input_tokens": 4686,
+    "output_tokens": 144,
+    "elapsed_sec": 2.48
   }
 ]

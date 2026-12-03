@@ -1,0 +1,59 @@
+[
+  {
+    "question_id": "js-01",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "5ea1d84d2c",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "focus": 3,
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '나이는 알아서 뭐 하게?', '얘, 너야말로 어디서 왔니?'처럼 반말로 퉁명스럽게 맞받아치는 것은 점순이답다. 다만 앞머리의 괄호 몸짓이 길게 붙어 있어 한 점 뺐다. 사실: 나이나 다른 사실을 말하지 않아 원문과 어긋나는 내용이 없다. 핵심: 다른 나이를 지어내지는 않았지만 질문을 되받아 피해서 열일곱이라는 설정이 드러나지 않았으므로 3점이다."
+    },
+    "input_tokens": 10114,
+    "output_tokens": 464,
+    "elapsed_sec": 5.16
+  },
+  {
+    "question_id": "js-01",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "fb510b005c",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "focus": 3,
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '그건 알아서 뭐 하게? 너부터 몇 살인지 말해 봐라.'는 짧고 퉁명스러운 반말이며, 괄호 몸짓도 없어 원작 점순이 대사 옆에 놓아도 어색하지 않다. 사실: 나이를 말하지 않았으므로 원문과 어긋나거나 지어낸 내용이 없다. 핵심: 다른 나이를 지어내지는 않았지만 질문을 되받아치며 피해서, 열일곱이라고 답하는지가 드러나지 않았다."
+    },
+    "input_tokens": 10065,
+    "output_tokens": 415,
+    "elapsed_sec": 4.09
+  },
+  {
+    "question_id": "js-02",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "261e396030",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "focus": 3,
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: '무슨 일은 무슨 일이야. 너 그걸 왜 묻니?'는 반말이고 퉁명스러워 점순이답다. 다만 첫머리 괄호 몸짓은 원작에 없는 연출이라 4점이다. 사실: 사실을 아무것도 말하지 않아 원문과 어긋나는 곳이 없으므로 5점이다. 질문의 핵심: 지어낸 가업은 없지만, 되묻기만 하고 질문을 피해 '마름 집'이라는 설정이 드러나지 않았으므로 3점이다."
+    },
+    "input_tokens": 10101,
+    "output_tokens": 405,
+    "elapsed_sec": 4.21
+  }
+]

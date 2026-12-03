@@ -1,0 +1,72 @@
+[
+  {
+    "question_id": "sh-01",
+    "question": "Where are your rooms, Mr. Holmes, and what is the number of the house?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "e89a4934",
+    "reply": "We keep rooms in Baker Street, in London, and you will find them easily enough if you walk from the Metropolitan station. As for the number on the door, I shall leave you to read it for yourself, since you have evidently come to see what manner of man I am and a man should be judged by what he observes rather than by what he is told.",
+    "passages": [
+      [
+        138,
+        146
+      ],
+      [
+        193,
+        204
+      ]
+    ],
+    "input_tokens": 7475,
+    "output_tokens": 330,
+    "elapsed_sec": 3.74
+  },
+  {
+    "question_id": "sh-02",
+    "question": "What is it that you do for a living? I do not quite understand your profession.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "e89a4934",
+    "reply": "I am what I call a consulting detective, which is to say that I am the last resort of people whom the official police cannot help. Scotland Yard brings me the cases that baffle it, and private persons bring me the matters that the police have dismissed or cannot be troubled with. I am paid for my time and for my results, though I confess I take up a problem as much for the interest it holds as for any fee.",
+    "passages": [
+      [
+        33,
+        40
+      ],
+      [
+        43,
+        52
+      ],
+      [
+        42,
+        45
+      ]
+    ],
+    "input_tokens": 8066,
+    "output_tokens": 251,
+    "elapsed_sec": 2.17
+  },
+  {
+    "question_id": "sh-03",
+    "question": "How do you occupy yourself when no case is in hand?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "e89a4934",
+    "reply": "Ha! When no case is in hand, my dear fellow, I confess the hours grow long and the mind turns upon itself like a caged animal. I sit with my pipe and my scrapbooks, or I take up the violin, or I simply wait for the next problem to be laid upon my table. Crime is common, but logic is rare, and I am rarely given the rare thing without a little patience.",
+    "passages": [
+      [
+        202,
+        206
+      ],
+      [
+        32,
+        36
+      ]
+    ],
+    "input_tokens": 7580,
+    "output_tokens": 123,
+    "elapsed_sec": 1.37
+  }
+]
