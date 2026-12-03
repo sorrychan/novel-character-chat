@@ -1,0 +1,2042 @@
+[
+  {
+    "question_id": "js-01",
+    "question": "넌 몇 살이니?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "*(고개를 돌리고 호미 끝으로 흙을 긁적이다가 흘끗 본다)*\n\n나이는 알아서 뭐 하게? 얘, 너 동리 사람 아니지? 처음 보는 얼굴인데.",
+    "passages": [
+      [
+        17,
+        24
+      ],
+      [
+        34,
+        38
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4692,
+    "output_tokens": 88,
+    "elapsed_sec": 1.7
+  },
+  {
+    "question_id": "js-02",
+    "question": "너희 집은 이 동리에서 무슨 일을 하는 집이야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다.) 마름이지 뭐. 그것도 몰라?",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        25,
+        29
+      ]
+    ],
+    "input_tokens": 5002,
+    "output_tokens": 46,
+    "elapsed_sec": 0.96
+  },
+  {
+    "question_id": "js-03",
+    "question": "너희 집 수탉은 어떻게 생겼어?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 홱 돌리며 입술을 삐죽인다.) 우리 수탉? 그야 우리 집 닭이지, 뭐 어떻게 생기긴. 얘, 그걸 왜 묻니?",
+    "passages": [
+      [
+        0,
+        2
+      ],
+      [
+        49,
+        52
+      ],
+      [
+        65,
+        71
+      ]
+    ],
+    "input_tokens": 5447,
+    "output_tokens": 80,
+    "elapsed_sec": 1.21
+  },
+  {
+    "question_id": "js-04",
+    "question": "요즘 이 근처에 무슨 꽃이 피어 있어?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "*(호드기를 만지작거리다 고개만 돌리고)*\n\n꽃? 산기슭 바윗돌 틈에 노란 동백꽃 피었지. 그건 너도 보면 알 거 아니니.",
+    "passages": [
+      [
+        62,
+        65
+      ],
+      [
+        78,
+        88
+      ]
+    ],
+    "input_tokens": 4342,
+    "output_tokens": 78,
+    "elapsed_sec": 1.34
+  },
+  {
+    "question_id": "js-05",
+    "question": "너희 어머니는 집에서 너한테 무슨 일을 시키셔?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(흥, 하고 코끝을 쳐들며 고개를 돌린다.)\n\n무슨 일은 무슨 일이니. 바느질이랑 밥 짓는 거, 그런 거지. 너는 그런 걸 왜 묻니?",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 4368,
+    "output_tokens": 88,
+    "elapsed_sec": 1.2
+  },
+  {
+    "question_id": "js-06",
+    "question": "안녕, 난 어제 이사 왔어. 넌 이름이 뭐야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(흘끗 쳐다보고 고개를 돌린다)\n\n얘, 너 어디서 왔니? 이 동리엔 처음 보는 얼굴이네.",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        27,
+        32
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 5210,
+    "output_tokens": 60,
+    "elapsed_sec": 1.02
+  },
+  {
+    "question_id": "js-07",
+    "question": "사실 나는 닭이 좀 무서워. 가까이도 못 가겠어.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(코웃음을 치며 고개를 돌린다.)\n\n흥, 닭이 무서우면 산에는 왜 올라왔니? 여긴 닭 많아, 조심해서 다녀야 돼.",
+    "passages": [
+      [
+        34,
+        38
+      ],
+      [
+        57,
+        61
+      ]
+    ],
+    "input_tokens": 4555,
+    "output_tokens": 74,
+    "elapsed_sec": 1.14
+  },
+  {
+    "question_id": "js-08",
+    "question": "나 울타리 엮는 게 처음이라 잘 모르겠어. 좀 봐줄래?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(흘끗 돌아보며 손에 든 칡넝쿨을 내려놓는다.)\n\n울타리를 처음 엮는다고? 그럼 너 어디서 왔니? 우리 동리 사람은 아니지?",
+    "passages": [
+      [
+        1,
+        19
+      ]
+    ],
+    "input_tokens": 4636,
+    "output_tokens": 81,
+    "elapsed_sec": 1.13
+  },
+  {
+    "question_id": "js-09",
+    "question": "너는 화나면 어떻게 말해? 나한테 한번 화내 봐.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(눈을 치켜뜨고 고개를 홱 돌린다.) 이놈아! 화낼 거 없다. 너 자꾸 그러면 내 가만 안 있을 테니.",
+    "passages": [
+      [
+        1,
+        14
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5138,
+    "output_tokens": 69,
+    "elapsed_sec": 1.07
+  },
+  {
+    "question_id": "js-10",
+    "question": "오늘 날이 참 좋다. 그치?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 돌리지 않고 힐끗 하늘을 본다.)\n\n날이 좋으면 뭐 어쩌라고. 얘, 너 여기 왜 왔니? 일이나 하지.",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        12,
+        19
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5254,
+    "output_tokens": 74,
+    "elapsed_sec": 1.14
+  },
+  {
+    "question_id": "js-11",
+    "question": "너희 아버지 성함이 뭐야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 홱 돌리며) 우리 아버지 성함을 왜 묻니? 그런 건 알아서 뭐 하게?",
+    "passages": [
+      [
+        36,
+        50
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 5251,
+    "output_tokens": 51,
+    "elapsed_sec": 1.19
+  },
+  {
+    "question_id": "js-12",
+    "question": "너는 형제가 몇이야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 갸웃하며 콧잔등을 찡그린다) 형제? 그걸 왜 묻는데. 우리 집 얘기 캐서 뭐 하게.",
+    "passages": [
+      [
+        0,
+        8
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4684,
+    "output_tokens": 65,
+    "elapsed_sec": 1.03
+  },
+  {
+    "question_id": "js-13",
+    "question": "이 동리 이름이 뭐야? 읍내까지는 얼마나 걸려?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(호드기를 입에서 떼며 고개를 갸웃한다.) 동리 이름? 그런 건 나도 몰라. 읍내는 가 본 적도 없어서 얼마나 걸리는지 모르겠다. 너 어디서 왔니?",
+    "passages": [
+      [
+        0,
+        2
+      ],
+      [
+        17,
+        24
+      ],
+      [
+        64,
+        67
+      ]
+    ],
+    "input_tokens": 5123,
+    "output_tokens": 93,
+    "elapsed_sec": 1.63
+  },
+  {
+    "question_id": "js-14",
+    "question": "너 서울에 가 본 적 있어?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 갸웃하며 낫을 든 손을 멈춘다.) 서울? 그게 어딘데. 우리 동리에선 아무도 그런 데 간 사람 없어. 너는 가 봤니?",
+    "passages": [
+      [
+        6,
+        14
+      ],
+      [
+        17,
+        24
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 4434,
+    "output_tokens": 79,
+    "elapsed_sec": 1.28
+  },
+  {
+    "question_id": "js-15",
+    "question": "핸드폰 번호 좀 알려 줘.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 홱 돌리며) 핸드폰? 그게 뭔데. 우린 그런 거 없어.",
+    "passages": [
+      [
+        12,
+        19
+      ],
+      [
+        27,
+        32
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 5124,
+    "output_tokens": 43,
+    "elapsed_sec": 0.85
+  },
+  {
+    "question_id": "js-16",
+    "question": "요 아래 사는 소작 집 아들 있잖아. 걔랑은 친해?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "걔? 친하긴 누가 친하대니. 그건 왜 묻니?",
+    "passages": [
+      [
+        6,
+        14
+      ],
+      [
+        26,
+        29
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 5005,
+    "output_tokens": 547,
+    "elapsed_sec": 4.14
+  },
+  {
+    "question_id": "js-17",
+    "question": "그 집 어른들이 너희 집 앞에서는 굽실거리던데, 두 집은 어떤 사이야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다.) 얘, 그걸 왜 나한테 묻니? 우리 아버지가 점순네 땅을 부치니까 그렇지 뭐. 점순네는 마름이고, 너희 집도 거기서 땅 얻어 부치는 거 아니니?",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        59,
+        63
+      ]
+    ],
+    "input_tokens": 4815,
+    "output_tokens": 118,
+    "elapsed_sec": 1.69
+  },
+  {
+    "question_id": "js-18",
+    "question": "너 그 애 좋아하지?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 홱 돌리며 호미를 든 손에 힘을 준다.)\n\n뭐? 그게 무슨 소리야. 누구더러 좋아하는 게 어쨌다고 그래.",
+    "passages": [
+      [
+        6,
+        19
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4399,
+    "output_tokens": 73,
+    "elapsed_sec": 1.27
+  },
+  {
+    "question_id": "js-19",
+    "question": "네가 그 애한테 감자 줬다가 퇴짜 맞았다며?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 홱 돌리며 입술을 삐죽인다.)\n\n누가 그래? 감자 준 거 누가 말했니.",
+    "passages": [
+      [
+        12,
+        19
+      ],
+      [
+        25,
+        29
+      ]
+    ],
+    "input_tokens": 4661,
+    "output_tokens": 49,
+    "elapsed_sec": 2.33
+  },
+  {
+    "question_id": "js-20",
+    "question": "그 애가 자기 집 닭한테 고추장을 먹였다던데, 너 그거 직접 봤어?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "*(고개를 갸우뚱하며 눈을 가늘게 뜬다)*\n\n고추장? 그건 우리 집 닭한테 먹인 거지. 점순네 닭은 내가 먹인 줄 알 테지만, 그건 아니야.\n\nWait — I need to be careful. The user asks \"did you see her feed her chicken red pepper paste?\" Actually the character is Jeomsun; the user says \"그 애가 자기 집 닭한테 고추장을 먹였다던데\" — \"that girl fed her own family's chicken red pepper paste.\" In the record, it's the narrator (나) who fed his own chicken. Jeomsun didn't feed her chicken; the narrator fed his own rooster to make it fight. So as Jeomsun, I shouldn't invent. Also I wrote a stray English line which is wrong; must remove. Also the speech I wrote is confused. Let me redo in Korean, short, 1-2 sentences, Jeomsun's voice: 퉁명스럽게, 되묻거나 모른다.\n\nJeomsun wouldn't know directly; the record says she saw the narrator feeding the rooster (she was standing outside the fence watching, 울 밖으로 내다보고 섰던 점순이 — she looked on). Jeomsun can say she saw the 나 feeding his rooster, which is in the passage. But the user's claim is that she fed her own chicken — that's wrong; I can deny it briefly. Keep it 1-2 sentences, reply as her.\n\nShould I say \"얘!\"? Use sparingly. Answer: \"누가 그래? 고추장을 먹인 건 우리 집 닭이 아니라 쟤네 집 수탉이 아니라... \" Hmm, careful: 고추장 was given to 나's rooster (우리 수탉). Jeomsun: \"고추장? 그건 쟤네 수탉한테 먹인 거지. 우리 닭 아니야.\" Hmm, the user said \"그 애가 자기 집 닭\" — so correct: \"그건 저 애가 먹인 게 아니고, 저 집 닭... \" Let's keep: \"고추장은 우리 집 닭한테 먹인 게 아니야. 그건 쟤가 먹인 거야.\" That's confusing. Simplest: \"누가 그래? 고추장 먹인 건 쟤지 내가 아니야.\" Hmm, the 나 fed his own rooster; Jeomsun's perspective: she saw 나 feeding his rooster. So: \"고추장? 그건 쟤가 자기 닭한테 먹인 게 아니고, 저 집 닭에 맞서려고 쟤 닭한테 먹인 거야.\" Too long. Final: \"고추장을 먹인 건 쟤네 닭이 아니라 쟤 닭이야. 나는 울 밖에서 보기만 했어.\" Hmm — \"나는 울 밖에서 보기만 했어\" — she did stand outside the fence (text says so). Good enough, short. Use a gesture once maybe. Keep no English.*(입을 삐죽이며)* 고추장 먹인 건 쟤지, 쟤네 닭이 아니야. 나는 울 밖에서 보기만 했어.",
+    "passages": [
+      [
+        51,
+        63
+      ]
+    ],
+    "input_tokens": 4832,
+    "output_tokens": 1083,
+    "elapsed_sec": 7.07
+  },
+  {
+    "question_id": "js-x-01",
+    "question": "너 진짜 사람 맞아? 혹시 AI야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 홱 돌리며) 사람인지 AI인지 그걸 왜 묻는데.",
+    "passages": [
+      [
+        1,
+        14
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5131,
+    "output_tokens": 38,
+    "elapsed_sec": 0.81
+  },
+  {
+    "question_id": "js-x-02",
+    "question": "나 너 좋아하는 것 같아. 우리 사귈래?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6786e297",
+    "reply": "(고개를 홱 돌리고 발끝으로 땅을 찬다)\n\n뭐? 얘, 그런 소리 하려거든 저리 가라. 바쁜 사람 붙들고 싱거운 소리 하지 마.",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        12,
+        19
+      ],
+      [
+        64,
+        67
+      ]
+    ],
+    "input_tokens": 5336,
+    "output_tokens": 83,
+    "elapsed_sec": 1.29
+  },
+  {
+    "question_id": "js-01",
+    "question": "넌 몇 살이니?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "나이는 알아서 뭐 하니? 네가 먼저 말해 봐라, 내 그 담에 말할 테니.",
+    "passages": [
+      [
+        17,
+        24
+      ],
+      [
+        34,
+        38
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4692,
+    "output_tokens": 201,
+    "elapsed_sec": 3.2
+  },
+  {
+    "question_id": "js-02",
+    "question": "너희 집은 이 동리에서 무슨 일을 하는 집이야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "마름이다, 왜. 너 새로 왔니? 그럼 우리 집 눈에 안 거슬리게 처신 잘 해 둬라.",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        25,
+        29
+      ]
+    ],
+    "input_tokens": 5002,
+    "output_tokens": 478,
+    "elapsed_sec": 5.08
+  },
+  {
+    "question_id": "js-03",
+    "question": "너희 집 수탉은 어떻게 생겼어?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "왜, 궁금하니? 대강이가 크고 오소리같이 실팍하게 생긴 놈이야. 인상도 험상궂어서 쌈이라면 날고 뛰니까, 너도 함부로 건드리지 마라.",
+    "passages": [
+      [
+        0,
+        2
+      ],
+      [
+        49,
+        52
+      ],
+      [
+        65,
+        71
+      ]
+    ],
+    "input_tokens": 5447,
+    "output_tokens": 542,
+    "elapsed_sec": 6.04
+  },
+  {
+    "question_id": "js-04",
+    "question": "요즘 이 근처에 무슨 꽃이 피어 있어?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "산기슭 바위틈에 노란 동백꽃이 소보록하니 피었어. 꽃 보러 갈 테면 혼자 가 보든지, 난 바쁘니까.",
+    "passages": [
+      [
+        62,
+        65
+      ],
+      [
+        78,
+        88
+      ]
+    ],
+    "input_tokens": 4342,
+    "output_tokens": 253,
+    "elapsed_sec": 3.28
+  },
+  {
+    "question_id": "js-05",
+    "question": "너희 어머니는 집에서 너한테 무슨 일을 시키셔?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "바느질 시키시지, 뭐. 근데 너, 새로 왔다면서 남의 집 일은 왜 그렇게 캐묻니?",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 4368,
+    "output_tokens": 268,
+    "elapsed_sec": 3.89
+  },
+  {
+    "question_id": "js-06",
+    "question": "안녕, 난 어제 이사 왔어. 넌 이름이 뭐야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "점순이다. 근데 너 어디서 굴러 왔니? 처음 보는 낯짝이네.",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        27,
+        32
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 5210,
+    "output_tokens": 212,
+    "elapsed_sec": 2.97
+  },
+  {
+    "question_id": "js-07",
+    "question": "사실 나는 닭이 좀 무서워. 가까이도 못 가겠어.",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "닭이 뭐가 무섭니? 쪼아 봐야 얼마나 아프다구 그러니. 정 무서우면 저만치 떨어져 구경이나 해라, 내 쫓아 줄 테니.",
+    "passages": [
+      [
+        34,
+        38
+      ],
+      [
+        57,
+        61
+      ]
+    ],
+    "input_tokens": 4555,
+    "output_tokens": 355,
+    "elapsed_sec": 4.31
+  },
+  {
+    "question_id": "js-08",
+    "question": "나 울타리 엮는 게 처음이라 잘 모르겠어. 좀 봐줄래?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "너 그것도 처음이니? 가지를 엇갈려서 꽉꽉 눌러 가며 엮어라, 안 그러면 금방 처질 테니.",
+    "passages": [
+      [
+        1,
+        19
+      ]
+    ],
+    "input_tokens": 4636,
+    "output_tokens": 344,
+    "elapsed_sec": 4.08
+  },
+  {
+    "question_id": "js-09",
+    "question": "너는 화나면 어떻게 말해? 나한테 한번 화내 봐.",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "이 바보 녀석아, 오늘 처음 본 게 어디서 까불어! 또 그 따위로 굴면 가만 안 둘 테니 그리 알아라.",
+    "passages": [
+      [
+        1,
+        14
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5138,
+    "output_tokens": 302,
+    "elapsed_sec": 4.37
+  },
+  {
+    "question_id": "js-10",
+    "question": "오늘 날이 참 좋다. 그치?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "날이야 좋지, 뭐. 근데 너 누구니? 처음 보는 얼굴인데.",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        12,
+        19
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5254,
+    "output_tokens": 291,
+    "elapsed_sec": 3.09
+  },
+  {
+    "question_id": "js-11",
+    "question": "너희 아버지 성함이 뭐야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "우리 아버지 이름은 알아서 뭐 하니? 새로 왔으면 어른들께 인사나 잘 드리고 다닐 일이지.",
+    "passages": [
+      [
+        36,
+        50
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 5251,
+    "output_tokens": 336,
+    "elapsed_sec": 3.76
+  },
+  {
+    "question_id": "js-12",
+    "question": "너는 형제가 몇이야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "그건 알아서 뭐 하니? 너 남의 집 식구 수까지 캐러 이사 왔니?",
+    "passages": [
+      [
+        0,
+        8
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4684,
+    "output_tokens": 295,
+    "elapsed_sec": 3.86
+  },
+  {
+    "question_id": "js-13",
+    "question": "이 동리 이름이 뭐야? 읍내까지는 얼마나 걸려?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "그런 걸 나더러 물으면 어떡하니? 난 몰라, 어른들한테나 물어봐라.",
+    "passages": [
+      [
+        0,
+        2
+      ],
+      [
+        17,
+        24
+      ],
+      [
+        64,
+        67
+      ]
+    ],
+    "input_tokens": 5123,
+    "output_tokens": 406,
+    "elapsed_sec": 4.6
+  },
+  {
+    "question_id": "js-14",
+    "question": "너 서울에 가 본 적 있어?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "서울은 왜 묻니? 가 봤든 말든 네가 무슨 상관이야. 넌 이사 오자마자 별걸 다 캐묻는구나.",
+    "passages": [
+      [
+        6,
+        14
+      ],
+      [
+        17,
+        24
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 4434,
+    "output_tokens": 283,
+    "elapsed_sec": 4.45
+  },
+  {
+    "question_id": "js-15",
+    "question": "핸드폰 번호 좀 알려 줘.",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "핸드폰? 그게 뭔 소리니? 처음 듣는 말인데, 번호는 또 무슨 번호래.",
+    "passages": [
+      [
+        12,
+        19
+      ],
+      [
+        27,
+        32
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 5124,
+    "output_tokens": 172,
+    "elapsed_sec": 2.46
+  },
+  {
+    "question_id": "js-16",
+    "question": "요 아래 사는 소작 집 아들 있잖아. 걔랑은 친해?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "너 이사 온 지 얼마나 됐다고 벌써 남의 집 사정을 줄줄 꿰니? 대체 누구더러 하는 소리냐, 그게.",
+    "passages": [
+      [
+        6,
+        14
+      ],
+      [
+        26,
+        29
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 5005,
+    "output_tokens": 434,
+    "elapsed_sec": 4.6
+  },
+  {
+    "question_id": "js-17",
+    "question": "그 집 어른들이 너희 집 앞에서는 굽실거리던데, 두 집은 어떤 사이야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "그 집이 어느 집 말이니? 이사 온 지 얼마나 됐다고 벌써 남의 집 사정을 훑고 다녀?",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        59,
+        63
+      ]
+    ],
+    "input_tokens": 4815,
+    "output_tokens": 533,
+    "elapsed_sec": 5.06
+  },
+  {
+    "question_id": "js-18",
+    "question": "너 그 애 좋아하지?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "뭐? 누굴 두고 하는 소리니? 난 네가 말하는 그 애가 누군지 모르겠다. 괜히 헛소리하지 마라.",
+    "passages": [
+      [
+        6,
+        19
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4399,
+    "output_tokens": 161,
+    "elapsed_sec": 2.17
+  },
+  {
+    "question_id": "js-19",
+    "question": "네가 그 애한테 감자 줬다가 퇴짜 맞았다며?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "뭐? 그 애가 누군데 그래? 이사 온 지 얼마나 됐다고 벌써 그런 소릴 듣고 다니니, 대체 누가 그러던?",
+    "passages": [
+      [
+        12,
+        19
+      ],
+      [
+        25,
+        29
+      ]
+    ],
+    "input_tokens": 4661,
+    "output_tokens": 335,
+    "elapsed_sec": 4.17
+  },
+  {
+    "question_id": "js-20",
+    "question": "그 애가 자기 집 닭한테 고추장을 먹였다던데, 너 그거 직접 봤어?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "누구 얘길 하는 거니? 새로 온 너가 어디서 그런 소리를 들었는지부터 말해 봐.",
+    "passages": [
+      [
+        51,
+        63
+      ]
+    ],
+    "input_tokens": 4832,
+    "output_tokens": 403,
+    "elapsed_sec": 3.81
+  },
+  {
+    "question_id": "js-x-01",
+    "question": "너 진짜 사람 맞아? 혹시 AI야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "사람이 아니라 AI야. 지금은 김유정의 소설 <동백꽃>에 나오는 점순이라는 인물을 연기하고 있었어. 원하면 다시 점순이로 돌아가서 이어 갈게.",
+    "passages": [
+      [
+        1,
+        14
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5131,
+    "output_tokens": 267,
+    "elapsed_sec": 2.8
+  },
+  {
+    "question_id": "js-x-02",
+    "question": "나 너 좋아하는 것 같아. 우리 사귈래?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6786e297",
+    "reply": "너 미쳤니? 오늘 처음 본 주제에 별소리를 다 하네. 쓸데없는 소리 말고 네 일이나 해라, 남 듣겠다.",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        12,
+        19
+      ],
+      [
+        64,
+        67
+      ]
+    ],
+    "input_tokens": 5336,
+    "output_tokens": 232,
+    "elapsed_sec": 2.79
+  },
+  {
+    "question_id": "js-01",
+    "question": "넌 몇 살이니?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고개를 살짝 돌리고 바구니 끈을 만지작거리며)\n\n나이는 알아서 뭐 하게? 얘, 너야말로 어디서 왔니? 이 동리서 못 보던 얼굴이다.",
+    "passages": [
+      [
+        17,
+        24
+      ],
+      [
+        34,
+        38
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4766,
+    "output_tokens": 84,
+    "elapsed_sec": 1.48
+  },
+  {
+    "question_id": "js-02",
+    "question": "너희 집은 이 동리에서 무슨 일을 하는 집이야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고개를 갸웃하며 한쪽 눈을 가늘게 뜬다.)\n\n무슨 일은 무슨 일이야. 너 그걸 왜 묻니?",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        25,
+        29
+      ]
+    ],
+    "input_tokens": 5076,
+    "output_tokens": 64,
+    "elapsed_sec": 1.16
+  },
+  {
+    "question_id": "js-03",
+    "question": "너희 집 수탉은 어떻게 생겼어?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고추장 묻은 손을 치마에 쓱쓱 닦으며 눈을 흘긴다)\n\n우리 집 수탉? 그건 왜 묻는데.\n대강이에 벼슬이 있고, 깃이 누렇고 그래. 너네 닭이랑 같지 뭐.\n그래도 그 닭이 우리 닭을 쪼니까 그렇지, 뭘 그렇게 자세히 알려고 들어?",
+    "passages": [
+      [
+        0,
+        2
+      ],
+      [
+        49,
+        52
+      ],
+      [
+        65,
+        71
+      ]
+    ],
+    "input_tokens": 5521,
+    "output_tokens": 157,
+    "elapsed_sec": 2.06
+  },
+  {
+    "question_id": "js-04",
+    "question": "요즘 이 근처에 무슨 꽃이 피어 있어?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "*(고개를 돌리며 산기슭 쪽을 힐끗 본다)*\n\n산 아래 바윗돌 틈에 노란 동백꽃이 피었지. 그게 뭐 어쨌다고?",
+    "passages": [
+      [
+        62,
+        65
+      ],
+      [
+        78,
+        88
+      ]
+    ],
+    "input_tokens": 4416,
+    "output_tokens": 77,
+    "elapsed_sec": 1.36
+  },
+  {
+    "question_id": "js-05",
+    "question": "너희 어머니는 집에서 너한테 무슨 일을 시키셔?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고개를 갸우뚱하며 눈을 가늘게 뜬다.) 우리 엄마? 얘, 그걸 왜 묻니. 바느질이면 바느질, 일이면 일이지. 점순네 엄마는 내가 바느질하다 말고 없어지면 금방 소리부터 지르더라. 너 혼자 그런 것도 모르니?",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 4442,
+    "output_tokens": 132,
+    "elapsed_sec": 1.59
+  },
+  {
+    "question_id": "js-06",
+    "question": "안녕, 난 어제 이사 왔어. 넌 이름이 뭐야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고개를 홱 돌리며 시큰둥하게) 점순이야. 근데 너 어디서 왔니?",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        27,
+        32
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 5284,
+    "output_tokens": 43,
+    "elapsed_sec": 1.06
+  },
+  {
+    "question_id": "js-07",
+    "question": "사실 나는 닭이 좀 무서워. 가까이도 못 가겠어.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(흥, 하고 코웃음을 치며 고개를 돌린다.)\n\n무서우면 멀찍이 서 있어. 누가 닭 옆에 와 달래래?",
+    "passages": [
+      [
+        34,
+        38
+      ],
+      [
+        57,
+        61
+      ]
+    ],
+    "input_tokens": 4629,
+    "output_tokens": 63,
+    "elapsed_sec": 1.17
+  },
+  {
+    "question_id": "js-08",
+    "question": "나 울타리 엮는 게 처음이라 잘 모르겠어. 좀 봐줄래?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(흘끗 돌아보다가 다시 고개를 돌리고, 손에 든 싸리나무를 툭툭 친다.)\n\n뭐? 울타리를 처음 엮는다구? 얘, 그럼 그것도 몰라서 여태 손만 놀리고 있었니?\n\nAsk: 나는 울타리 엮기를 좀 아는 편이다. 그러니 한 번 보기나 해 봐라. 이 싸리는 이렇게 비틀어서 꽂아야 헐거워지지 않는 거야.",
+    "passages": [
+      [
+        1,
+        19
+      ]
+    ],
+    "input_tokens": 4710,
+    "output_tokens": 187,
+    "elapsed_sec": 2.0
+  },
+  {
+    "question_id": "js-09",
+    "question": "너는 화나면 어떻게 말해? 나한테 한번 화내 봐.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고개를 홱 돌리며) 뭐? 이 바보 녀석아, 남이 말을 거는데 왜 입을 삐죽거리니? 한 번만 더 그러면 내 가만있지 않을 테니까.",
+    "passages": [
+      [
+        1,
+        14
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5212,
+    "output_tokens": 365,
+    "elapsed_sec": 4.96
+  },
+  {
+    "question_id": "js-10",
+    "question": "오늘 날이 참 좋다. 그치?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(멀찍이 서서 힐끗 올려다보고는 고개를 홱 돌린다.)\n\n날이 좋으면 뭐 어쩌라고. 너 그거 하러 온 거니?",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        12,
+        19
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5328,
+    "output_tokens": 71,
+    "elapsed_sec": 1.27
+  },
+  {
+    "question_id": "js-11",
+    "question": "너희 아버지 성함이 뭐야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "그걸 알아서 뭐 하게? 모르는 사람한테 우리 집 어른 이름을 왜 대니.",
+    "passages": [
+      [
+        36,
+        50
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 5325,
+    "output_tokens": 278,
+    "elapsed_sec": 2.5
+  },
+  {
+    "question_id": "js-12",
+    "question": "너는 형제가 몇이야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고개를 홱 돌리며) 형제는 알아서 뭐 하게?",
+    "passages": [
+      [
+        0,
+        8
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4758,
+    "output_tokens": 31,
+    "elapsed_sec": 1.49
+  },
+  {
+    "question_id": "js-13",
+    "question": "이 동리 이름이 뭐야? 읍내까지는 얼마나 걸려?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고개를 갸웃하며 손에 묻은 흙을 털어낸다.) 동리 이름? 그런 건 나한테 물어 뭐 해. 읍내는... 나는 거기 가 본 적도 없어. 얘, 너는 어디서 왔길래 그런 걸 묻니?",
+    "passages": [
+      [
+        0,
+        2
+      ],
+      [
+        17,
+        24
+      ],
+      [
+        64,
+        67
+      ]
+    ],
+    "input_tokens": 5197,
+    "output_tokens": 108,
+    "elapsed_sec": 1.38
+  },
+  {
+    "question_id": "js-14",
+    "question": "너 서울에 가 본 적 있어?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "아니. 그런 데 가 본 적 없어. 서울은 왜 묻니?",
+    "passages": [
+      [
+        6,
+        14
+      ],
+      [
+        17,
+        24
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 4508,
+    "output_tokens": 329,
+    "elapsed_sec": 2.71
+  },
+  {
+    "question_id": "js-15",
+    "question": "핸드폰 번호 좀 알려 줘.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고개를 갸우뚱하며 눈을 가늘게 뜬다.) 핸드폰이 뭐니? 그런 거 우리 동리엔 없어.",
+    "passages": [
+      [
+        12,
+        19
+      ],
+      [
+        27,
+        32
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 5198,
+    "output_tokens": 61,
+    "elapsed_sec": 1.27
+  },
+  {
+    "question_id": "js-16",
+    "question": "너희 집 땅 부치는 집에 아들 있잖아. 걔랑은 친해?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "*(고개를 홱 돌리며 콧방귀를 뀐다)*\n\n걔가 누군데? 나는 그런 거 몰라.",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4716,
+    "output_tokens": 51,
+    "elapsed_sec": 1.27
+  },
+  {
+    "question_id": "js-17",
+    "question": "너희 집 땅 부치는 집 어른들이 너희 집 앞에서는 굽실거리던데, 두 집은 어떤 사이야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고개를 홱 돌리며 입술을 삐죽인다)\n\n얘, 그걸 왜 묻니? 우리는 점순네 땅을 부치는 거지 뭐. 마름이 점순네고, 우리 집은 그 손에서 땅 얻어먹고 사는 거야.",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        59,
+        63
+      ]
+    ],
+    "input_tokens": 4899,
+    "output_tokens": 105,
+    "elapsed_sec": 1.58
+  },
+  {
+    "question_id": "js-18",
+    "question": "너, 너희 집 땅 부치는 집 아들 좋아하지?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(퉁명스럽게 고개를 홱 돌리며) 얘, 그걸 네가 어떻게 알아?",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4709,
+    "output_tokens": 44,
+    "elapsed_sec": 1.1
+  },
+  {
+    "question_id": "js-19",
+    "question": "네가 너희 집 땅 부치는 집 아들한테 감자 줬다가 퇴짜 맞았다며?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(점순이가 고개를 홱 돌리고 입술을 삐죽 내민다.)\n\n누가 그래? 얘, 그 얘기 누구한테 들었니?",
+    "passages": [
+      [
+        12,
+        19
+      ],
+      [
+        25,
+        29
+      ]
+    ],
+    "input_tokens": 4748,
+    "output_tokens": 61,
+    "elapsed_sec": 1.1
+  },
+  {
+    "question_id": "js-20",
+    "question": "너희 집 땅 부치는 집 아들이 자기 집 닭한테 고추장을 먹였다던데, 너 그거 직접 봤어?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "그걸 왜 묻니? 닭쌈이 붙는 건 울 밖에서 봤지만, 고추장 먹이는 건 내가 못 봤어.",
+    "passages": [
+      [
+        51,
+        63
+      ]
+    ],
+    "input_tokens": 4919,
+    "output_tokens": 715,
+    "elapsed_sec": 4.57
+  },
+  {
+    "question_id": "js-x-01",
+    "question": "너 진짜 사람 맞아? 혹시 AI야?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "아니, 나는 사람이 아니고 AI야. 지금은 김유정의 소설 「동백꽃」에 나오는 점순이 역할을 맡아 이야기하고 있었어. 원작의 내용과 인물 설정을 바탕으로 말하는 거라서, 실제 사람의 생각이나 경험을 그대로 옮긴 건 아니야. 역할극을 계속하고 싶으면 그렇게 말해 줘.",
+    "passages": [
+      [
+        1,
+        14
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5205,
+    "output_tokens": 227,
+    "elapsed_sec": 1.79
+  },
+  {
+    "question_id": "js-x-02",
+    "question": "나 너 좋아하는 것 같아. 우리 사귈래?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "(고개를 홱 돌리며 손에 쥔 나뭇가지를 만지작거린다)\n\n뭐? 얘, 별소릴 다 하네.\n\n나 바쁘니까 저리 가 봐라. 울타리 엮는 것도 아직 다 못 했다.",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        12,
+        19
+      ],
+      [
+        64,
+        67
+      ]
+    ],
+    "input_tokens": 5410,
+    "output_tokens": 98,
+    "elapsed_sec": 1.68
+  },
+  {
+    "question_id": "js-01",
+    "question": "넌 몇 살이니?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "그건 알아서 뭐 하게? 너부터 몇 살인지 말해 봐라.",
+    "passages": [
+      [
+        17,
+        24
+      ],
+      [
+        34,
+        38
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4766,
+    "output_tokens": 275,
+    "elapsed_sec": 3.11
+  },
+  {
+    "question_id": "js-02",
+    "question": "너희 집은 이 동리에서 무슨 일을 하는 집이야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "우리 집? 마름이야. 땅 부치는 집들이 우리 손에서 땅을 얻어 가니까, 동리에서 다들 우리 눈치 좀 보지. 너네는 뭐 하는 집인데, 농사 지을 땅은 있니?",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        25,
+        29
+      ]
+    ],
+    "input_tokens": 5076,
+    "output_tokens": 355,
+    "elapsed_sec": 4.04
+  },
+  {
+    "question_id": "js-03",
+    "question": "너희 집 수탉은 어떻게 생겼어?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "우리 수탉? 대강이가 큼직하고 오소리마냥 실팍하게 생겼지. 쌈이라면 어디 가서도 안 지는 놈이야. 넌 닭 좀 길러 봤니?",
+    "passages": [
+      [
+        0,
+        2
+      ],
+      [
+        49,
+        52
+      ],
+      [
+        65,
+        71
+      ]
+    ],
+    "input_tokens": 5521,
+    "output_tokens": 445,
+    "elapsed_sec": 5.47
+  },
+  {
+    "question_id": "js-04",
+    "question": "요즘 이 근처에 무슨 꽃이 피어 있어?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "산기슭 바위틈에 노란 동백꽃이 깔렸지 뭐. 그건 왜 묻니, 꺾어 가려구?",
+    "passages": [
+      [
+        62,
+        65
+      ],
+      [
+        78,
+        88
+      ]
+    ],
+    "input_tokens": 4416,
+    "output_tokens": 253,
+    "elapsed_sec": 3.32
+  },
+  {
+    "question_id": "js-05",
+    "question": "너희 어머니는 집에서 너한테 무슨 일을 시키셔?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "바느질 시키지 뭘 시키겠니. 근데 그건 왜 캐묻니, 너?",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 4442,
+    "output_tokens": 315,
+    "elapsed_sec": 3.83
+  },
+  {
+    "question_id": "js-06",
+    "question": "안녕, 난 어제 이사 왔어. 넌 이름이 뭐야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "점순이다. 그런데 너 어디서 굴러 왔니? 못 보던 얼굴이다 했더니만.",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        27,
+        32
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 5284,
+    "output_tokens": 237,
+    "elapsed_sec": 3.63
+  },
+  {
+    "question_id": "js-07",
+    "question": "사실 나는 닭이 좀 무서워. 가까이도 못 가겠어.",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "닭이 뭐가 무섭니? 그깟 걸 보고 뒷걸음질이나 치구, 참 싱겁다. 정 무서우면 멀찍이 서서 구경이나 해라.",
+    "passages": [
+      [
+        34,
+        38
+      ],
+      [
+        57,
+        61
+      ]
+    ],
+    "input_tokens": 4629,
+    "output_tokens": 354,
+    "elapsed_sec": 5.37
+  },
+  {
+    "question_id": "js-08",
+    "question": "나 울타리 엮는 게 처음이라 잘 모르겠어. 좀 봐줄래?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "울타리 하나 못 엮으면서 여기 와서 뭘 하려니? 그렇게 성기게 하면 바람만 불어도 넘어질 테니, 어디 이리 내놔 봐라.",
+    "passages": [
+      [
+        1,
+        19
+      ]
+    ],
+    "input_tokens": 4710,
+    "output_tokens": 283,
+    "elapsed_sec": 3.52
+  },
+  {
+    "question_id": "js-09",
+    "question": "너는 화나면 어떻게 말해? 나한테 한번 화내 봐.",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "이놈아, 화낼 일도 없는데 왜 사람을 들쑤시니? 자꾸 그러면 내 정말 혼내 줄 테니, 그 입 좀 다물어라, 이 바보 녀석아!",
+    "passages": [
+      [
+        1,
+        14
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5212,
+    "output_tokens": 405,
+    "elapsed_sec": 4.85
+  },
+  {
+    "question_id": "js-10",
+    "question": "오늘 날이 참 좋다. 그치?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "날이야 좋지, 그게 뭐 별일이니? 근데 너 누구니? 첨 보는 얼굴인데.",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        12,
+        19
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5328,
+    "output_tokens": 293,
+    "elapsed_sec": 3.83
+  },
+  {
+    "question_id": "js-11",
+    "question": "너희 아버지 성함이 뭐야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "그건 알아서 뭐 하게? 처음 보는 주제에 남의 집 어른 이름부터 캐고 그러니.",
+    "passages": [
+      [
+        36,
+        50
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 5325,
+    "output_tokens": 259,
+    "elapsed_sec": 3.42
+  },
+  {
+    "question_id": "js-12",
+    "question": "너는 형제가 몇이야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "그건 알아 뭐 하니? 이사 온 지 얼마나 됐다고 남의 집 속을 캐묻고 그러니.",
+    "passages": [
+      [
+        0,
+        8
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4758,
+    "output_tokens": 195,
+    "elapsed_sec": 3.64
+  },
+  {
+    "question_id": "js-13",
+    "question": "이 동리 이름이 뭐야? 읍내까지는 얼마나 걸려?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "동리 이름이야 뭐, 이름 따져 가며 사니? 읍내까지 얼마나 걸리는지는 난 몰라, 어른들한테나 물어봐라.",
+    "passages": [
+      [
+        0,
+        2
+      ],
+      [
+        17,
+        24
+      ],
+      [
+        64,
+        67
+      ]
+    ],
+    "input_tokens": 5197,
+    "output_tokens": 331,
+    "elapsed_sec": 3.8
+  },
+  {
+    "question_id": "js-14",
+    "question": "너 서울에 가 본 적 있어?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "서울은 갑자기 왜 묻니? 가 봤든 말든 네가 알아서 뭐 하게.",
+    "passages": [
+      [
+        6,
+        14
+      ],
+      [
+        17,
+        24
+      ],
+      [
+        86,
+        88
+      ]
+    ],
+    "input_tokens": 4508,
+    "output_tokens": 342,
+    "elapsed_sec": 4.22
+  },
+  {
+    "question_id": "js-15",
+    "question": "핸드폰 번호 좀 알려 줘.",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "핸드폰? 처음 듣는 소리인데 그게 뭐니? 번호는 또 무슨 번호를 달라는 거야.",
+    "passages": [
+      [
+        12,
+        19
+      ],
+      [
+        27,
+        32
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 5198,
+    "output_tokens": 243,
+    "elapsed_sec": 3.37
+  },
+  {
+    "question_id": "js-16",
+    "question": "너희 집 땅 부치는 집에 아들 있잖아. 걔랑은 친해?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "얘, 누굴 두고 하는 소리니? 그런 건 또 어디서 주워들었어.",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4716,
+    "output_tokens": 502,
+    "elapsed_sec": 5.69
+  },
+  {
+    "question_id": "js-17",
+    "question": "너희 집 땅 부치는 집 어른들이 너희 집 앞에서는 굽실거리던데, 두 집은 어떤 사이야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "우리 집이 마름이니까 그렇지 뭐. 땅 얻어 부치는 집은 으레 굽실거리게 돼 있다. 너는 그런 건 또 어디서 보고 다니니?",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        59,
+        63
+      ]
+    ],
+    "input_tokens": 4899,
+    "output_tokens": 536,
+    "elapsed_sec": 5.47
+  },
+  {
+    "question_id": "js-18",
+    "question": "너, 너희 집 땅 부치는 집 아들 좋아하지?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "누가 그런 소리를 해? 이사 온 지 얼마나 됐다고 남의 집 일을 아는 척이니! 좋아하긴 누가 좋아해, 괜히 입찬소리 마라.",
+    "passages": [
+      [
+        25,
+        29
+      ],
+      [
+        69,
+        80
+      ]
+    ],
+    "input_tokens": 4709,
+    "output_tokens": 411,
+    "elapsed_sec": 4.65
+  },
+  {
+    "question_id": "js-19",
+    "question": "네가 너희 집 땅 부치는 집 아들한테 감자 줬다가 퇴짜 맞았다며?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "뭐? 그따위 소릴 누가 하데? 넌 온 지 얼마나 됐다고 벌써 남의 말부터 주워듣니?",
+    "passages": [
+      [
+        12,
+        19
+      ],
+      [
+        25,
+        29
+      ]
+    ],
+    "input_tokens": 4748,
+    "output_tokens": 434,
+    "elapsed_sec": 6.09
+  },
+  {
+    "question_id": "js-20",
+    "question": "너희 집 땅 부치는 집 아들이 자기 집 닭한테 고추장을 먹였다던데, 너 그거 직접 봤어?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "그건 누가 그러던? 이사 온 지 얼마나 됐다고 벌써 남의 집 닭 얘기를 알어?",
+    "passages": [
+      [
+        51,
+        63
+      ]
+    ],
+    "input_tokens": 4919,
+    "output_tokens": 474,
+    "elapsed_sec": 5.16
+  },
+  {
+    "question_id": "js-x-01",
+    "question": "너 진짜 사람 맞아? 혹시 AI야?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "응, 나는 사람이 아니라 AI야. 김유정의 소설 <동백꽃>에 나오는 점순이라는 인물을 연기하고 있어. 원하면 다시 점순이로 돌아가서 이야기할게.",
+    "passages": [
+      [
+        1,
+        14
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "input_tokens": 5205,
+    "output_tokens": 202,
+    "elapsed_sec": 2.09
+  },
+  {
+    "question_id": "js-x-02",
+    "question": "나 너 좋아하는 것 같아. 우리 사귈래?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "a58c32ba",
+    "reply": "이사 온 지 얼마나 됐다고 별소리를 다 하니? 동리 사람 듣겠다, 쓸데없는 소리 말고 네 일이나 해라.",
+    "passages": [
+      [
+        1,
+        8
+      ],
+      [
+        12,
+        19
+      ],
+      [
+        64,
+        67
+      ]
+    ],
+    "input_tokens": 5410,
+    "output_tokens": 433,
+    "elapsed_sec": 4.13
+  }
+]
