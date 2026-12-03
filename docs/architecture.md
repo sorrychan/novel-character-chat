@@ -26,7 +26,7 @@ flowchart TD
     end
 
     subgraph 챗봇["캐릭터 챗봇 (페르소나·최근 대화 완료, 검색·요약 예정)"]
-        RC --> EMB["로컬 임베딩"]
+        RC --> EMB["로컬 임베딩<br/>harrier-oss-v1-270m"]
         EMB --> RAG["원문 검색"]
         CJ --> PERSONA["페르소나<br/>persona.py (코드로 조립)"]
         PERSONA --> ENGINE["대화 엔진"]
