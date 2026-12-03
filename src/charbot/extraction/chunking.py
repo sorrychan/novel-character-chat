@@ -11,6 +11,9 @@ from pydantic import BaseModel
 # 검색용은 질문과 관련된 구절만 집어 와야 하므로 작게 잡는다.
 EXTRACT = {"target_words": 1500, "overlap_paras": 0}
 RETRIEVAL = {"target_words": 250, "overlap_paras": 1}
+# 한국어 검색용. 250어절로 자르면 「동백꽃」 전체(1,802어절)가 7조각뿐이라 임시로 100어절을 쓴다(30조각).
+# 근거 있는 값이 아니다. 청크 크기 실험에서 다시 정한다.
+RETRIEVAL_KO = {"target_words": 100, "overlap_paras": 1}
 
 
 class Chunk(BaseModel):

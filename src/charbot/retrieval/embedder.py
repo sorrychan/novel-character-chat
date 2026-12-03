@@ -1,6 +1,11 @@
 """로컬 임베딩 모델을 감싼다. 외부 임베딩 API는 쓰지 않는다."""
 import numpy as np
 
+# 세 후보를 우리 원문으로 비교해서 골랐다(docs/experiments.md 2026-12-03).
+# 이 모델은 질문 쪽에만 지시문을 붙인다. 모델 카드의 dtype="auto"는 맥에서 bf16 문제를 피하려고 쓰지 않는다.
+EMBEDDING_MODEL = "microsoft/harrier-oss-v1-270m"
+EMBEDDING_QUERY_KWARGS = {"prompt_name": "web_search_query"}
+
 
 class LocalEmbedder:
     def __init__(
@@ -13,6 +18,7 @@ class LocalEmbedder:
         # 임베딩을 쓰지 않는 테스트와 스크립트까지 느려지지 않게 한다.
         from sentence_transformers import SentenceTransformer
 
+        self.name = model_name  # 임베딩을 저장해 둘 때 어느 모델로 만든 것인지 구분하는 데 쓴다
         self._model = SentenceTransformer(model_name, model_kwargs=model_kwargs or {})
         # 모델에 따라 질문 쪽에만 지시문(prompt)을 붙여야 한다. 문서 쪽은 그대로 넣는다.
         self._query_kwargs = query_kwargs or {}
