@@ -1,0 +1,26 @@
+"""평가 질문 세트를 읽는다."""
+from pathlib import Path
+
+from pydantic import BaseModel
+
+
+class EvalQuestion(BaseModel):
+    id: str
+    type: str            # 설정 일관성 / 말투 유지 / 지어내기 / 관계 이해 / 규칙 확인
+    probe: str = ""      # 특별히 보려는 것이 있을 때만: 시대착오, 아는 척, 없던 자리 …
+    question: str
+    look_for: str        # 채점할 때 볼 것
+    source_paras: list[int] = []  # 답의 근거가 되는 원문 문단. 비어 있으면 원문에 답이 없다.
+
+
+class QuestionSet(BaseModel):
+    character: str
+    source: str
+    listener: str
+    note: str = ""
+    questions: list[EvalQuestion]
+    extra: list[EvalQuestion] = []  # 메인 비교표에 넣지 않고 따로 보는 질문
+
+
+def load_question_set(path: str | Path) -> QuestionSet:
+    return QuestionSet.model_validate_json(Path(path).read_text(encoding="utf-8"))

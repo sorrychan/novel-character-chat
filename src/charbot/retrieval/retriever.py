@@ -102,6 +102,22 @@ class Retriever:
         ]
 
 
+class FullText:
+    """검색하지 않고 원문 전체를 돌려준다. 메모리 구성 비교에서 "원문 전체 주입" 조건에 쓴다.
+
+    Retriever와 같은 search를 갖게 해서 대화 엔진은 둘을 구분하지 않는다.
+    """
+
+    def __init__(self, paragraphs: dict[str, list[str]]) -> None:
+        self._paragraphs = paragraphs
+
+    def search(self, query: str) -> list[Passage]:
+        return [
+            Passage(source=source, para_start=0, para_end=len(paras) - 1, text="\n\n".join(paras))
+            for source, paras in sorted(self._paragraphs.items())
+        ]
+
+
 def build_retriever(corpus_dir: Path, chunking: dict, embedder: Embedder) -> Retriever:
     """정리된 원문 폴더(문단 한 줄씩인 파일들)로 Retriever를 만든다."""
     paragraphs: dict[str, list[str]] = {}

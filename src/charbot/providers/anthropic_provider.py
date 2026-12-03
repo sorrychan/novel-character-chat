@@ -16,10 +16,16 @@ logger = logging.getLogger(__name__)
 
 
 class AnthropicProvider(Provider):
-    def __init__(self) -> None:
+    def __init__(self, timeout_sec: float | None = None) -> None:
+        """timeout_sec: 호출 하나를 이 시간까지만 기다린다. 넘으면 SDK가 두 번까지 다시 시도하고 그래도 안 되면 에러를 낸다.
+
+        주지 않으면 SDK 기본값(10분)을 쓴다. 추출처럼 한 번에 1분 넘게 걸리는 호출은 기본값을 그대로 쓰고,
+        몇 초면 끝나는 대화 답변에는 짧게 준다. 기본값으로 평가를 돌렸다가 아무 표시 없이 6분 넘게 멈춘 적이 있다(12/3).
+        """
         # 키는 여기서만 꺼내 SDK에 넘긴다. 로그나 예외 메시지에 넣지 않는다.
         api_key = get_settings().anthropic_api_key.get_secret_value()
-        self._client = anthropic.Anthropic(api_key=api_key)
+        options = {} if timeout_sec is None else {"timeout": timeout_sec}
+        self._client = anthropic.Anthropic(api_key=api_key, **options)
 
     def generate(
         self,
