@@ -2,12 +2,20 @@
 
 요약과 검색은 각각 끌 수 있다. 메모리 구성 비교에서 조건을 하나씩 바꾸기 위해서다.
 """
-from collections.abc import Iterator
+import logging
+from collections.abc import Callable, Iterator
 from typing import Protocol
 
 from charbot.chat import prompts
+from charbot.chat.guard import check_with_llm
 from charbot.providers import LLMResponse, Message, Provider
 from charbot.retrieval.retriever import Passage
+
+
+logger = logging.getLogger(__name__)
+
+# 답을 받아 걸린 이유를 돌려주는 검사(안 걸리면 None). 예: guard.check_no_latin
+ReplyCheck = Callable[[str], str | None]
 
 
 class PassageSearch(Protocol):
@@ -29,6 +37,9 @@ class ChatEngine:
         summary_batch: int = 5,
         max_recent_turns: int = 10,
         max_tokens: int = 2000,
+        reply_check: ReplyCheck | None = None,
+        guard_model: str | None = None,
+        fallback_reply: str = prompts.FALLBACK_REPLY,
     ) -> None:
         self._provider = provider
         self._model = model
@@ -42,6 +53,17 @@ class ChatEngine:
         # 모델이 생각하는 데 쓰는 토큰도 여기에 포함된다. 너무 작으면 답이 비어서 온다.
         self._max_tokens = max_tokens
         self.history: list[Message] = []  # 전체 대화. 모델에는 이 중 최근 것만 보낸다.
+
+        # 답을 내보내기 전의 검사. 작은 모델이 가끔 답을 검토하는 글을 본문에 이어 쓰기 때문에 둔다(docs/experiments.md 12/4).
+        # reply_check: 코드로 하는 검사. 인물마다 규칙이 달라서(점순이는 로마자 금지) 밖에서 받는다. None이면 검사하지 않는다.
+        #   평가 실행기는 이걸 주지 않는다. 모델이 낸 답 그대로를 채점해야 하기 때문이다.
+        # guard_model: LLM 검사에 쓸 모델. 답마다 호출과 시간이 더 들어서 기본은 끈다(None).
+        self._reply_check = reply_check
+        self._guard_model = guard_model
+        self._fallback_reply = fallback_reply
+        self.discarded: list[LLMResponse] = []        # 검사에 걸려 버린 답. 비용을 셀 때 빠뜨리지 않으려고 남긴다.
+        self.guard_responses: list[LLMResponse] = []  # LLM 검사에 쓴 호출
+        self.last_guard_reasons: list[str] = []       # 직전 답을 만들면서 걸린 이유들. 비어 있으면 한 번에 통과한 것이다.
 
         # None이면 요약하지 않고, 오래된 대화는 그냥 빠진다.
         # 요약 모델을 대화 모델과 따로 받는 이유: 작은 모델과 큰 모델을 비교할 때
@@ -105,15 +127,41 @@ class ChatEngine:
         return "\n\n".join(parts)
 
     def reply(self, user_text: str) -> LLMResponse:
+        """답을 받아 검사하고, 걸리면 한 번 다시 받는다. 두 번 다 걸리면 미리 써 둔 말을 내보낸다.
+
+        걸린 부분만 잘라 내지 않고 답 전체를 버린다. 샌 답을 보면 앞쪽의 대사가 바로 모델이 틀렸다고 본 부분이고,
+        고친 답을 끝내 쓰지 않은 것도 있었다.
+        """
         self._fold_old_turns()
-        response = self._provider.generate(
-            model=self._model,
-            system=self.system_prompt(user_text),
-            messages=self.recent_messages(user_text),
-            max_tokens=self._max_tokens,
-        )
-        self._record(user_text, response)
-        return response
+        # 검색은 한 번만 한다. 다시 받을 때도 같은 대목을 보고 답하게 한다.
+        system, messages = self.system_prompt(user_text), self.recent_messages(user_text)
+        self.last_guard_reasons = []
+        for _ in range(2):
+            response = self._provider.generate(model=self._model, system=system, messages=messages, max_tokens=self._max_tokens)
+            reason = self._find_problem(response.text)
+            if reason is None:
+                self._record(user_text, response)
+                return response
+            self.last_guard_reasons.append(reason)
+            self.discarded.append(response)
+            logger.warning("답이 검사에 걸려 버린다(%s). 버린 답=%r", reason, response.text)
+        # 실제 호출 두 번은 discarded에 들어 있다. 이 응답은 모델을 부르지 않았으므로 토큰과 시간이 0이다.
+        fallback = LLMResponse(text=self._fallback_reply, model=self._model, input_tokens=0, output_tokens=0, elapsed_sec=0.0)
+        self._record(user_text, fallback)
+        return fallback
+
+    def _find_problem(self, text: str) -> str | None:
+        """걸린 이유를 돌려준다. 통과하면 None. 값싼 코드 검사를 먼저 하고, 통과한 답만 LLM 검사에 보낸다."""
+        if self._reply_check is not None and (reason := self._reply_check(text)) is not None:
+            return reason
+        if self._guard_model is None:
+            return None
+        verdict, response = check_with_llm(self._provider, self._guard_model, self._character_name, text)
+        self.guard_responses.append(response)
+        if verdict is None:
+            # 판정을 모르면 섞였다고 친다. 통과시키면 검사 모델이 깨진 응답을 낼 때마다 검사가 조용히 꺼지는 셈이 된다.
+            return "LLM 검사의 판정을 읽지 못했다"
+        return f"LLM 검사: {verdict.part}" if verdict.has_outside_text else None
 
     def reply_stream(self, user_text: str) -> Iterator[str | LLMResponse]:
         """reply와 같은 일을 하되 답을 글자 조각으로 흘려보낸다. 마지막에 LLMResponse가 나온다."""

@@ -1,4 +1,5 @@
 from charbot.chat.engine import ChatEngine
+from charbot.chat.guard import check_no_latin
 from charbot.providers import FakeProvider
 
 
@@ -123,3 +124,76 @@ def test_reply_abandoned_midway_is_not_recorded() -> None:
     stream.close()
 
     assert engine.history == []
+
+
+# --- 답을 내보내기 전의 검사 ---
+
+LEAKED = "얘, 너 서울 사람이니?\n\nWait—I should not invent facts."
+CLEAN = "얘, 너 어디서 왔니?"
+OUTSIDE = '{"has_outside_text": true, "part": "잠깐, 사실을"}'
+INSIDE = '{"has_outside_text": false, "part": ""}'
+
+
+def test_without_a_check_the_reply_goes_out_as_it_came() -> None:
+    provider = FakeProvider([LEAKED])
+    engine = ChatEngine(provider, "small", "페르소나")
+
+    assert engine.reply("안녕").text == LEAKED  # 평가 실행기가 이 조건이다
+    assert len(provider.calls) == 1
+
+
+def test_caught_reply_is_thrown_away_and_asked_again_with_the_same_prompt() -> None:
+    provider = FakeProvider([LEAKED, CLEAN])
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin)
+
+    response = engine.reply("나 울타리 엮는 게 처음이야.")
+
+    assert response.text == CLEAN
+    assert [m.content for m in engine.history] == ["나 울타리 엮는 게 처음이야.", CLEAN]  # 버린 답은 대화에 남지 않는다
+    assert [r.text for r in engine.discarded] == [LEAKED]
+    assert "Wait" in engine.last_guard_reasons[0]
+    assert provider.calls[0]["system"] == provider.calls[1]["system"]
+
+
+def test_two_caught_replies_in_a_row_give_the_prewritten_line() -> None:
+    provider = FakeProvider([LEAKED, LEAKED])
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin, fallback_reply="뭐라구?")
+
+    response = engine.reply("안녕")
+
+    assert (response.text, response.input_tokens, response.output_tokens) == ("뭐라구?", 0, 0)
+    assert engine.history[-1].content == "뭐라구?"
+    assert len(engine.discarded) == 2 and len(provider.calls) == 2  # 세 번째는 부르지 않는다
+
+
+def test_llm_check_is_off_unless_a_guard_model_is_given() -> None:
+    provider = FakeProvider([CLEAN])
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin)
+
+    engine.reply("안녕")
+
+    assert len(provider.calls) == 1 and engine.guard_responses == []
+
+
+def test_llm_check_runs_only_on_replies_that_pass_the_code_check() -> None:
+    # 순서: 답(로마자 → 코드 검사에서 걸림, LLM 검사 안 감) → 답 → LLM 검사(섞였다) ... 두 번 걸렸으니 미리 써 둔 말
+    provider = FakeProvider([LEAKED, "얘, 너 어디서 왔니?\n\n잠깐, 사실을 지어내면 안 된다.", OUTSIDE])
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin, guard_model="guard", character_name="점순이", fallback_reply="뭐라구?")
+
+    response = engine.reply("안녕")
+
+    assert response.text == "뭐라구?"
+    assert [c["model"] for c in provider.calls] == ["small", "small", "guard"]
+    assert len(engine.guard_responses) == 1 and engine.last_guard_reasons[1] == "LLM 검사: 잠깐, 사실을"
+
+
+def test_unreadable_llm_verdict_counts_as_caught() -> None:
+    unfinished = '{"has_outside_text": false, "part": ""'  # 닫는 중괄호가 없다
+    provider = FakeProvider([CLEAN, unfinished, CLEAN, INSIDE])
+    engine = ChatEngine(provider, "small", "페르소나", guard_model="guard", character_name="점순이")
+
+    response = engine.reply("안녕")
+
+    assert response.text == CLEAN
+    assert engine.last_guard_reasons == ["LLM 검사의 판정을 읽지 못했다"]
+    assert len(engine.discarded) == 1 and len(engine.guard_responses) == 2
