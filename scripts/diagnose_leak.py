@@ -6,6 +6,7 @@
 실행: uv run python scripts/diagnose_leak.py --times 3                    # 먼저 3번만
       uv run python scripts/diagnose_leak.py --times 20                   # 울타리 질문(js-08), 작은 모델
       uv run python scripts/diagnose_leak.py --questions js-08 js-20 js-02 --times 40     # 여러 질문
+      uv run python scripts/diagnose_leak.py --times 87 --rule                            # 시험 중인 규칙을 붙여서
 비용: 작은 모델로 호출 하나에 입력 약 5천 토큰. 20번이면 $0.02 안팎(pricing.py 기준 어림).
 """
 import argparse
@@ -13,6 +14,7 @@ import json
 import logging
 import re
 
+from charbot.chat import prompts
 from charbot.chat.engine import ChatEngine
 from charbot.config import get_settings
 from charbot.eval.works import ROOT, WORKS
@@ -35,6 +37,7 @@ def main() -> None:
     parser.add_argument("--questions", nargs="+", default=["js-08"], help="질문 번호. 여러 개를 주면 차례로 묻는다(임베딩 모델을 한 번만 불러오려고)")
     parser.add_argument("--times", type=int, default=3)
     parser.add_argument("--model", choices=["small", "large"], default="small")
+    parser.add_argument("--rule", action="store_true", help="시험 중인 규칙(prompts.NO_SELF_REVIEW_RULE)을 페르소나 끝에 붙여서 묻는다")
     args = parser.parse_args()
 
     work = WORKS["jeomsun"]
@@ -46,10 +49,15 @@ def main() -> None:
     retriever = build_retriever(work.corpus(), work.chunking, LocalEmbedder(EMBEDDING_MODEL, EMBEDDING_QUERY_KWARGS))
     provider = AnthropicProvider(timeout_sec=60)
     persona = work.persona()
+    if args.rule:
+        # 페르소나는 번호 붙은 규칙 목록으로 끝난다. 그 다음 번호로 한 줄을 붙인다.
+        last_number = int(re.findall(r"^(\d+)\. ", persona, flags=re.M)[-1])
+        persona += f"\n{last_number + 1}. {prompts.NO_SELF_REVIEW_RULE}"
+    args.variant = "rule" if args.rule else "base"
 
     path = work.result_path("leak_probe.json")
     records = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-    print(f"질문 {len(questions)}개 × {args.times}번 = {len(questions) * args.times}번 호출, 모델 {args.model}\n")
+    print(f"질문 {len(questions)}개 × {args.times}번 = {len(questions) * args.times}번 호출, 모델 {args.model}, 조건 {args.variant}\n")
 
     for question in questions:
         ask(question, args, engine_parts=(provider, model, persona, retriever, work), records=records, path=path)
@@ -69,7 +77,7 @@ def ask(question, args, engine_parts, records: list[dict], path) -> None:
         response = engine.reply(question.question)
         latin = LATIN.findall(response.text)
         records.append({
-            "question_id": question.id, "model_size": args.model, "model": response.model,
+            "question_id": question.id, "model_size": args.model, "model": response.model, "variant": args.variant,
             "block_types": response.block_types, "thinking_tokens": response.thinking_tokens,
             "input_tokens": response.input_tokens, "output_tokens": response.output_tokens, "elapsed_sec": response.elapsed_sec,
             "latin": latin, "reply": response.text,
@@ -78,8 +86,12 @@ def ask(question, args, engine_parts, records: list[dict], path) -> None:
         mark = f"로마자 {latin[:5]}" if latin else "-"
         print(f"[{i + 1}/{args.times}] 블록 {'+'.join(response.block_types)} 생각 {response.thinking_tokens} 토큰 | {mark}")
 
-    mine = [r for r in records if r["question_id"] == question.id and r["model_size"] == args.model]
-    print(f"{question.id}/{args.model} 지금까지 {len(mine)}번 (이전 실행 포함)")
+    # 규칙을 넣기 전에 받은 기록에는 variant가 없다. 그것들은 base다.
+    mine = [
+        r for r in records
+        if r["question_id"] == question.id and r["model_size"] == args.model and r.get("variant", "base") == args.variant
+    ]
+    print(f"{question.id}/{args.model}/{args.variant} 지금까지 {len(mine)}번 (이전 실행 포함)")
     for name, group in (("생각함", [r for r in mine if r["thinking_tokens"] > 0]), ("생각 안 함", [r for r in mine if r["thinking_tokens"] == 0])):
         print(f"  {name}: {len(group)}번 중 로마자 섞임 {sum(bool(r['latin']) for r in group)}번")
     print()
