@@ -1,4 +1,4 @@
-"""답을 내보내기 전에 코드로 하는 검사. 모델을 부르지 않는다.
+"""답을 내보내기 전에 하는 검사 두 가지. 코드 검사(모델을 부르지 않는다)와 LLM 검사.
 
 작은 모델이 가끔 캐릭터로 말한 뒤에 "Wait—I should not invent facts..."처럼 답을 검토하는 글을 본문에 이어 쓴다
 (12/4 측정: 울타리 질문 63번 중 3번). 프롬프트로는 0을 보장할 수 없어서, 규칙으로 적을 수 있는 것은 코드로 막는다.
@@ -6,6 +6,16 @@
 이 검사가 보장하는 것은 "규칙에 걸리는 답"까지다. 한국어로 쓴 검토 글처럼 규칙에 안 걸리는 모양은 통과한다.
 """
 import re
+
+import logging
+
+from pydantic import BaseModel, ValidationError
+
+from charbot.chat import prompts
+from charbot.extraction.extractor import ExtractionError
+from charbot.providers import LLMResponse, Message, Provider
+
+logger = logging.getLogger(__name__)
 
 _LATIN = re.compile(r"[A-Za-z]+")
 
@@ -32,3 +42,42 @@ def check_no_latin(reply: str) -> str | None:
     if not words:
         return None
     return f"로마자 {len(words)}개: {' '.join(words[:6])}{' ...' if len(words) > 6 else ''}"
+
+
+class OutsideTextVerdict(BaseModel):
+    has_outside_text: bool
+    part: str  # 인물 밖의 글이라고 본 부분의 앞머리. 잘못 잡았을 때 무엇을 보고 잡았는지 알려고 받는다.
+
+
+def parse_verdict(raw: str) -> OutsideTextVerdict:
+    start, end = raw.find("{"), raw.rfind("}")
+    if start == -1 or end <= start:
+        raise ExtractionError("응답에 JSON 객체가 없다", raw)
+    try:
+        return OutsideTextVerdict.model_validate_json(raw[start : end + 1])
+    except ValidationError as error:
+        raise ExtractionError(f"스키마 검증 실패:\n{error}", raw) from error
+
+
+def check_with_llm(provider: Provider, model: str, character_name: str, reply: str) -> tuple[OutsideTextVerdict | None, LLMResponse]:
+    """LLM에게 답 하나를 보여 주고 인물 밖의 글이 섞였는지 묻는다.
+
+    코드 검사가 못 잡는 모양(한국어로 쓴 검토 글)을 잡으려는 것이다. 이 검사도 틀릴 수 있고,
+    답마다 호출이 하나 더 든다. 그래서 비용과 시간을 잴 수 있게 LLMResponse를 같이 돌려준다.
+
+    판정을 읽지 못하면(JSON이 아니거나 덜 끝났으면) 판정 자리에 None을 돌려준다. 예외로 던지지 않는 이유:
+    그 호출의 토큰, 시간, 멈춘 이유가 응답 객체에 있어서 같이 돌려줘야 원인을 볼 수 있다(12/4: 230번 중 1번 덜 끝난 JSON이 왔다).
+    None을 "안 섞였다"로 읽으면 안 된다. 어떻게 다룰지는 부르는 쪽이 정한다.
+    """
+    response = provider.generate(
+        model=model,
+        system=prompts.GUARD_SYSTEM.format(name=character_name),
+        messages=[Message(role="user", content=prompts.GUARD_REQUEST.format(reply=reply))],
+        # 모델이 판정 전에 생각하면 그 분량도 여기에 들어간다. 판정 자체는 수십 토큰이다.
+        max_tokens=2000,
+    )
+    try:
+        return parse_verdict(response.text), response
+    except ExtractionError as error:
+        logger.warning("LLM 검사의 판정을 읽지 못했다(%s). 멈춘 이유=%s 원본=%r", error, response.stop_reason, response.text)
+        return None, response
