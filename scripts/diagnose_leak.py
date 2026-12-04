@@ -6,7 +6,7 @@
 실행: uv run python scripts/diagnose_leak.py --times 3                    # 먼저 3번만
       uv run python scripts/diagnose_leak.py --times 20                   # 울타리 질문(js-08), 작은 모델
       uv run python scripts/diagnose_leak.py --questions js-08 js-20 js-02 --times 40     # 여러 질문
-      uv run python scripts/diagnose_leak.py --times 87 --rule                            # 시험 중인 규칙을 붙여서
+      uv run python scripts/diagnose_leak.py --times 150 --rule rule2                     # 시험 중인 규칙을 붙여서
 비용: 작은 모델로 호출 하나에 입력 약 5천 토큰. 20번이면 $0.02 안팎(pricing.py 기준 어림).
 """
 import argparse
@@ -16,6 +16,8 @@ import re
 
 from charbot.chat import prompts
 from charbot.chat.engine import ChatEngine
+from charbot.chat.guard import foreign_words
+from charbot.eval.runner import MemoryConfig, persona_key
 from charbot.config import get_settings
 from charbot.eval.works import ROOT, WORKS
 from charbot.pricing import cost_usd
@@ -27,17 +29,13 @@ logging.basicConfig(level=logging.INFO, format="    (%(message)s)")
 logging.getLogger("httpx2").setLevel(logging.WARNING)
 logging.getLogger("sentence_transformers").setLevel(logging.WARNING)
 
-# 점순이는 서양 글자를 모르는 인물이라, 답에 로마자가 있으면 캐릭터 밖의 글이다. 지금까지 본 두 건이 모두 여기에 걸린다.
-# 로마자 없이 섞이는 경우는 이 표시로 못 잡으니, 저장된 답을 직접 읽어 봐야 한다.
-LATIN = re.compile(r"[A-Za-z]{2,}")
-
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--questions", nargs="+", default=["js-08"], help="질문 번호. 여러 개를 주면 차례로 묻는다(임베딩 모델을 한 번만 불러오려고)")
     parser.add_argument("--times", type=int, default=3)
     parser.add_argument("--model", choices=["small", "large"], default="small")
-    parser.add_argument("--rule", action="store_true", help="시험 중인 규칙(prompts.NO_SELF_REVIEW_RULE)을 페르소나 끝에 붙여서 묻는다")
+    parser.add_argument("--rule", choices=list(prompts.TRIAL_RULES), help="시험 중인 규칙(prompts.TRIAL_RULES)을 페르소나 끝에 붙여서 묻는다")
     args = parser.parse_args()
 
     work = WORKS["jeomsun"]
@@ -52,8 +50,8 @@ def main() -> None:
     if args.rule:
         # 페르소나는 번호 붙은 규칙 목록으로 끝난다. 그 다음 번호로 한 줄을 붙인다.
         last_number = int(re.findall(r"^(\d+)\. ", persona, flags=re.M)[-1])
-        persona += f"\n{last_number + 1}. {prompts.NO_SELF_REVIEW_RULE}"
-    args.variant = "rule" if args.rule else "base"
+        persona += f"\n{last_number + 1}. {prompts.TRIAL_RULES[args.rule]}"
+    args.variant = args.rule or "base"
 
     path = work.result_path("leak_probe.json")
     records = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
@@ -75,15 +73,17 @@ def ask(question, args, engine_parts, records: list[dict], path) -> None:
         # 물을 때마다 새 대화다. 평가 실행기와 같은 조건.
         engine = ChatEngine(provider, model, persona, retriever=retriever, retrieved_header=work.pack.retrieved)
         response = engine.reply(question.question)
-        latin = LATIN.findall(response.text)
+        latin = foreign_words(response.text)
         records.append({
             "question_id": question.id, "model_size": args.model, "model": response.model, "variant": args.variant,
+            # 12/4 16시 무렵 RULES에 한 줄이 늘었다. 그 앞뒤의 base를 가르려면 페르소나 지문을 봐야 한다(없는 기록은 그 전 것이다).
+            "persona_key": persona_key(persona, MemoryConfig(name="rag", header=work.pack.retrieved)),
             "block_types": response.block_types, "thinking_tokens": response.thinking_tokens,
             "input_tokens": response.input_tokens, "output_tokens": response.output_tokens, "elapsed_sec": response.elapsed_sec,
             "latin": latin, "reply": response.text,
         })
         path.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
-        mark = f"로마자 {latin[:5]}" if latin else "-"
+        mark = f"한글이 아닌 낱말 {latin[:5]}" if latin else "-"
         print(f"[{i + 1}/{args.times}] 블록 {'+'.join(response.block_types)} 생각 {response.thinking_tokens} 토큰 | {mark}")
 
     # 규칙을 넣기 전에 받은 기록에는 variant가 없다. 그것들은 base다.
@@ -93,7 +93,7 @@ def ask(question, args, engine_parts, records: list[dict], path) -> None:
     ]
     print(f"{question.id}/{args.model}/{args.variant} 지금까지 {len(mine)}번 (이전 실행 포함)")
     for name, group in (("생각함", [r for r in mine if r["thinking_tokens"] > 0]), ("생각 안 함", [r for r in mine if r["thinking_tokens"] == 0])):
-        print(f"  {name}: {len(group)}번 중 로마자 섞임 {sum(bool(r['latin']) for r in group)}번")
+        print(f"  {name}: {len(group)}번 중 한글이 아닌 낱말이 든 답 {sum(bool(r['latin']) for r in group)}번")
     print()
 
 
