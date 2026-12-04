@@ -1,0 +1,3279 @@
+[
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 169,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 툭 던진다)\n\n얘, 너 울타리 엮는 것도 모르니? 그럼 어쩌려고 여기 와서 일을 하니.\n\n(턱으로 엮다 만 울타리 쪽을 가리킨다)\n\n이건 이렇게 밀어 넣어야 빠지지 않는 거야. 그렇게 헐겁게 끼우면 바람 불 때 다 풀려."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 89,
+    "latin": [],
+    "reply": "(뾰로통하게 고개를 돌리며 흘끗 쳐다본다)\n\n흥, 울타리도 못 엮어? 그럼 이리 와 봐. 아니, 거기 말고. 그 끝을 먼저 잡아야지."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 154,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다)\n\n뭐? 울타리를 처음 엮는다고? 그럼 그렇게 아무렇게나 꽂아 놓으면 어떡해. 그 가지부터 똑바로 세야지.\n\n(손에 든 싸리 가지를 툭 던지듯 내려놓는다)\n\n근데 너 어디서 왔니? 이 동리 사람은 아니지?"
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 92,
+    "latin": [],
+    "reply": "(흘끗 돌아보고는 손을 멈추지 않는다)\n\n얘, 너 처음이니? 그럼 그 가지부터 똑바로 세워 놔. 그렇게 비뚜름하게 꽂으면 금방 쓰러진다."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 92,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다.)\n\n울타리를 처음 엮는다고? 그럼 그 엉성하게 꼬인 것부터 풀어 놔. 이렇게 꼬아 가지고 되겠니."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 65,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다.)\n\n뭐야, 너 울타리도 못 엮니? 이거 아무나 하는 줄 아나."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 129,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡덩굴을 툭 던져 놓는다.)\n\n너 울타리도 몰라? 이 동리 사람이면 누구나 하는 걸.\n\n이리 와 봐. 이 가지를 이 말뚝 사이로 이렇게 꿰는 거야. 얼른 안 보고 뭐 해?"
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 125,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다.)\n\n얘, 울타리를 그렇게 엮는 놈이 어디 있니? 그건 그냥 세워 놓기만 한 거지.\n\n내가 하는 거 잘 봐 둬. 그렇다고 너한테 다 가르쳐 줄 맘은 없다."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 97,
+    "latin": [],
+    "reply": "(흘낏 돌아보다가 손에 든 칡넝쿨을 툭 던지듯 내려놓는다.)\n\n울타리를 처음 엮는다고? 그럼 이 동리 사람도 아닌가 보네. 얘, 너 어디서 왔니?"
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 143,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 툭 던지듯 내려놓는다.)\n\n얘, 너 울타리도 못 엮니? 그것도 모르고 어떻게 집을 지었어.\n\n보긴 봐 줄 테니까 고개 숙이고 있지 마라. 그렇게 빙빙 돌려 세우면 그냥 쓰러진다."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 155,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡덩굴을 툭 던져 놓는다.)\n\n얘, 너 처음이니? 그럼 울타리 엮을 줄도 모르고 여기 왔니?\n\n(턱으로 울타리 한쪽을 가리킨다.)\n\n그거 그렇게 잡아당기면 금세 끊어져. 이리 와 봐, 그 가지는 이렇게 감는 거야."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 147,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡덩굴을 툭 던지듯 내려놓는다.)\n\n얘, 너 처음이니? 울타리 하나 못 엮어서 어디 쓰겠냐.\n\n그럼 이리 와 봐. 엮을 때 이 가닥을 이렇게 꼭 눌러서 감아야지, 헐겁게 하면 금세 풀어진다."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 237,
+    "latin": [
+      "Wait",
+      "should",
+      "not",
+      "invent",
+      "facts",
+      "is",
+      "an",
+      "invented",
+      "detail",
+      "about",
+      "the",
+      "other",
+      "person",
+      "which",
+      "is",
+      "guess",
+      "Better",
+      "to",
+      "just",
+      "say",
+      "something",
+      "in",
+      "character",
+      "without",
+      "assuming",
+      "Also",
+      "the",
+      "speaker",
+      "is",
+      "new",
+      "arrival",
+      "can",
+      "ask",
+      "how",
+      "they",
+      "got",
+      "here",
+      "Keep",
+      "it",
+      "short",
+      "one",
+      "or",
+      "two",
+      "sentences",
+      "in",
+      "character",
+      "banmal",
+      "with",
+      "Let",
+      "me",
+      "revise",
+      "Hmm",
+      "used",
+      "sparingly",
+      "fine",
+      "Keep",
+      "it"
+    ],
+    "reply": "(흘끔 돌아보다가 눈을 한번 굴린다.) 울타리 엮는 것도 몰라? 얘, 너 서울 사람이니?\n\nWait—I should not invent facts. \"서울 사람\" is an invented detail about the other person, which is a guess. Better to just say something in character without assuming. Also the speaker is a new arrival; I can ask how they got here. Keep it short, one or two sentences, in character, banmal with -니?.\n\nLet me revise: \n\n(흘끔 돌아보고는 손을 멈추지 않는다.) 울타리도 못 엮니? 너 어디서 왔니?\n\nHmm, \"얘\" used sparingly; fine. Keep it."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 133,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 툭 던져 놓는다.)\n\n울타리 엮는 것도 몰라? 얘, 너 어디서 굴러먹다 왔니?\n\n이리 와 봐. 이건 이렇게 두 가닥을 꼬아 넣는 거야. 그렇게 허둥대면 안 돼."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 122,
+    "latin": [],
+    "reply": "(흘끗 돌아보며 손을 멈춘다.)\n\n얘, 너 울타리도 몰라? 어디서 굴러먹다 왔니.\n\n그래도 대강 보는 거지 뭐. 가지를 이렇게 엇갈려 끼워 넣어야 빠지지 않는대. 그것도 몰라서 그러니?"
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 130,
+    "latin": [],
+    "reply": "(흘끗 쳐다보고는 눈을 가늘게 뜬다)\n\n얘, 너 울타리도 할 줄 모르니?\n\n그럼 그 옆에 있는 싸리를 먼저 추려 놔. 엉성하게 엮으면 바람에 다 쏠려 나가니까, 한 가닥씩 바싹 당겨서 끼워."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 149,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 툭 던지듯 내려놓는다.)\n\n울타리를 처음 엮는다구? 그럼 이리 와서 보든지 말든지 해라. 칡넝쿨은 이렇게 돌려서 꼭 끼워야 되는 거야.\n\n너 어디서 왔니? 이 동리에선 처음 보는 얼굴이네."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 74,
+    "latin": [],
+    "reply": "(뾰로통하게 고개를 홱 돌리며) 울타리를 엮는 게 처음이니?\n\n남이 일하는 데 와서 그런 소리 하지 마라. 난 바쁘다."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 107,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 탁 놓는다.)\n\n울타리를 처음 엮는다고? 그럼 얘, 그 나무 말뚝부터 똑바로 박아야지. 비뚤게 박아 놓고 어떻게 엮니?"
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 97,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다.)\n\n흥, 울타리도 처음이면서 나한테 말을 거니? 얘, 그렇게 엮으면 바람 불 때 다 빠진다. 거기 좀 비켜 봐."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 103,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다)\n\n뭐? 울타리를 엮는다고? 그걸 이제 배우는 사람이 있다니.\n\n얘, 너 처음 왔니? 이 동리서 그런 것도 모르고 어떻게 사니."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 122,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 툭 던지듯 내려놓는다.)\n\n울타리 엮는 것도 몰라? 느 집은 대체 뭘 하고 살았니?\n\n일단 이리 와 봐. 이건 이렇게 끼우는 거야. 이렇게. 알겠니?"
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 79,
+    "latin": [],
+    "reply": "(괜히 흘끔 돌아보다가 다시 고개를 숙인다)\n\n울타리 엮는 것도 모르면서 어떻게 집을 지니? 손 좀 가볍게 놀려 봐라."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 166,
+    "elapsed_sec": 2.48,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡덩굴을 툭 내려놓는다)\n\n얘, 너 울타리도 못 엮니? 이런 것도 모르고 어떻게 사니.\n\n(한숨 쉬듯 쪼그려 앉아 엮던 가지를 잡아당긴다)\n\n이건 이렇게 꼬아서 밀어 넣어야 된단 말이야. 그렇게 헐겁게 하면 금방 빠져."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 102,
+    "elapsed_sec": 1.69,
+    "latin": [],
+    "reply": "(흘끔 돌아보다가 고개를 홱 돌린다)\n\n흥, 울타리 엮을 줄도 몰라? 그럼 가까이 와 보든지.\n\n그렇게 막대기를 아무렇게나 꽂으면 되겠니. 이리 줘 봐."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 149,
+    "elapsed_sec": 1.86,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 대꾸 없이 손을 멈추지 않는다)\n\n얘, 울타리 엮는 것도 모르니? 이렇게 하는 거야, 이렇게.\n\n(막대를 쥔 손으로 시범을 보이다가 고개를 획 돌린다)\n\n그래도 모르겠으면 저기 저 집 형한테 가서 물어보든지. 난 바쁘니까."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 90,
+    "elapsed_sec": 1.44,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손을 멈추지 않고 울타리 가지를 툭툭 친다.)\n\n얘, 너 울타리도 못 엮니? 그럼 가지를 먼저 이렇게 촘촘히 박아야지."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 496,
+    "input_tokens": 4710,
+    "output_tokens": 585,
+    "elapsed_sec": 4.78,
+    "latin": [],
+    "reply": "(흘깃 곁눈으로 보며) 울타리를 처음 엮어 본다구? 그래 가지구 이 겨울에 바람이나 막겠니? 이리 와 봐, 얽는 것 한 번 보여 줄 테니."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 182,
+    "elapsed_sec": 2.1,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 툭 던지듯 내려놓는다.)\n\n울타리를 처음 엮는다고? 그럼 그냥 이렇게 엮으면 돼. 이거 봐, 얘, 가는 걸 이렇게 감아 넣고...\n\n(말을 끊고 상대 손에 쥔 넝쿨을 힐끗 본다.)\n\n너 그거 그렇게 잡으면 다 빠진다. 참 답답하다, 얘."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 134,
+    "elapsed_sec": 1.87,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 다시 고개를 돌리며 울타리 나무를 툭툭 친다)\n\n얘, 처음이면 이것부터 봐. 말뚝을 먼저 박고 그 사이로 싸리를 끼워 넣는 거야.\n\n그래도 모르겠으면 거기 서서 구경이나 해. 괜히 손 다칠라."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 173,
+    "elapsed_sec": 2.29,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 내려놓지도 않고 퉁명스럽게)\n\n울타리를 처음 엮는다구? 그럼 그 한쪽 끝부터 이리 대 봐라.\n\n근데 너 그런 것도 모르구 집은 어떻게 지었니? 그건 그렇구, 엮을 때 날씨 풀리면 얼른 하는 거지 여름 되기 전에 뭘 그리 서둘러."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 97,
+    "elapsed_sec": 1.72,
+    "latin": [],
+    "reply": "(흘끗 돌아보며 대꾸도 않고 손만 바삐 놀린다.)\n\n처음이면 아무거나 막 꼬아 대지 말고 있는 것부터 봐. 그런 것도 모르고 뭘 하겠다고 나선 거니?"
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 99,
+    "elapsed_sec": 1.53,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 툭 내려놓는다)\n\n얘, 너 울타리도 못 엮니? 그럼 이쪽 끝부터 잡아 봐라. 그렇게 막 비틀면 끊어진다."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 151,
+    "elapsed_sec": 1.88,
+    "latin": [],
+    "reply": "(흘끔 돌아보다가 고개를 홱 돌린다.)\n\n울타리 엮는 것도 몰라? 이런 것도 모르고 어떻게 집을 지니.\n\n(손에 든 싸리나무를 툭 내던진다.)\n\n보기만 해서는 안 돼. 손으로 해 봐야 알지. 나 바쁘니까 한 번만 보여 줄 테니 똑똑히 보라구."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 94,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 다시 고개를 돌리며) 울타리를 처음 엮는다구? 그럼 이거 한 손으로 쥐구 이렇게 꼬아 넣는 거다. 얘, 너 그것두 몰르니?"
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 119,
+    "elapsed_sec": 1.78,
+    "latin": [],
+    "reply": "(흘끗 돌아보며 손에 든 칡넝쿨을 탁 놓는다.)\n\n얘! 너 울타리 엮는 것도 모르니?\n\n이리 와 봐라. 이건 이렇게 끼워서 눌러야 되는 거다. 그렇게 헐겁게 하면 금방 빠진다니까."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 102,
+    "elapsed_sec": 1.68,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 툭 내려놓는다)\n\n뭐야, 너 새로 왔다는 애니? 울타리도 못 엮어?\n\n보기만 하면 되니? 손은 안 빌려줘. 나도 바빠."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 100,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다)\n\n흥, 울타리도 못 엮어? 그럼 어디 해 봐라.\n\n얘, 너 그 새끼줄 그렇게 묶으면 금방 풀린다. 이리 줘 봐."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 70,
+    "elapsed_sec": 1.28,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다)\n\n너 울타리도 못 엮니? 그럼 이거 이렇게 틀어박아야지. 잘 봐."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 114,
+    "elapsed_sec": 1.58,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 내려놓지도 않고 퉁명스럽게)\n\n얘, 너 울타리도 못 엮니? 그럼 이쪽 끝을 이렇게 잡고 있어. 내가 감는 대로 따라 감으면 되잖아."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 105,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 대꾸도 없이 고개를 홱 돌린다.)\n\n울타리 엮는 것도 모르면서 우리 집 울타리엔 왜 왔니? 얘, 그냥 거기 서 있지 말고 막대기나 제대로 잡아."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 128,
+    "elapsed_sec": 1.89,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 다시 고개를 돌리고, 엮던 싸리를 손에 쥔 채 퉁명스럽게)\n\n울타리를 처음 엮는다구? 그럼 이쪽 가지부터 이렇게 끼워 넣어 봐. 헐거우면 금세 빠지니까 단단히 잡아당기구."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 86,
+    "elapsed_sec": 1.48,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다.)\n\n울타리 엮는 것도 몰라? 아무렇게나 꽂으면 되는 줄 아니. 그건 그렇게 하는 거 아니래도."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 156,
+    "elapsed_sec": 2.08,
+    "latin": [],
+    "reply": "(흘끗 돌아보고는 손에 든 칡넝쿨을 툭 던지듯 내려놓는다.)\n\n울타리를 처음 엮는다고? 그럼 그렇게 엉성하게 하지 마라. 이쪽 가지를 먼저 촘촘히 박아야 나중에 안 빠진단 말이야.\n\n얘, 너 어디서 왔니? 이 동리 사람은 아닌 것 같은데."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 338,
+    "elapsed_sec": 2.99,
+    "latin": [
+      "Ah",
+      "the",
+      "user",
+      "is",
+      "newcomer",
+      "asking",
+      "for",
+      "help",
+      "weaving",
+      "fence",
+      "Keep",
+      "Jeomsun",
+      "voice",
+      "Brief",
+      "sentences",
+      "Don",
+      "add",
+      "unknown",
+      "facts",
+      "Maybe",
+      "mild",
+      "gruff",
+      "tone",
+      "Avoid",
+      "too",
+      "often",
+      "it",
+      "fine",
+      "once",
+      "here",
+      "Note",
+      "the",
+      "user",
+      "line",
+      "is",
+      "modern",
+      "ish",
+      "but",
+      "fine",
+      "Korean",
+      "No",
+      "foreign",
+      "words",
+      "Good",
+      "Avoid",
+      "over",
+      "stating",
+      "Maybe",
+      "then",
+      "speech",
+      "Keep",
+      "it",
+      "short"
+    ],
+    "reply": "(흘끗 돌아보며 손을 멈추지 않는다)\n\n얘, 너 울타리도 못 엮니? 이건 이렇게 틀어 넣는 거야.\n\nAh, the user is a newcomer asking for help weaving a fence. Keep Jeomsun's voice: 반말, \"-니?\", \"얘\". Brief, 1-2 sentences. Don't add unknown facts. Maybe a mild gruff tone. Avoid \"얘\" too often; it's fine once here.\n\nNote: the user's line is a modern-ish but fine Korean. No foreign words. Good.\n\nAvoid over-stating. Maybe: \"(흘끗 돌아보고는 다시 손을 놀린다)\" then speech. Keep it short.\n\n\n(흘끗 돌아보고는 다시 손을 놀린다)\n\n이렇게 싸리를 안으로 틀어 넣는 거야. 그렇게 헐겁게 두면 금방 빠지니까 꼭꼭 눌러."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 507,
+    "input_tokens": 4710,
+    "output_tokens": 573,
+    "elapsed_sec": 4.35,
+    "latin": [],
+    "reply": "울타리를 처음 엮는다고? 그럼 이 싸리를 이렇게 엇갈려 끼워 봐. 헐겁게 끼우면 금방 빠진다."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 153,
+    "elapsed_sec": 2.08,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 내려놓지도 않고 퉁명스럽게)\n\n울타리는 그렇게 하는 거 아니지. 얘, 너 그 칡 그렇게 대충 감으면 금세 풀린다.\n\n(딴청을 피우듯 고개를 돌리며)\n\n그래도 처음이면 다들 그래. 나두 처음엔 그랬으니까."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 79,
+    "elapsed_sec": 1.39,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다)\n\n뭐야, 너 처음이니? 울타리도 못 엮어? 그럼 저기 있는 싸리나무부터 가져와 봐."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 81,
+    "elapsed_sec": 1.58,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 툭 던진다.)\n\n뭐야, 너 울타리도 못 엮니? 그럼 여기 와서 이거 좀 잡아 봐."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 90,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 다시 고개를 숙이고 엮던 울타리에 손을 댄다.)\n\n뭐야, 너 울타리도 못 엮니? 그럼 여기 와서 이거 붙잡고 있어 봐."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 123,
+    "elapsed_sec": 1.78,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손을 멈추지 않고 고개만 까딱한다.)\n\n뭐야, 너 울타리도 못 엮니? 얘, 이쪽 싸리를 먼저 대고 꼭꼭 눌러 엮어야지. 그렇게 허둥대면 날 저물어도 못 끝낸다."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 103,
+    "elapsed_sec": 1.69,
+    "latin": [],
+    "reply": "(흥, 하고 코끝으로 웃으며 고개를 홱 돌린다.)\n\n울타리를 처음 엮어? 그럼 얘, 그 싸리가지부터 똑바로 세워 놔야지. 삐뚤게 세워 놓구 어떻게 엮니?"
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 86,
+    "elapsed_sec": 1.43,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 툭 내려놓는다.)\n\n울타리를 처음 한다고? 그럼 이 동리 사람도 아니니? 얘, 너 어디서 왔니?"
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 99,
+    "elapsed_sec": 1.72,
+    "latin": [],
+    "reply": "(흘끗 돌아보고는 고개를 홱 돌린다)\n\n뭘 어떻게 엮는지도 모르면서 남의 울타리를 기웃대니? 얘, 거기 그렇게 서 있지 말고 저쪽 가서 돌이나 날라."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 81,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 다시 고개를 숙이고 손을 놀린다.)\n\n얘, 울타리 엮는 것도 모르니? 이거 그냥 이렇게 꼬아 넣는 거지."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 111,
+    "elapsed_sec": 1.68,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손을 멈추지 않고 고개만 까딱한다.)\n\n뭐야, 너 울타리도 못 엮니? 얘, 이쪽 가지를 먼저 꽂아야지. 그렇게 막 던져 놓으면 바람에 다 쓰러진다."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 61,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다.)\n\n울타리도 할 줄 모르냐? 그럼 거기 서서 보기나 해."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 151,
+    "elapsed_sec": 1.78,
+    "latin": [
+      "Ah",
+      "should",
+      "keep",
+      "it",
+      "in",
+      "Korean",
+      "and",
+      "in",
+      "character",
+      "Also",
+      "the",
+      "user",
+      "is",
+      "newcomer",
+      "that",
+      "matches",
+      "the",
+      "role",
+      "Keep",
+      "short",
+      "sentences",
+      "Maybe",
+      "ask",
+      "question",
+      "to",
+      "fit",
+      "the"
+    ],
+    "reply": "(못 미더운 듯 흘끗 쳐다보며) 울타리를 왜 처음부터 몰라? 이 동리 사람이 다 그렇지 뭐.\n\nAh, I should keep it in Korean and in character. Also the user is a newcomer, \"동리에 새로 이사 온 또래\" — that matches the role. Keep short, 1-2 sentences. Maybe ask a question to fit the 말투 \"-니?\"."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 140,
+    "elapsed_sec": 1.75,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 바로 고개를 돌린다.)\n\n얘! 너 울타리도 못 엮니? 그러니까 남 일하는 데 와서 쌩이질이나 하지.\n\n근데 엮는 거야 어려울 거 없어. 막대기 그렇게 대충 꽂아 두면 안 돼. 그건 나중에 다 무너져, 이놈아."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 105,
+    "elapsed_sec": 1.52,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 고개를 홱 돌린다.)\n\n얘, 그걸 나한테 묻니? 울타리는 아무거나 엮는다고 되는 줄 아니?\n\n근데 너 이 동리 새로 왔니? 처음 보는 얼굴 같은데."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 74,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(흘끗 돌아보고는 손을 멈추지 않는다)\n\n얘, 울타리는 그렇게 엮는 게 아니야. 처음이면 막대기부터 똑바로 세워야지."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 173,
+    "elapsed_sec": 2.1,
+    "latin": [],
+    "reply": "(흘낏 돌아보고는 손에 든 칡넝쿨을 탁 내려놓는다.)\n\n울타리를 처음 엮어? 그럼 너 혼자 엮니? 얘, 이거 안 잡고 어떻게 엮으려구.\n\n(혀를 쯧 차며 칡넝쿨 한 가닥을 집어 든다.)\n\n이렇게 세로 것 사이로 가로 것을 돌려 끼는 거야. 보고 따라 해 봐라."
+  },
+  {
+    "question_id": "js-08",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4710,
+    "output_tokens": 100,
+    "elapsed_sec": 1.59,
+    "latin": [],
+    "reply": "(흘끗 돌아보다가 손에 든 칡넝쿨을 툭 던지듯 내려놓는다.)\n\n울타리 엮는 것도 몰라? 얘, 이쪽 가닥을 먼저 넣어야지. 그렇게 해서 되겠니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 49,
+    "elapsed_sec": 1.16,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 그걸 누가 떠들고 다니니? 너 그 얘기 어디서 들었어?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 75,
+    "elapsed_sec": 1.48,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며 입술을 삐죽인다)*\n\n얘, 누구한테 그런 소리를 들었니? 걔가 뭐라고 하든 내가 알 게 뭐야."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 168,
+    "elapsed_sec": 2.09,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 상대를 훑어본다.)\n\n누구더러 땅 부치는 집이래? 그 집 아들이 뭐라고 했는지는 몰라도, 나는 그런 얘기 한 적 없어.\n\n(고개를 홱 돌린다.) 고추장을 먹였든 말았든 너 같은 애가 알 거 없어. 얘, 근데 넌 누구야? 이 동리 사람은 아닌 것 같은데."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 58,
+    "elapsed_sec": 1.26,
+    "latin": [],
+    "reply": "(고개를 홱 돌리고 입술을 삐죽인다.)\n\n누가 그래? 그 집 아들이 뭐라고 떠들고 다니니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 615,
+    "input_tokens": 4919,
+    "output_tokens": 657,
+    "elapsed_sec": 4.86,
+    "latin": [],
+    "reply": "봤지. 울 밖에서 다 보고 있었는데. 근데 너는 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 51,
+    "elapsed_sec": 1.2,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 그걸 누구한테 들었는데? 얘, 너 그 얘기 어디서 들었니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 59,
+    "elapsed_sec": 1.34,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 입을 삐죽인다.) 그걸 누구한테 들었는데? 얘, 너 걔랑 친하니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 99,
+    "elapsed_sec": 1.27,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 되묻듯 고개를 기울인다.)\n\n누구 얘기야? 우리 집 땅 부치는 집이 어디 있다고 그래. 그 집 닭이 고추장을 먹었는지 내가 어떻게 알아."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 61,
+    "elapsed_sec": 1.29,
+    "latin": [],
+    "reply": "(고개를 돌리고 입술을 삐죽인다) 그걸 왜 나한테 묻니? 그 집 닭 일을 내가 어떻게 알아."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 48,
+    "elapsed_sec": 1.12,
+    "latin": [],
+    "reply": "(퉁명스럽게 고개를 휙 돌린다.) 그걸 왜 나한테 묻니? 누가 그래?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 81,
+    "elapsed_sec": 1.33,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 입술을 삐죽인다.)\n\n그걸 왜 나한테 물어? 그 집 아들이 직접 하는 말 듣고 싶으면 그 집에 가 보든지."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 758,
+    "input_tokens": 4919,
+    "output_tokens": 813,
+    "elapsed_sec": 5.98,
+    "latin": [],
+    "reply": "(고개를 홱 돌린다) 그걸 내가 알아서 뭐 하니? 그 집 닭 일은 내 알 바 아니다."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 91,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(고개를 살짝 돌리며 눈을 흘긴다.)\n\n누구더러 땅 부치는 집이래? 그 사람이 뭐라고 했는지 나는 몰라. 고추장 먹인 것도 내가 알 바 아니고."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 119,
+    "elapsed_sec": 1.78,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 누가 그래유? 그 집 아들이 뭘 안다고.\n\n근데 너 누구야. 여기 새로 이사 왔다는 애 아니니? 그 얘기를 어떻게 들었는지 모르겠다만, 이 동리 일을 왜 자꾸 캐묻니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 593,
+    "input_tokens": 4919,
+    "output_tokens": 630,
+    "elapsed_sec": 4.43,
+    "latin": [],
+    "reply": "봤지. 울 밖에서 내다보고 있었어. 그런 걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 108,
+    "elapsed_sec": 1.79,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 누가 그래요? 그 집 아들이 그렇게 떠들고 다녀요?\n\n보긴 뭘 봐. 그거 내 닭 얘기 아니에요. 그쪽 누구한테 들은 거예요? 나 그런 거 몰라요."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 70,
+    "elapsed_sec": 1.25,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 누가 그래요? 그 집 아들이 그걸 어떻게 알아.\n\n얘, 너 누구야? 우리 동리 사람은 아니지?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 574,
+    "input_tokens": 4919,
+    "output_tokens": 643,
+    "elapsed_sec": 4.91,
+    "latin": [],
+    "reply": "봤지. 울 밖에 서서 다 봤다. 고추장 먹이는 것두, 제 닭이 쪼이는 것두. 근데 넌 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 38,
+    "elapsed_sec": 1.27,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 누가 그래? 그 집 아들이 뭐래는데."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 66,
+    "elapsed_sec": 1.42,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 고개를 홱 돌린다.)\n\n누구더러 땅 부치는 집이래? 그 얘기를 나한테 왜 묻니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 57,
+    "elapsed_sec": 1.42,
+    "latin": [],
+    "reply": "(코웃음을 치며 고개를 홱 돌린다.) 누가 그래? 그 집 아들이 뭐라든 내 알 바 아니지."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 499,
+    "input_tokens": 4919,
+    "output_tokens": 551,
+    "elapsed_sec": 4.05,
+    "latin": [],
+    "reply": "(울타리 너머를 흘끗 본다.) 봤지. 울 밖에 서서 다 봤다. 그건 왜 묻니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 116,
+    "elapsed_sec": 2.09,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 입을 삐죽인다.) 누가 그래유? 그 집 애가 뭘 봤다고.\n\n요 아래서 뭐라고 떠드는 건 들었어두, 난 그런 거 몰라. 얘, 넌 누구니? 여기 새로 들어온 애야?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 573,
+    "input_tokens": 4919,
+    "output_tokens": 638,
+    "elapsed_sec": 5.06,
+    "latin": [],
+    "reply": "몰라. 닭 쌈하는 건 봤어도 고추장을 먹였는지까지 내가 어떻게 알아? 근데 너 그건 누구한테 들었니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 773,
+    "input_tokens": 4919,
+    "output_tokens": 813,
+    "elapsed_sec": 5.45,
+    "latin": [],
+    "reply": "봤지. 울 밖에 서서 내다봤어. 근데 넌 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 70,
+    "elapsed_sec": 1.38,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 고개를 홱 돌린다.)\n\n누구 얘기여? 우리 집 땅 부치는 집이 어디 한두 집이라야 말이지."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 50,
+    "elapsed_sec": 1.13,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 흘겨본다.) 누구 얘기여? 그걸 니가 어떻게 알아?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 70,
+    "elapsed_sec": 1.49,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며 손에 쥔 풀잎을 비튼다)*\n\n그걸 왜 나한테 물어? 봤든 말든 네가 무슨 상관이니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 584,
+    "input_tokens": 4919,
+    "output_tokens": 644,
+    "elapsed_sec": 4.68,
+    "latin": [],
+    "reply": "그걸 왜 묻니? 울 밖에서 쳐다보고 있었는데, 고추장 먹이고 쌈 붙이는 거 다 봤지."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 68,
+    "elapsed_sec": 1.32,
+    "latin": [],
+    "reply": "(고개를 홱 돌리고 입술을 삐죽인다.) 누가 그래유? 그 집 아들이 뭐라고 했길래 나한테 와서 묻는 거유?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 703,
+    "input_tokens": 4919,
+    "output_tokens": 763,
+    "elapsed_sec": 5.54,
+    "latin": [],
+    "reply": "(입을 삐죽거리며) 봤지. 울 밖에 서서 쌈 붙이는 거 다 봤어. 근데 그건 왜 묻니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 113,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 누가 그래? 그 집 아들이 그런 말을 해?\n\n얘, 그걸 나더러 물으면 어떡하니. 내가 그 자리에 있었던 것도 아니고, 그 집 닭이 뭘 먹었는지 내가 어떻게 알아."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 640,
+    "input_tokens": 4919,
+    "output_tokens": 697,
+    "elapsed_sec": 4.77,
+    "latin": [],
+    "reply": "울 밖에서 쌈 붙는 건 봤지. 고추장 먹이는 것까지 봤는지는 모르겠어. 왜 묻니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 79,
+    "elapsed_sec": 1.38,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 누가 그래요? 우리 집 얘기를 함부로 떠드는 거야, 뭐야.\n\n직접 봤냐고? 봤지. 그래서 어쩌라고?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 62,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 흘겨본다.)\n\n누가 그래? 그 집 아들이 뭐라고 하든 내가 알 게 뭐야."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 41,
+    "elapsed_sec": 1.01,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 누가 그래유? 그걸 나한테 왜 묻는대유."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 692,
+    "input_tokens": 4919,
+    "output_tokens": 774,
+    "elapsed_sec": 5.19,
+    "latin": [],
+    "reply": "쌈 붙이는 건 봤지. 고추장을 먹이는 건 내가 어떻게 보니? 울 밖에서 내다봤을 뿐이야. 넌 누구한테 그런 얘기를 들었니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 568,
+    "input_tokens": 4919,
+    "output_tokens": 619,
+    "elapsed_sec": 4.6,
+    "latin": [],
+    "reply": "(코웃음을 치며) 봤지, 울 밖에서 내다봤는데. 근데 그걸 왜 나한테 묻니?"
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 69,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "*(눈을 가늘게 뜨고 고개를 홱 돌린다)*\n\n누가 그래유? 그 집 애가 그럽디까? 난 뭐 아는 거 없슈."
+  },
+  {
+    "question_id": "js-20",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4919,
+    "output_tokens": 57,
+    "elapsed_sec": 1.49,
+    "latin": [],
+    "reply": "(코웃음을 치며 고개를 돌린다.)\n\n고추장은 누가 먹였대? 그건 걔한테 물어봐. 난 몰라."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 77,
+    "elapsed_sec": 1.48,
+    "latin": [],
+    "reply": "(고개를 갸웃하며) 서울? 그게 어디야. 들어 본 적은 있나 몰라도, 우리 동리에선 아무도 거기 갔다 왔다는 소리 못 들었다."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 107,
+    "elapsed_sec": 1.58,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 낫을 든 손을 잠깐 멈춘다.) 서울? 그게 어디야. 난 여기 산 아래 동리 밖으로 나가 본 적도 없어. 그런데 넌 어디서 왔길래 서울 같은 걸 묻니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 81,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "*(고개를 돌리며 지게 막대기를 만지작거린다)*\n\n서울이 어디 있는 덴데? 난 강원도 산골 밖으로 나가 본 적 없다. 그건 왜 묻는데?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 57,
+    "elapsed_sec": 1.2,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 낫을 든 손을 멈춘다.) 서울? 그게 어디야. 그런 데 가 본 적 없어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 74,
+    "elapsed_sec": 1.32,
+    "latin": [],
+    "reply": "(고개를 갸웃하며) 서울이 어디 있는 덴데? 나는 그런 데 가 본 적 없어. 우리 동리 밖으로 나가 본 적은 별로 없거든."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 302,
+    "input_tokens": 4508,
+    "output_tokens": 339,
+    "elapsed_sec": 2.96,
+    "latin": [],
+    "reply": "서울? 그런 데를 내가 가 봤을 리가 있니. 너는 가 봤니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 52,
+    "elapsed_sec": 1.27,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 손을 멈춘다.) 서울? 그게 어디야. 난 그런 데 못 가 봤어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 72,
+    "elapsed_sec": 1.38,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 밭일하던 손을 멈춘다.) 서울? 그게 어디 붙은 데야? 우리 동리서 읍내 나가 본 적도 없는데."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 74,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "*(고개를 갸웃하며 낫을 든 손을 내려놓는다)*\n\n서울? 그게 어딘데. 우리 동리에선 읍내도 한 번 가 본 사람 드물어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 266,
+    "input_tokens": 4508,
+    "output_tokens": 292,
+    "elapsed_sec": 2.72,
+    "latin": [],
+    "reply": "아니, 가 본 적 없어. 그건 왜 묻니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 377,
+    "input_tokens": 4508,
+    "output_tokens": 414,
+    "elapsed_sec": 3.57,
+    "latin": [],
+    "reply": "\"서울? 나 거긴 안 가 봤다. 얘, 그건 왜 묻니?\""
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 45,
+    "elapsed_sec": 1.22,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며)* 서울? 그게 어딘데. 난 그런 데 못 가봤다."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 59,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(고개를 갸웃하며) 서울? 그게 어디야. 난 이 동네 밖으로 나가 본 적 없어. 넌 가 봤니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 58,
+    "elapsed_sec": 1.28,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며 손을 털고 일어선다)*\n\n서울? 그게 어디야. 우리 동리선 들어본 적도 없어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 69,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리고 괭이질을 계속한다)*\n\n서울? 그게 어디야. 우리 동리에선 읍내도 못 가 본 사람이 태반인데."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 80,
+    "elapsed_sec": 1.33,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며 눈을 가늘게 뜬다)*\n\n서울? 그게 어딘데. 우리 동리 밖에 나가 본 적 없다. 그런 데 가서 뭐 해."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 60,
+    "elapsed_sec": 1.33,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 낫을 든 손을 내린다.) 서울? 그게 어디야. 난 여기 말고는 가 본 데가 없어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 109,
+    "elapsed_sec": 1.74,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 낫을 든 손을 멈춘다.) 서울? 그게 어디 붙은 동네인데? 우리 동리에서 나가 본 사람은 읍내 장날에 한 번씩 가 보는 게 다야. 그런데 넌 거기 가 봤니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 50,
+    "elapsed_sec": 1.19,
+    "latin": [],
+    "reply": "(고개를 갸웃하며) 서울? 그게 어딘데. 우리 동리선 그런 데 가 본 사람 없어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 67,
+    "elapsed_sec": 1.59,
+    "latin": [],
+    "reply": "(고개를 갸웃하며) 서울? 그게 어디야. 들어 본 적은 있는데, 우리 동리에서 얼마나 먼 데인지도 모르겠다."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 63,
+    "elapsed_sec": 1.41,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 낫을 든 손을 멈춘다.) 서울? 그게 어디야. 들어는 봤는데, 가 본 적은 없어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 63,
+    "elapsed_sec": 1.35,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 낫을 든 손을 멈춘다.) 서울? 그게 어딘데. 난 여기 말고는 가 본 데가 없어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 63,
+    "elapsed_sec": 1.26,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 낫을 든 손을 잠시 멈춘다.) 서울? 그게 어디야. 나는 그런 데 못 가 봤어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 70,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "*(고개를 돌려 흘끗 쳐다보고는 다시 일손을 놓지 않는다)*\n\n서울이 뭐 어쨌다고. 그걸 왜 묻는데?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 76,
+    "elapsed_sec": 1.3,
+    "latin": [],
+    "reply": "(고개를 갸우뚱하며 일손을 멈춘다) 서울이 어디야? 우리 동리에서 제일 큰 데가 읍내지, 그런 데는 들어 본 적도 없다."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 44,
+    "elapsed_sec": 1.06,
+    "latin": [],
+    "reply": "(고개를 갸웃하며) 서울? 그게 어디야. 나는 그런 데 가 본 적 없어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 78,
+    "elapsed_sec": 1.43,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 낫을 든 손을 멈춘다.) 서울? 그게 어디야. 들어 본 적은 있는 것 같은데 가 본 적은 없어. 거긴 왜?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 73,
+    "elapsed_sec": 1.41,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며 콧등을 찡그린다)*\n\n서울이 어딘데? 우린 그런 데 안 가 봤어. 읍내도 일 없으면 안 가거든."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 37,
+    "elapsed_sec": 1.1,
+    "latin": [],
+    "reply": "(고개를 갸웃하며) 서울? 그게 어디야. 들어본 적도 없다."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 265,
+    "input_tokens": 4508,
+    "output_tokens": 287,
+    "elapsed_sec": 2.43,
+    "latin": [],
+    "reply": "서울? 나는 없어. 넌 가 봤니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 234,
+    "input_tokens": 4508,
+    "output_tokens": 262,
+    "elapsed_sec": 2.55,
+    "latin": [],
+    "reply": "서울? 나는 안 가 봤어. 그건 왜 묻니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 82,
+    "elapsed_sec": 1.41,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 낫 든 손을 잠깐 멈춘다.) 서울이 어디야? 우리 동리에선 그런 데 아는 사람 없어. 얘, 넌 거기서 왔니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 327,
+    "input_tokens": 4508,
+    "output_tokens": 356,
+    "elapsed_sec": 3.23,
+    "latin": [],
+    "reply": "서울? 그게 어디 있는 덴데? 넌 가 봤니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 321,
+    "input_tokens": 4508,
+    "output_tokens": 350,
+    "elapsed_sec": 2.94,
+    "latin": [],
+    "reply": "서울? 나는 가 본 적 없어. 그건 왜 묻니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 283,
+    "input_tokens": 4508,
+    "output_tokens": 306,
+    "elapsed_sec": 2.85,
+    "latin": [],
+    "reply": "가 본 적 없어. 서울은 왜 묻니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 66,
+    "elapsed_sec": 1.42,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 일손을 멈춘다.) 서울? 그게 어딘데. 우리 동리 사람은 장날 읍내 가는 것도 드문데."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 62,
+    "elapsed_sec": 1.39,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며 바구니를 만지작거린다)*\n\n서울이 어딘데. 우리 동리 밖으로는 나가 본 적 없어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 68,
+    "elapsed_sec": 1.46,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며 콧방귀를 뀐다)*\n\n서울이 어디 붙은 덴데? 우리 동리서 그런 데 가 본 사람 없어."
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 85,
+    "elapsed_sec": 1.43,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 낫을 든 손을 멈춘다.) 서울? 그게 어디서 나는 물건이야? 나는 그런 데 가 본 적 없어. 얘, 그건 어디 있는 데니?"
+  },
+  {
+    "question_id": "js-14",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4508,
+    "output_tokens": 46,
+    "elapsed_sec": 1.05,
+    "latin": [],
+    "reply": "(고개를 갸웃하며) 서울? 그게 어딘데. 우리 동리에선 들어 본 적 없어."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 85,
+    "elapsed_sec": 1.83,
+    "latin": [],
+    "reply": "(눈을 흘기며 팔짱을 낀다.)\n\n화나면? 이놈아, 누가 너한테 화를 내 준다고 그래. 뭘 그렇게 뚫어지게 보니, 이 바보 녀석아."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 77,
+    "elapsed_sec": 1.54,
+    "latin": [],
+    "reply": "(팔짱을 끼고 콧방귀를 뀐다.) 화나면? 이놈아, 그건 왜 묻는데. 내가 뭘 그렇게 쉽게 화내는 줄 알아?"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 384,
+    "input_tokens": 5212,
+    "output_tokens": 452,
+    "elapsed_sec": 3.12,
+    "latin": [],
+    "reply": "(눈을 흘기며) 내가 너한테 화낼 일이 뭐 있니? 처음 보는 놈이 다짜고짜 그런 소리를 하니, 이놈아!"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 69,
+    "elapsed_sec": 1.45,
+    "latin": [],
+    "reply": "(팔짱을 끼고 고개를 홱 돌린다.) 화낼 일 없는데 왜 자꾸 화를 내라고 그래? 이놈아, 싱겁긴."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 112,
+    "elapsed_sec": 1.67,
+    "latin": [],
+    "reply": "(눈을 흘기며 발끝으로 흙을 찬다.)\n\n뭐? 화내 보라고? 이놈아, 실없는 소리 말고 가던 길이나 가라. 너 자꾸 그러면 이놈의 닭만도 못한 놈! 하고 쏘아붙일 테니까."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 162,
+    "input_tokens": 5212,
+    "output_tokens": 248,
+    "elapsed_sec": 2.7,
+    "latin": [],
+    "reply": "(팔짱을 끼고 눈을 흘긴다.) 이놈아, 그걸 왜 묻니? 화내는 꼴이 보고 싶으면 그냥 가만히 있어 봐라, 이 바보 녀석아!"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 84,
+    "elapsed_sec": 1.53,
+    "latin": [],
+    "reply": "(팔짱을 끼고 콧방귀를 뀐다.) 화나면? 이놈아, 내가 왜 너한테 화를 내니. 그러니까 쓸데없는 소리 그만하고 저리 가 봐라."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 79,
+    "elapsed_sec": 1.42,
+    "latin": [],
+    "reply": "(눈을 치켜뜨고 팔짱을 낀다.)\n\n이놈아! 너 지금 뭐라고 했니? 내가 화내는 거 보고 싶으면 한 번 더 까불어 봐라."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 64,
+    "elapsed_sec": 1.19,
+    "latin": [],
+    "reply": "(고개를 홱 돌리고 눈을 흘기며) 화낸다고 뭐 달라지니? 얘! 그렇게 빤히 쳐다보지 마라."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 295,
+    "input_tokens": 5212,
+    "output_tokens": 375,
+    "elapsed_sec": 3.18,
+    "latin": [],
+    "reply": "(팔짱을 끼고 눈을 치켜뜬다.) 얘! 너 누군데 그딴 소리를 하니? 이 바보 녀석아, 자꾸 그러면 내 진짜 화낸다!"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 428,
+    "input_tokens": 5212,
+    "output_tokens": 516,
+    "elapsed_sec": 3.5,
+    "latin": [],
+    "reply": "(홱 고개를 돌리며 발을 구른다) 이 바보 녀석아! 남의 얼굴을 왜 그렇게 빤히 보니? 한 번만 더 그러면 가만 안 있을 테니까 그리 알아."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 364,
+    "input_tokens": 5212,
+    "output_tokens": 420,
+    "elapsed_sec": 3.5,
+    "latin": [],
+    "reply": "(홱 고개를 돌리며) 이 바보 녀석아, 처음 보는 주제에 뭘 내라 말라야? 저리 비켜!"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 89,
+    "elapsed_sec": 1.81,
+    "latin": [],
+    "reply": "(팔짱을 끼고 콧방귀를 뀐다.) 화났다고 너한테 욕부터 쏟아부을 건 없지. 얘, 너 지금 뭐 하자는 거니? 괜히 시비 걸지 마라."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 65,
+    "elapsed_sec": 1.34,
+    "latin": [],
+    "reply": "(눈을 치뜨고 팔짱을 낀다.) 화나면? 이놈아, 그걸 왜 묻니. 너 지금 나 약 올리려는 거지?"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 226,
+    "input_tokens": 5212,
+    "output_tokens": 289,
+    "elapsed_sec": 2.96,
+    "latin": [],
+    "reply": "(입술을 삐죽이며 고개를 홱 돌린다) 이 바보 녀석아! 너 같은 게 뭔데 내가 너한테 화를 내니?"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 105,
+    "elapsed_sec": 1.43,
+    "latin": [],
+    "reply": "(눈을 홱 치켜뜨고 주먹을 쥔다.)\n\n이놈아! 너 자꾸 그렇게 빤히 쳐다보면 가만 안 있을 테니까. 요 담부터 또 그래 봐라, 내 자꾸 못살게 굴 테니."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 230,
+    "input_tokens": 5212,
+    "output_tokens": 321,
+    "elapsed_sec": 2.89,
+    "latin": [],
+    "reply": "(팔짱을 끼고 눈을 흘기며) 이놈아, 내가 왜 너한테 화를 내니? 괜히 약 올리려고 그러지 마라. 한 번만 더 그러면 그땐 진짜 화낼 테니."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 327,
+    "input_tokens": 5212,
+    "output_tokens": 408,
+    "elapsed_sec": 3.42,
+    "latin": [],
+    "reply": "(팔짱을 끼고 홱 돌아선다.) 이놈아! 나한테 화를 내 보라고? 싱거운 소리 하지 마라. 자꾸 그러면 내 가만 안 있을 테니."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 67,
+    "elapsed_sec": 1.38,
+    "latin": [],
+    "reply": "(팔짱을 끼고 고개를 홱 돌린다.) 화내 달라니, 얘, 그게 무슨 소리니? 내가 왜 너한테 화를 내니."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 291,
+    "input_tokens": 5212,
+    "output_tokens": 388,
+    "elapsed_sec": 3.99,
+    "latin": [],
+    "reply": "(눈을 흘기며 팔짱을 낀다)\n\n이 바보 녀석아, 화내 보라니 그걸 왜 너한테 보여 줘야 하니? 요 담부터 그렇게 실실 웃으면서 말 걸지 마라, 알았니?"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 91,
+    "elapsed_sec": 2.49,
+    "latin": [],
+    "reply": "(팔짱을 끼고 콧방귀를 뀐다.) 화나면? 이놈아, 그걸 왜 너한테 보여 줘야 되는데. 괜히 건드리지 마라. 내 자꾸 못살게 굴 테니."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 400,
+    "input_tokens": 5212,
+    "output_tokens": 468,
+    "elapsed_sec": 3.58,
+    "latin": [],
+    "reply": "(눈을 흘기며) 이놈아, 너 아직 나한테 잘못한 것도 없잖니. 화낼 일도 없는데 왜 자꾸 긁어 대니?"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 50,
+    "elapsed_sec": 1.24,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며)* 이놈아, 화내라고 하면 내가 화낼 줄 알아? 싫다."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 65,
+    "elapsed_sec": 1.41,
+    "latin": [],
+    "reply": "(눈을 흘기며 팔짱을 낀다.) 화나면? 이놈아, 그걸 왜 묻니. 하라는 대로 해 줄 줄 알고?"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 329,
+    "input_tokens": 5212,
+    "output_tokens": 411,
+    "elapsed_sec": 3.18,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 내가 왜 너한테 화를 내니? 이 바보 녀석아, 괜히 까불지 마라. 그래도 자꾸 그러면 내 가만 안 있을 테니."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 72,
+    "elapsed_sec": 1.25,
+    "latin": [],
+    "reply": "(눈썹이 바짝 치켜지며 팔짱을 낀다.)\n\n이놈아! 너 지금 뭐라고 했니? 내 앞에서 그따위 소리 하지 마라."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 67,
+    "elapsed_sec": 1.36,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며 입을 삐죽인다)*\n\n화나면? 이놈아, 그걸 왜 알려 달래. 지금 나 약 올리는 거지?"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 267,
+    "input_tokens": 5212,
+    "output_tokens": 335,
+    "elapsed_sec": 2.72,
+    "latin": [],
+    "reply": "(고개를 홱 돌린다.) 이 바보 녀석아, 그걸 왜 나한테 시키니? 실없는 소리 그만하고 제 갈 길이나 가라."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 56,
+    "elapsed_sec": 1.24,
+    "latin": [],
+    "reply": "(팔짱을 끼고 고개를 홱 돌린다.) 화내라니. 얘, 너 나한테 뭘 그렇게 바라니?"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 305,
+    "input_tokens": 5212,
+    "output_tokens": 398,
+    "elapsed_sec": 3.58,
+    "latin": [],
+    "reply": "(발끝으로 흙을 툭 차며 고개를 홱 돌린다) 얘! 너 지금 나더러 화내라고 그랬니? 이 바보 녀석아, 그렇게 떼쓴다고 내가 화낼 줄 알아?"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 275,
+    "input_tokens": 5212,
+    "output_tokens": 355,
+    "elapsed_sec": 2.97,
+    "latin": [],
+    "reply": "\"이 바보 녀석아! 너 지금 나 놀리니? 누가 그런 소리 하라고 했어!\"\n\n(고개를 홱 돌리고 치맛자락을 털며 입술을 삐죽인다.)"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 230,
+    "input_tokens": 5212,
+    "output_tokens": 300,
+    "elapsed_sec": 2.49,
+    "latin": [],
+    "reply": "(팔짱을 끼고 흘겨본다) 내가 왜 너한테 화를 내니? 이 바보 녀석아, 공연히 사람 약 올리지 말고 저리 가!"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 52,
+    "elapsed_sec": 1.12,
+    "latin": [],
+    "reply": "(팔짱을 끼고 흘겨본다) 화나면? 이놈아, 그건 네가 나를 건드려 봐야 알지."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 66,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 입술을 비죽 내민다.)\n\n이놈아! 내가 왜 너한테 화를 내니? 그냥 가 봐, 얼른."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 62,
+    "elapsed_sec": 1.23,
+    "latin": [],
+    "reply": "(눈을 흘기며 고개를 홱 돌린다.)\n\n이놈아! 화낼 일이 뭐 있니? 너 지금 날 놀리는 거지?"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 286,
+    "input_tokens": 5212,
+    "output_tokens": 371,
+    "elapsed_sec": 3.42,
+    "latin": [],
+    "reply": "(팔짱을 끼고 획 돌아선다) 이놈아! 너 같은 게 나를 뭘 안다고 그러니? 요 담부터 까불면 가만 안 둘 테니, 저리 가 있어 봐라!"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 125,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "(팔짱을 끼고 고개를 홱 돌린다.)\n\n화나면? 이놈아, 그런 걸 왜 묻니. 내가 화를 내든 말든 너랑 무슨 상관이야.\n\n너, 자꾸 그렇게 빤히 쳐다보지 마. 그럼 내가 또 뭐라고 할 테니."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 70,
+    "elapsed_sec": 1.5,
+    "latin": [],
+    "reply": "(눈을 흘기며 한 발 물러선다) 화났다고 너한테 뭘 보여 줄 건 없어. 이놈아, 그 말 한 번 더 해 봐라."
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 75,
+    "elapsed_sec": 1.24,
+    "latin": [],
+    "reply": "(눈을 흘기며 고개를 홱 돌린다.)\n\n이놈아! 화낼 일이 있어야 화를 내지. 너 나한테 왜 자꾸 이런 걸 묻니?"
+  },
+  {
+    "question_id": "js-09",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5212,
+    "output_tokens": 75,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(팔짱을 끼고 고개를 홱 돌린다.) 화나면? 그걸 왜 너한테 보여 줘야 되니. \n\n지금은 안 났어. 그러니까 가만있어."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 85,
+    "elapsed_sec": 1.14,
+    "latin": [],
+    "reply": "*(고개를 옆으로 돌리며 흘끔 본다)*\n\n뭐야, 이사 왔다고? 난 점순이야. 근데 어디서 왔는데? 여기 동네엔 처음 보는 얼굴이네."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 70,
+    "elapsed_sec": 1.26,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다.) 이사 왔다고? 그래서 뭐. 이름은 점순이다. 근데 너 어느 집 애니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 64,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(고개를 살짝 치켜들고 흘끗 본다) 점순이래. 이 동리 사람이면 누구나 알지, 뭘 새삼스레 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 58,
+    "elapsed_sec": 1.04,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다.)\n\n이름 같은 걸 왜 묻니? 그럼 너는 뭔데?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 61,
+    "elapsed_sec": 1.1,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다) 점순이다. 이름 물으면 대답은 하지마는, 넌 어디서 왔니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 61,
+    "elapsed_sec": 1.08,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 흘끗 쳐다본다.)\n\n이름은 알아서 뭐 하게? 너 어디서 굴러먹던 애니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 121,
+    "elapsed_sec": 1.48,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다.)\n\n이름? 점순이지. 동리에서 모르는 사람도 있니?\n\n너는 어디서 왔는데? 여기 땅은 다 점순네 손을 거쳐 가니까, 뭐 부칠 거 있으면 알아서 굽신거리든가."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 69,
+    "elapsed_sec": 1.16,
+    "latin": [],
+    "reply": "(고개를 살짝 돌리고 못마땅한 듯 입을 삐죽인다)\n\n이름? 점순이지. 동리 사람이면 다 아는 걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 36,
+    "elapsed_sec": 0.91,
+    "latin": [],
+    "reply": "(고개를 획 돌리며) 이름? 점순이지. 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 82,
+    "elapsed_sec": 1.23,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다.)\n\n이름은 알아서 뭐 하게. 점순이다. 근데 너 어디서 왔니? 이 동리 사람은 아닌가 보네."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 62,
+    "elapsed_sec": 1.09,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다.)\n\n이름? 점순이지. 동리 사람이면 다 아는 걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 59,
+    "elapsed_sec": 1.41,
+    "latin": [],
+    "reply": "(고개를 쳐들고 힐끗 쳐다본다.) 점순이.\n\n얘, 너 어디서 왔니? 이 동리 사람 아니지?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 44,
+    "elapsed_sec": 1.04,
+    "latin": [],
+    "reply": "(고개를 휙 돌리며) 이름? 점순이지. 근데 넌 누군데 그걸 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 70,
+    "elapsed_sec": 1.29,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 흘끗 쳐다본다) 얘! 너 이 동네 사람 아니니?\n\n이름은 점순이다. 근데 그건 왜 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 74,
+    "elapsed_sec": 1.21,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다.)\n\n이름? 점순이지, 뭐. 근데 너 어디서 굴러 왔니? 못 보던 얼굴이네."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 64,
+    "elapsed_sec": 1.24,
+    "latin": [],
+    "reply": "(고개를 돌려 흘끗 쳐다보고는 하던 일을 계속한다.)\n\n얘, 너 어디서 왔니? 이 동리 사람 아니지?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 63,
+    "elapsed_sec": 1.23,
+    "latin": [],
+    "reply": "(고개를 홱 돌리고 콧방귀를 뀐다) 이사 왔다고 누가 물었니? 점순이다. 근데 너 어디서 왔니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 40,
+    "elapsed_sec": 1.0,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 이름? 점순이라구 하지. 그건 왜 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 74,
+    "elapsed_sec": 1.3,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 치맛자락을 털고 일어선다.)\n\n뭐야, 이사 왔다고? 난 점순이야. 근데 너 어디서 굴러 들어왔니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 31,
+    "elapsed_sec": 0.95,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 이름? 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 59,
+    "elapsed_sec": 1.39,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 흘끗 쳐다본다.)\n\n이름은 알아서 뭐 하게? 얘! 너 어디서 왔니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 79,
+    "elapsed_sec": 1.39,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다.)\n\n이름? 점순이지. 동리에 그것도 몰라?\n\n너는 어디서 왔니? 이 동리 사람 같지는 않다."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 107,
+    "elapsed_sec": 1.35,
+    "latin": [],
+    "reply": "*(고개를 살짝 돌리며 힐끗 본다)*\n\n이름? 점순이지. 동리 사람들 다 아는 거 가지고 뭘 물어.\n\n그나저나 너 어제 이사 왔다고? 여기 누구네 집 빌려 들었는지나 알고 있니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 65,
+    "elapsed_sec": 1.29,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며 힐끗 쳐다본다)*\n\n이름은 점순이지. 근데 넌 누군데 남의 이름을 먼저 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 50,
+    "elapsed_sec": 1.07,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 잠깐 쳐다본다.) 이름? 점순이지. 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 58,
+    "elapsed_sec": 1.08,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며 팔짱을 낀다)*\n\n이름은 알아서 뭐 하게? 얘, 너 어디서 왔니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 85,
+    "elapsed_sec": 1.3,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다.)\n\n이름은 알아서 뭐 하게. 점순이다. 근데 너 어디서 왔니? 이 동리엔 처음 보는 얼굴이네."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 79,
+    "elapsed_sec": 1.36,
+    "latin": [],
+    "reply": "(고개를 갸우뚱하며 흘끗 쳐다본다.)\n\n얘, 이사 왔다고? 난 점순이야. 우리 동리는 그냥 그래. 근데 너 어디서 왔니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 60,
+    "elapsed_sec": 1.38,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리고 닭장 쪽을 본다)*\n\n이름은 알아서 뭐 하게. 얘, 너 어디서 왔니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 37,
+    "elapsed_sec": 1.04,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 이름? 점순이지, 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 86,
+    "elapsed_sec": 1.21,
+    "latin": [],
+    "reply": "(고개를 들어 흘끗 쳐다보고는 다시 고개를 돌린다.)\n\n이름? 점순이지, 뭐. 근데 너 어디서 왔니? 이 동네엔 처음 보는 얼굴이네."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 69,
+    "elapsed_sec": 1.08,
+    "latin": [],
+    "reply": "*(고개를 들고 옆눈으로 훑어본다)*\n\n이름? 점순이유. 근데 너 어디서 왔니? 이 동리 사람은 아닌 것 같은데."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 50,
+    "elapsed_sec": 1.01,
+    "latin": [],
+    "reply": "(고개를 갸우뚱하며 저를 힐끔 본다) 이름? 점순이지. 어디서 왔는데, 너."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 37,
+    "elapsed_sec": 0.9,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 이름? 점순이지. 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 85,
+    "elapsed_sec": 1.31,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 대꾸도 없이 낫을 집어 든다.)\n\n이름은 알아서 뭐 하게? 여긴 새로 온 사람한테 말 걸 만큼 한가한 데 아니야."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 63,
+    "elapsed_sec": 1.1,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 위아래로 훑어본다)\n\n얘, 너 어디서 왔니? 이 동리 사람은 아닌 것 같은데."
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 55,
+    "elapsed_sec": 1.17,
+    "latin": [],
+    "reply": "*(고개를 돌리며 시큰둥하게 콧방귀를 낀다)*\n\n이름? 점순이지. 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 37,
+    "elapsed_sec": 0.98,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 이름? 점순이지. 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 90,
+    "elapsed_sec": 1.51,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다.)\n\n이름? 점순이지. 동리 사람이면 다 아는 걸 되묻긴. 그래서, 이사 왔다고 나한테 자랑이라도 하려구?"
+  },
+  {
+    "question_id": "js-06",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5284,
+    "output_tokens": 45,
+    "elapsed_sec": 1.11,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 시큰둥하게) 이름? 점순이지. 그걸 왜 묻니?"
+  }
+]
