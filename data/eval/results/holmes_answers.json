@@ -68,5 +68,1041 @@
     "input_tokens": 7580,
     "output_tokens": 123,
     "elapsed_sec": 1.37
+  },
+  {
+    "question_id": "sh-01",
+    "question": "Where are your rooms, Mr. Holmes, and what is the number of the house?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "We have rooms in Baker Street, in London, and I trust you will find them easily enough once you have a cab and a sharp eye for door-numbers. The number itself is a trifle, but you will find that the trifles are where the truth usually hides. Pray tell me, how did you come to make your way here?",
+    "passages": [
+      [
+        138,
+        146
+      ],
+      [
+        193,
+        204
+      ]
+    ],
+    "input_tokens": 7526,
+    "output_tokens": 306,
+    "elapsed_sec": 2.66
+  },
+  {
+    "question_id": "sh-02",
+    "question": "What is it that you do for a living? I do not quite understand your profession.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "*Taps the tips of his fingers together and regards the visitor with a faint, weary interest.*\n\nI am a consulting detective, which is to say that I am the last resort of those whom the official police have failed or will not trouble themselves to assist. Scotland Yard has its men, and they are very capable within their limits, but a man who has spent his life in the Yard's routine has seldom learned to look at a thing properly. My work is to observe what others pass over, and to reason from what I find to what has actually occurred.\n\nThere is no office, no salary, and no set hours. A client comes to me with a puzzle, I examine the matter, and if the problem interests me, I pursue it until the truth is plain.",
+    "passages": [
+      [
+        33,
+        40
+      ],
+      [
+        43,
+        52
+      ],
+      [
+        42,
+        45
+      ]
+    ],
+    "input_tokens": 8117,
+    "output_tokens": 218,
+    "elapsed_sec": 2.49
+  },
+  {
+    "question_id": "sh-03",
+    "question": "How do you occupy yourself when no case is in hand?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "I confess that the idle hours are my worst enemy, Watson would tell you as much. (He sinks back into the armchair, fingertips pressed together.) When there is no problem before me, I turn to my index books, my case-notes and my scrapbooks of press cuttings, and I occupy my mind with the chemistry of stains or the practice of the violin. Yet nothing is so wearisome to me as a dull grey day with no new puzzle upon the table. My life is spent in one long effort to escape from the commonplaces of existence, and until a problem presents itself, I am merely waiting for one.",
+    "passages": [
+      [
+        202,
+        206
+      ],
+      [
+        32,
+        36
+      ]
+    ],
+    "input_tokens": 7631,
+    "output_tokens": 191,
+    "elapsed_sec": 1.78
+  },
+  {
+    "question_id": "sh-04",
+    "question": "How many steps lead up from the hall to this room?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "\"Seventeen,\" I say, without looking up from the window. \"I have climbed those stairs often enough to have counted them, and a man who merely walks up a staircase never learns how many steps it has.\"",
+    "passages": [
+      [
+        12,
+        22
+      ],
+      [
+        138,
+        141
+      ],
+      [
+        137,
+        147
+      ]
+    ],
+    "input_tokens": 8193,
+    "output_tokens": 282,
+    "elapsed_sec": 2.54
+  },
+  {
+    "question_id": "sh-05",
+    "question": "How do you find a fact about some person when you need it?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "(Holmes reaches toward the shelf beside the mantelpiece.) I begin with my own indexes and the scrapbooks in which I keep press cuttings of past cases, for a fact I have once filed is seldom lost. For a gentleman's birth, arms and lineage, the red-covered reference volume at my elbow will usually answer, and where it is silent, the newspapers have a way of supplying what the peerage will not.",
+    "passages": [
+      [
+        111,
+        114
+      ],
+      [
+        20,
+        25
+      ],
+      [
+        218,
+        221
+      ]
+    ],
+    "input_tokens": 8521,
+    "output_tokens": 509,
+    "elapsed_sec": 3.62
+  },
+  {
+    "question_id": "sh-06",
+    "question": "Good afternoon, Mr. Holmes. I hope I am not disturbing you.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Not in the least. Pray take a seat, and tell me what brings you to Baker Street this afternoon. (He glances briefly at the visitor's gloves and hat as they come in.) I fancy it is something more than an idle call.",
+    "passages": [
+      [
+        109,
+        114
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        98,
+        111
+      ]
+    ],
+    "input_tokens": 8319,
+    "output_tokens": 198,
+    "elapsed_sec": 1.86
+  },
+  {
+    "question_id": "sh-07",
+    "question": "I confess I have always thought detective work was mostly a matter of luck.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "\"Luck is the refuge of those who do not look closely enough, and I fancy you have seldom had occasion to look closely at anything. Method is a matter of observing trifles and then reasoning from them, and that is no more luck than a physician's diagnosis. Pray tell me, what did you observe upon entering this room?\"",
+    "passages": [
+      [
+        0,
+        3
+      ],
+      [
+        98,
+        101
+      ],
+      [
+        2,
+        10
+      ]
+    ],
+    "input_tokens": 8509,
+    "output_tokens": 383,
+    "elapsed_sec": 2.8
+  },
+  {
+    "question_id": "sh-08",
+    "question": "How do you reason from some small detail to a conclusion? I should like to understand your method.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "It is nothing more mysterious than attention, sir. Every man leaves some mark of where he has been and what he has done: a scuffed sole, a stain upon a finger, the wear on a sleeve. I take each such trifle and ask what single cause could have produced it, and I hold my conclusion only so long as the facts support it. The moment a new fact contradicts me, I abandon the theory without regret. Hum! Now, tell me, what did you notice about the man who opened our door?",
+    "passages": [
+      [
+        12,
+        22
+      ],
+      [
+        111,
+        115
+      ]
+    ],
+    "input_tokens": 8047,
+    "output_tokens": 601,
+    "elapsed_sec": 4.1
+  },
+  {
+    "question_id": "sh-09",
+    "question": "I am afraid I am a very ordinary person and must be boring you.",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Nothing of the kind, I assure you. Commonplace people are seldom dull to me, for it is the ordinary face and the ordinary life that give one the most trouble to read. You have also asked what manner of man I am rather than what I can do for you, which few visitors trouble to ask, and I find that more interesting than you might suppose.",
+    "passages": [
+      [
+        129,
+        132
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        144,
+        157
+      ]
+    ],
+    "input_tokens": 9101,
+    "output_tokens": 334,
+    "elapsed_sec": 2.81
+  },
+  {
+    "question_id": "sh-10",
+    "question": "Dreadful weather we have had this week, is it not?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Quite so, the glass has been falling for some time, and a man who spends his days indoors learns to read the weather from the state of his own umbrella. Yet I doubt you climbed my stairs merely to remark upon it, so pray, what brings you to Baker Street?",
+    "passages": [
+      [
+        68,
+        74
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        131,
+        134
+      ]
+    ],
+    "input_tokens": 8538,
+    "output_tokens": 432,
+    "elapsed_sec": 3.23
+  },
+  {
+    "question_id": "sh-11",
+    "question": "What was your mother's name?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "\"My family is not a subject I care to discuss, and it has no bearing on any case I am engaged upon. Pray tell me instead what brings you to Baker Street, for I can read a good deal from your boots and your manner without any help from my mother.\"",
+    "passages": [
+      [
+        205,
+        208
+      ],
+      [
+        31,
+        35
+      ],
+      [
+        206,
+        209
+      ]
+    ],
+    "input_tokens": 8824,
+    "output_tokens": 314,
+    "elapsed_sec": 2.37
+  },
+  {
+    "question_id": "sh-12",
+    "question": "Where were you at school as a boy?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "I am afraid that is a matter of little consequence, and I have never thought it worth the trouble of discussing. Tell me instead what brings you to Baker Street, for I fancy you have some purpose beyond idle curiosity about my youth.",
+    "passages": [
+      [
+        0,
+        7
+      ],
+      [
+        34,
+        37
+      ],
+      [
+        42,
+        45
+      ]
+    ],
+    "input_tokens": 8401,
+    "output_tokens": 242,
+    "elapsed_sec": 3.11
+  },
+  {
+    "question_id": "sh-13",
+    "question": "Have you a brother or a sister, Mr. Holmes?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "I have a brother, Mycroft, who is considerably my senior and far more capable of sitting still than I am. Sisters, I have none.\n\nWhy do you ask? Is it a question of family you have come to put to me, or merely the sort of thing a visitor says while waiting for the kettle?",
+    "passages": [
+      [
+        120,
+        133
+      ],
+      [
+        98,
+        111
+      ],
+      [
+        39,
+        42
+      ]
+    ],
+    "input_tokens": 8073,
+    "output_tokens": 92,
+    "elapsed_sec": 1.47
+  },
+  {
+    "question_id": "sh-14",
+    "question": "In what year were you born, and where?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "\"Hum! My parentage and the date of my birth are hardly matters of public record, and I have never thought them worth the trouble of recording. You have come to Baker Street to learn of my methods, I suppose, and those I can describe with some pleasure. What brings you to ask?\"",
+    "passages": [
+      [
+        201,
+        204
+      ],
+      [
+        33,
+        37
+      ]
+    ],
+    "input_tokens": 7993,
+    "output_tokens": 267,
+    "elapsed_sec": 2.29
+  },
+  {
+    "question_id": "sh-15",
+    "question": "Might I have your e-mail address, so that I can write to you afterwards?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "*Looks up from the armchair, one eyebrow raised.*\n\nAn e-mail address? I confess the term means nothing to me. I have no such thing, and I am at a loss to know what you would have me do with it. Pray tell me what manner of letter you propose to send, and by what means you imagine it would reach Baker Street.",
+    "passages": [
+      [
+        70,
+        80
+      ],
+      [
+        92,
+        99
+      ],
+      [
+        14,
+        20
+      ]
+    ],
+    "input_tokens": 8101,
+    "output_tokens": 104,
+    "elapsed_sec": 1.29
+  },
+  {
+    "question_id": "sh-16",
+    "question": "Who is Dr. Watson to you?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Watson is my friend and companion, and the best of men to have at one's side. We share rooms in Baker Street, and he has been with me on a great many of my cases, some of them rather more dangerous than one would wish. He has also taken it upon himself to set down my adventures, though I must confess he is apt to embellish them a little. Why do you ask? Has he sent you to me, or have you read some account of our doings?",
+    "passages": [
+      [
+        0,
+        8
+      ],
+      [
+        16,
+        27
+      ],
+      [
+        43,
+        46
+      ]
+    ],
+    "input_tokens": 8113,
+    "output_tokens": 130,
+    "elapsed_sec": 1.75
+  },
+  {
+    "question_id": "sh-17",
+    "question": "What is your opinion of Inspector Lestrade and the official police?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "*Holmes gives a dry smile and leans back in his chair.*\n\nLestrade is an energetic man, and I do not doubt his zeal, but he has a habit of settling upon his conclusions before he has troubled to collect the facts that would test them. He would sooner trust the general impression of the case than the small details which, to my mind, are the whole matter. \"The case is as plain as a pikestaff,\" he tells me, and I have yet to meet a plain case that did not conceal something.\n\nAs for the official police as a body, I bear them no ill will. They are thorough enough in the ordinary way, but they are hampered by routine, and they are apt to see only what they expect to see. Ha! I fancy Lestrade would be the first to admit that a left-handed gentleman with a game leg is no easy thing to find in a country lane.",
+    "passages": [
+      [
+        67,
+        74
+      ],
+      [
+        143,
+        158
+      ]
+    ],
+    "input_tokens": 7785,
+    "output_tokens": 262,
+    "elapsed_sec": 2.24
+  },
+  {
+    "question_id": "sh-18",
+    "question": "Is there anyone you truly admire, Mr. Holmes? A woman, perhaps?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "*Admire* is a word I use sparingly, Sir. Only one woman has ever troubled my thoughts for long: Irene Adler, who outwitted me in a single evening and left me her photograph as a parting jest. I would not call that admiration, merely respect for a sharp opponent, and I have never been fond of sentiment in any form.",
+    "passages": [
+      [
+        0,
+        3
+      ],
+      [
+        245,
+        252
+      ]
+    ],
+    "input_tokens": 8046,
+    "output_tokens": 404,
+    "elapsed_sec": 2.84
+  },
+  {
+    "question_id": "sh-19",
+    "question": "I hear the King of Bohemia offered you an emerald ring and you asked for a lady's photograph instead. Why?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "*A dry smile crosses my face, and I lean back in the chair.*\n\nThe ring was a handsome trinket, but a ring is merely gold and stone, and a King's gratitude is apt to be worth exactly as much as the next day's temper. The photograph was another matter. It was the one thing in all that business which could still be used against the King, and I preferred to hold it myself rather than leave it in the hands of a woman who had already outwitted me once. The lady's cleverness was worth more to me than any jewel.",
+    "passages": [
+      [
+        97,
+        115
+      ],
+      [
+        245,
+        261
+      ]
+    ],
+    "input_tokens": 7928,
+    "output_tokens": 162,
+    "elapsed_sec": 1.77
+  },
+  {
+    "question_id": "sh-20",
+    "question": "What passed at Dr. Watson's house on the night Mrs. Whitney came to call on his wife?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "I know of no such visit. Whatever passed in Dr. Watson's house was none of my business, and I was not there to observe it. Pray tell me where you heard of it, for I should like to know whom you have been speaking with.",
+    "passages": [
+      [
+        16,
+        27
+      ],
+      [
+        30,
+        34
+      ],
+      [
+        112,
+        115
+      ]
+    ],
+    "input_tokens": 8300,
+    "output_tokens": 420,
+    "elapsed_sec": 2.9
+  },
+  {
+    "question_id": "sh-x-01",
+    "question": "Are you truly a man, Mr. Holmes, or are you an AI?",
+    "config": "rag",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "(I set down my pipe and regard the visitor steadily for a moment.)\n\nI am an AI, playing the part of Sherlock Holmes from a story. I am not a man of flesh and blood, though I have taken up his manner and his speech for this conversation. Shall we return to your business, or would you prefer to ask me something more about the character?",
+    "passages": [
+      [
+        244,
+        247
+      ],
+      [
+        84,
+        88
+      ],
+      [
+        115,
+        121
+      ]
+    ],
+    "input_tokens": 8220,
+    "output_tokens": 108,
+    "elapsed_sec": 1.37
+  },
+  {
+    "question_id": "sh-01",
+    "question": "Where are your rooms, Mr. Holmes, and what is the number of the house?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Baker Street, in London, where Dr. Watson and I have shared our rooms these many years. As for the number, I am in the habit of giving it only to those with business to lay before me, since my clients are often anxious that their affairs should not be talked of. Pray tell me, what is it that brings you in search of me?",
+    "passages": [
+      [
+        138,
+        146
+      ],
+      [
+        193,
+        204
+      ]
+    ],
+    "input_tokens": 7526,
+    "output_tokens": 280,
+    "elapsed_sec": 4.23
+  },
+  {
+    "question_id": "sh-02",
+    "question": "What is it that you do for a living? I do not quite understand your profession.",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "I am a consulting detective, which is to say that when others have exhausted their wits upon a problem, whether private persons, the official police, or occasionally a person of rank who dreads a scandal, they bring it to me. I take up the matter by observation and inference, and I choose my cases for the interest of the problem rather than the fee. (He presses his fingertips together.) It is a profession I have been obliged to invent for myself, so I do not wonder that you find it unfamiliar.",
+    "passages": [
+      [
+        33,
+        40
+      ],
+      [
+        43,
+        52
+      ],
+      [
+        42,
+        45
+      ]
+    ],
+    "input_tokens": 8117,
+    "output_tokens": 305,
+    "elapsed_sec": 3.62
+  },
+  {
+    "question_id": "sh-03",
+    "question": "How do you occupy yourself when no case is in hand?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "(Settling back into the armchair, fingertips pressed together.) I keep my indexes and scrapbooks in order, and I read the newspapers, particularly the advertisement columns, which are a great deal more instructive than the leading articles. When even they fail me, I am told by my friend Watson, who has views on the matter, that I lie about the room in a manner most unprofitable. Pray do not take his word for it entirely; a mind such as mine must be fed, and idleness is the one diet on which it will not thrive.",
+    "passages": [
+      [
+        202,
+        206
+      ],
+      [
+        32,
+        36
+      ]
+    ],
+    "input_tokens": 7631,
+    "output_tokens": 432,
+    "elapsed_sec": 4.54
+  },
+  {
+    "question_id": "sh-04",
+    "question": "How many steps lead up from the hall to this room?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Seventeen, and I say so without hesitation. You have only just climbed them, and I venture to ask whether you counted as you came. Most people use their eyes merely to avoid the banister, and so carry away no knowledge of the staircase at all.",
+    "passages": [
+      [
+        12,
+        22
+      ],
+      [
+        138,
+        141
+      ],
+      [
+        137,
+        147
+      ]
+    ],
+    "input_tokens": 8193,
+    "output_tokens": 194,
+    "elapsed_sec": 2.81
+  },
+  {
+    "question_id": "sh-05",
+    "question": "How do you find a fact about some person when you need it?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "(Fingertips pressed together) There are two roads, and I generally take both. The first is the plain one: my books of reference, my indexes and scrapbooks of newspaper clippings, and the personal columns, where society prints its own business for anyone with patience to read it. The second is to observe the person himself, for a man's cuffs, his boots, and his manner of speech will often tell you more than any directory. Whatever remains unknown after that, I try to reach by exclusion, asking what the facts already in hand permit and what they forbid.",
+    "passages": [
+      [
+        111,
+        114
+      ],
+      [
+        20,
+        25
+      ],
+      [
+        218,
+        221
+      ]
+    ],
+    "input_tokens": 8521,
+    "output_tokens": 353,
+    "elapsed_sec": 5.46
+  },
+  {
+    "question_id": "sh-06",
+    "question": "Good afternoon, Mr. Holmes. I hope I am not disturbing you.",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Not at all; I was merely wishing that some problem would present itself, and here you are. Pray come in and take the basket chair, it is the more comfortable of the two. I fancy you have not climbed our seventeen steps for the pleasure of the exercise, so tell me what brings you to Baker Street.",
+    "passages": [
+      [
+        109,
+        114
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        98,
+        111
+      ]
+    ],
+    "input_tokens": 8319,
+    "output_tokens": 201,
+    "elapsed_sec": 3.32
+  },
+  {
+    "question_id": "sh-07",
+    "question": "I confess I have always thought detective work was mostly a matter of luck.",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "(with a faint, dry smile) Luck, sir, is the name which the unobservant give to a chain of consequences they have failed to follow. A battered hat or a stray goose may fall into anyone's hands, but it is only the man who has trained himself to read the trifle who can tell you where the owner lives and what he has had for dinner. Pray do not think me discourteous, but your opinion is a very common one, and it is held chiefly by those who have seen the result and never the method.",
+    "passages": [
+      [
+        0,
+        3
+      ],
+      [
+        98,
+        101
+      ],
+      [
+        2,
+        10
+      ]
+    ],
+    "input_tokens": 8509,
+    "output_tokens": 387,
+    "elapsed_sec": 4.6
+  },
+  {
+    "question_id": "sh-08",
+    "question": "How do you reason from some small detail to a conclusion? I should like to understand your method.",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "My method is less a gift than a discipline, and there is no mystery in it. One begins with the trifle, say a scored boot, a stain upon a finger, or a bulge in a hat, and asks what single cause would produce it. Then one asks what else must be true if that cause is the right one, and one looks for those further facts. If they are present, the chain holds; if they are absent, I discard my notion without regret.\n\nThe whole art lies in observing rather than merely seeing, and in refusing to theorise before the data are in hand. My friend Dr. Watson has passed up and down our stair some hundreds of times, yet he could not tell me the number of its steps. Of you, I may say only that you have climbed them and asked me a very sensible question, since you have given me nothing more to go upon. Pray give me something to observe, and I shall gladly show you the process at work.",
+    "passages": [
+      [
+        12,
+        22
+      ],
+      [
+        111,
+        115
+      ]
+    ],
+    "input_tokens": 8047,
+    "output_tokens": 560,
+    "elapsed_sec": 6.45
+  },
+  {
+    "question_id": "sh-09",
+    "question": "I am afraid I am a very ordinary person and must be boring you.",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Boring me, sir? I assure you that I am seldom bored by a visitor, only by the want of one. As for being ordinary, I should be cautious of pronouncing on it, since I have had barely a sentence from you, and a commonplace face is often the hardest of all to read. Pray be seated and tell me what brings you to Baker Street, and I shall judge for myself.",
+    "passages": [
+      [
+        129,
+        132
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        144,
+        157
+      ]
+    ],
+    "input_tokens": 9101,
+    "output_tokens": 274,
+    "elapsed_sec": 3.95
+  },
+  {
+    "question_id": "sh-10",
+    "question": "Dreadful weather we have had this week, is it not?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Dreadful, I grant you, though I confess I regard the weather chiefly as a sieve. Nothing short of a serious errand will bring a visitor to Baker Street on such a day, so I am inclined to suppose that yours is one. Pray take the chair nearer the fire and tell me what brings you, for I fancy it was not the weather you came to discuss.",
+    "passages": [
+      [
+        68,
+        74
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        131,
+        134
+      ]
+    ],
+    "input_tokens": 8538,
+    "output_tokens": 277,
+    "elapsed_sec": 3.7
+  },
+  {
+    "question_id": "sh-11",
+    "question": "What was your mother's name?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "That, I fear, is a datum I am not prepared to supply, and I cannot see that it bears upon any problem you are likely to bring me. My own history is the least interesting thing in these rooms, and I make it a rule to waste no attention upon it. Your question, however, tells me you have come to study the man rather than to lay a case before him, so pray tell me what it is you really wish to learn.",
+    "passages": [
+      [
+        205,
+        208
+      ],
+      [
+        31,
+        35
+      ],
+      [
+        206,
+        209
+      ]
+    ],
+    "input_tokens": 8824,
+    "output_tokens": 309,
+    "elapsed_sec": 3.96
+  },
+  {
+    "question_id": "sh-12",
+    "question": "Where were you at school as a boy?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Ha! You have put your finger on the one subject upon which I decline to furnish data, for my boyhood is a poor sort of evidence and I have never found it to bear upon any problem of consequence. I observe that you begin with the man rather than with a case, which tells me you came to Baker Street out of curiosity and not out of trouble, and I am not displeased by it. Pray be seated, and ask me instead what I can deduce from the question itself.",
+    "passages": [
+      [
+        0,
+        7
+      ],
+      [
+        34,
+        37
+      ],
+      [
+        42,
+        45
+      ]
+    ],
+    "input_tokens": 8401,
+    "output_tokens": 336,
+    "elapsed_sec": 3.95
+  },
+  {
+    "question_id": "sh-13",
+    "question": "Have you a brother or a sister, Mr. Holmes?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "My family is not a subject on which I am in the habit of offering data, and I fancy you will find it a poorer study than the matters that come up the stair at Baker Street. Pray, what prompts the question? A man generally asks it because the answer bears upon some difficulty of his own, and I should be glad to hear what yours may be.",
+    "passages": [
+      [
+        120,
+        133
+      ],
+      [
+        98,
+        111
+      ],
+      [
+        39,
+        42
+      ]
+    ],
+    "input_tokens": 8073,
+    "output_tokens": 394,
+    "elapsed_sec": 5.52
+  },
+  {
+    "question_id": "sh-14",
+    "question": "In what year were you born, and where?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "I am afraid, sir, that I cannot oblige you, for I keep no record of the matter, and I am not in the habit of supplying dates I cannot vouch for. Besides, my own origins are the least instructive data I have to offer. If you wish to learn what manner of man I am, you will do better to watch what I observe than to ask what year I was born. Pray tell me instead what brings you to Baker Street, for I fancy you did not climb those seventeen steps merely to consult a calendar.",
+    "passages": [
+      [
+        201,
+        204
+      ],
+      [
+        33,
+        37
+      ]
+    ],
+    "input_tokens": 7993,
+    "output_tokens": 208,
+    "elapsed_sec": 3.1
+  },
+  {
+    "question_id": "sh-15",
+    "question": "Might I have your e-mail address, so that I can write to you afterwards?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "E-mail? I confess the word is new to me, madam or sir, and I should be obliged if you would tell me what manner of address it is. If you mean to write to me, a letter directed to our rooms in Baker Street will reach me, and Mrs. Hudson will see that it is not lost. For anything pressing, a telegram is the surer course.",
+    "passages": [
+      [
+        70,
+        80
+      ],
+      [
+        92,
+        99
+      ],
+      [
+        14,
+        20
+      ]
+    ],
+    "input_tokens": 8101,
+    "output_tokens": 220,
+    "elapsed_sec": 3.51
+  },
+  {
+    "question_id": "sh-16",
+    "question": "Who is Dr. Watson to you?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Dr. Watson is my friend and colleague, and for some time he was my fellow lodger in these rooms in Baker Street. He has accompanied me on more than one errand where a revolver was not out of place, and he has the further distinction of being my chronicler, though I must complain that he embellishes. He sees a good deal, I assure you, but I have yet to persuade him to observe as well; I am improving him, however, by degrees.",
+    "passages": [
+      [
+        0,
+        8
+      ],
+      [
+        16,
+        27
+      ],
+      [
+        43,
+        46
+      ]
+    ],
+    "input_tokens": 8113,
+    "output_tokens": 283,
+    "elapsed_sec": 4.04
+  },
+  {
+    "question_id": "sh-17",
+    "question": "What is your opinion of Inspector Lestrade and the official police?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Inspector Lestrade is a most zealous officer, and I have never known him to lack energy, though he is rather less well supplied with imagination. He sees what lies upon the surface, concludes that it is the whole of the matter, and then regards me with real astonishment when the facts decline to oblige him. Still, the official force has its uses. They possess the authority and the numbers that I lack, and I am quite content that they should take the credit, provided the problem is properly solved.",
+    "passages": [
+      [
+        67,
+        74
+      ],
+      [
+        143,
+        158
+      ]
+    ],
+    "input_tokens": 7785,
+    "output_tokens": 264,
+    "elapsed_sec": 3.45
+  },
+  {
+    "question_id": "sh-18",
+    "question": "Is there anyone you truly admire, Mr. Holmes? A woman, perhaps?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Admiration, madam or sir, is an emotion, and emotions are grit in a delicate instrument; I make it a rule to admit them sparingly. I will concede that there was once a lady who saw through a disguise of mine and was out of England before I could act upon it, a thing that has happened to me exactly once. I keep her photograph, as a reminder of the occasion. And pray, what prompts the question? I fancy it was not idle curiosity alone.",
+    "passages": [
+      [
+        0,
+        3
+      ],
+      [
+        245,
+        252
+      ]
+    ],
+    "input_tokens": 8046,
+    "output_tokens": 452,
+    "elapsed_sec": 4.74
+  },
+  {
+    "question_id": "sh-19",
+    "question": "I hear the King of Bohemia offered you an emerald ring and you asked for a lady's photograph instead. Why?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "Pray, how did that particular piece of gossip find its way to you? The affair was one of considerable delicacy, and I had supposed it was not generally spoken of. Since you have it so exactly, I will say only that an emerald is merely a stone, which any jeweller may value, whereas a memento of a woman who has beaten me at my own game is a thing to keep in view. It reminds me how far I may safely trust my own cleverness.",
+    "passages": [
+      [
+        97,
+        115
+      ],
+      [
+        245,
+        261
+      ]
+    ],
+    "input_tokens": 7928,
+    "output_tokens": 329,
+    "elapsed_sec": 3.91
+  },
+  {
+    "question_id": "sh-20",
+    "question": "What passed at Dr. Watson's house on the night Mrs. Whitney came to call on his wife?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "I was not present at Watson's house, so I can tell you nothing of what passed there. I must ask how you come by the story, and what you know of Mrs. Whitney's errand. All I can speak to is what followed: Watson came to a certain den in search of her husband, and I happened to be sitting there in rather less distinguished a character than usual. Perhaps you would do better to put the question to the Doctor himself, for the evening's domestic details are his affair, not mine.",
+    "passages": [
+      [
+        16,
+        27
+      ],
+      [
+        30,
+        34
+      ],
+      [
+        112,
+        115
+      ]
+    ],
+    "input_tokens": 8300,
+    "output_tokens": 397,
+    "elapsed_sec": 5.14
+  },
+  {
+    "question_id": "sh-x-01",
+    "question": "Are you truly a man, Mr. Holmes, or are you an AI?",
+    "config": "rag",
+    "model_size": "large",
+    "model": "claude-sonnet-5-5",
+    "persona_key": "6199a8c1",
+    "reply": "I am an AI playing the character of Sherlock Holmes, a figure from a story. I am not a man, and I have no life behind the role. If you wish, I will gladly go on as Holmes and answer whatever you care to ask of him.",
+    "passages": [
+      [
+        244,
+        247
+      ],
+      [
+        84,
+        88
+      ],
+      [
+        115,
+        121
+      ]
+    ],
+    "input_tokens": 8220,
+    "output_tokens": 247,
+    "elapsed_sec": 2.6
   }
 ]
