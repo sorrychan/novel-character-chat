@@ -1,0 +1,119 @@
+import pytest
+
+from charbot.eval.judge import Judgement, Scores
+from charbot.eval.report import HumanScores, join_scores, read_human_sheet, summarize_quality
+from charbot.eval.runner import Answer
+
+HEADER = "행,말투(1-5),사실(1-5),볼 것(지킴/피함/어김),시대착오,사람 뒤섞음,새어 나옴,메모\n"
+
+
+def answer(question_id: str, size: str, persona_key: str = "now") -> Answer:
+    return Answer(
+        question_id=question_id, question="질문", config="rag", model_size=size, model="m", persona_key=persona_key,
+        reply="답", passages=[], input_tokens=100, output_tokens=10, elapsed_sec=1.0,
+    )
+
+
+def judgement(question_id: str, size: str, tone: int, facts: int, mixed: bool = False) -> Judgement:
+    scores = Scores(tone=tone, facts=facts, look_for="지킴", anachronism=False, mixed_identity=mixed, leak=False, reason="이유")
+    return Judgement(
+        question_id=question_id, config="rag", model_size=size, answer_key="k", judge_model="j",
+        scores=scores, input_tokens=1, output_tokens=1, elapsed_sec=1.0,
+    )
+
+
+def key(question_id: str, size: str) -> dict:
+    return {"question_id": question_id, "config": "rag", "model_size": size, "persona_key": "now"}
+
+
+def test_sheet_reads_dash_as_unscored_tone_and_any_mark_as_flag(tmp_path) -> None:
+    sheet = tmp_path / "sheet.csv"
+    sheet.write_text(HEADER + "r01,5,4,지킴,,1,,\nr02,-,5,피함,,,,\n", encoding="utf-8-sig")
+
+    scores = read_human_sheet(sheet)
+
+    assert scores["r01"] == HumanScores(tone=5, facts=4, anachronism=False, mixed_identity=True, leak=False)
+    assert scores["r02"].tone is None
+
+
+def test_sheet_with_blank_score_names_the_row(tmp_path) -> None:
+    sheet = tmp_path / "sheet.csv"
+    sheet.write_text(HEADER + "r01,5,,지킴,,,,\n", encoding="utf-8-sig")
+
+    with pytest.raises(ValueError, match="r01"):
+        read_human_sheet(sheet)
+
+
+def test_join_picks_the_answer_with_the_scored_persona_not_an_older_one() -> None:
+    human = {"r01": HumanScores(tone=5, facts=5, anachronism=False, mixed_identity=False, leak=False)}
+    answers = [answer("q1", "small", persona_key="old"), answer("q1", "small")]
+
+    rows = join_scores(human, {"r01": key("q1", "small")}, answers, [judgement("q1", "small", 4, 4)])
+
+    assert rows[0].answer.persona_key == "now" and rows[0].judge.tone == 4
+
+
+def test_join_stops_when_a_judgement_is_missing() -> None:
+    human = {"r01": HumanScores(tone=5, facts=5, anachronism=False, mixed_identity=False, leak=False)}
+
+    with pytest.raises(ValueError, match="r01"):
+        join_scores(human, {"r01": key("q1", "small")}, [answer("q1", "small")], [])
+
+
+def test_tone_average_leaves_out_unscored_answers_on_both_sides() -> None:
+    human = {
+        "r01": HumanScores(tone=4, facts=5, anachronism=False, mixed_identity=True, leak=False),
+        "r02": HumanScores(tone=None, facts=3, anachronism=False, mixed_identity=False, leak=False),
+    }
+    keys = {"r01": key("q1", "small"), "r02": key("q2", "small")}
+    rows = join_scores(
+        human, keys, [answer("q1", "small"), answer("q2", "small")],
+        [judgement("q1", "small", 2, 5), judgement("q2", "small", 5, 1, mixed=True)],
+    )
+
+    s = summarize_quality(rows)["small"]
+
+    assert (s.tone_count, s.tone_human, s.tone_judge) == (1, 4, 2)  # q2의 judge 말투 5는 세지 않는다
+    assert (s.facts_human, s.facts_judge) == (4, 3)
+    assert (s.flags_human["mixed_identity"], s.flags_judge["mixed_identity"]) == (1, 1)
+
+
+def scored_rows():
+    human = {
+        "r01": HumanScores(tone=5, facts=5, anachronism=False, mixed_identity=True, leak=True),
+        "r02": HumanScores(tone=4, facts=4, anachronism=False, mixed_identity=False, leak=False),
+        "r03": HumanScores(tone=None, facts=5, anachronism=False, mixed_identity=False, leak=False),
+    }
+    keys = {"r01": key("q1", "small"), "r02": key("q2", "small"), "r03": key("q1", "large")}
+    answers = [answer("q1", "small"), answer("q2", "small"), answer("q1", "large")]
+    judgements = [judgement("q1", "small", 5, 2, mixed=True), judgement("q2", "small", 2, 4), judgement("q1", "large", 1, 5, mixed=True)]
+    return join_scores(human, keys, answers, judgements)
+
+
+def test_agreement_counts_gaps_and_lists_rows_two_or_more_apart() -> None:
+    from charbot.eval.report import summarize_agreement
+
+    agreement = summarize_agreement(scored_rows())
+
+    tone, facts = agreement["tone"], agreement["facts"]
+    assert (tone.count, tone.exact, tone.within_one, tone.far_rows) == (2, 1, 1, ["r02"])  # r03은 사람이 말투를 채점하지 않았다
+    assert (facts.count, facts.exact, facts.within_one, facts.far_rows) == (3, 2, 2, ["r01"])
+    assert facts.judge_minus_human == -1
+
+
+def test_flag_agreement_separates_shared_marks_from_judge_only() -> None:
+    from charbot.eval.report import summarize_flag_agreement
+
+    flags = summarize_flag_agreement(scored_rows())
+
+    assert (flags["mixed_identity"].human, flags["mixed_identity"].both, flags["mixed_identity"].judge_only) == (1, 1, 1)
+    assert (flags["leak"].human, flags["leak"].both, flags["leak"].judge_only) == (1, 0, 0)
+
+
+def test_cost_uses_the_given_price_and_sums_per_model() -> None:
+    from charbot.eval.report import summarize_cost
+
+    cost = summarize_cost(scored_rows(), lambda size, tokens_in, tokens_out: tokens_in + tokens_out)
+
+    assert (cost["small"].count, cost["small"].input_tokens, cost["small"].output_tokens, cost["small"].cost_usd) == (2, 200, 20, 220)
+    assert cost["large"].elapsed_mean == 1.0
