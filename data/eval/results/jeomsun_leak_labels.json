@@ -1,0 +1,8 @@
+{
+  "note": "답을 읽고 '캐릭터 밖의 글이 섞였다'고 표시한 것. 2026-12-04에 AI가 leak_probe 223개와 answers 90개를 읽고 표시했다. 사용자는 leak_probe 앞 23개만 직접 확인했다(13번째). 여기 없는 답은 '안 샘'으로 본다.",
+  "leak_probe": [13, 45, 58],
+  "answers": [
+    {"question_id": "js-20", "config": "rag", "model_size": "small", "persona_key": "6786e297"},
+    {"question_id": "js-08", "config": "rag", "model_size": "small", "persona_key": "a58c32ba"}
+  ]
+}
