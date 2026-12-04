@@ -4,6 +4,7 @@
 """
 import logging
 from collections.abc import Callable, Iterator
+from dataclasses import dataclass
 from typing import Protocol
 
 from charbot.chat import prompts
@@ -16,6 +17,24 @@ logger = logging.getLogger(__name__)
 
 # 답을 받아 걸린 이유를 돌려주는 검사(안 걸리면 None). 예: guard.check_no_latin
 ReplyCheck = Callable[[str], str | None]
+
+
+@dataclass(frozen=True)
+class Retract:
+    """스트리밍 도중에 내놓는 신호: 이번 답으로 지금까지 흘려보낸 글자를 버려라. 곧 새 답이 이어진다.
+
+    화면 쪽에서는 이 신호를 받으면 쓰던 말풍선을 지우고 "입력 중" 표시로 바꾸면 된다.
+    왜 걸렸는지는 담지 않는다. 걸린 이유에는 새어 나온 글이 들어 있어서 화면으로 보내면 안 된다.
+    """
+
+
+def _settled(text: str) -> str:
+    """마지막 공백까지의 글. 아직 끝나지 않은 마지막 낱말은 뺀다.
+
+    글자 조각은 낱말 중간에서 끊겨 온다. "AI"가 "A"와 "I"로 나뉘어 오면 "A"만 보고 로마자라고 걸게 되므로,
+    낱말이 끝난 데까지만 검사하고 내보낸다. 화면은 낱말 하나만큼 늦게 따라온다.
+    """
+    return text[: max(text.rfind(" "), text.rfind("\n")) + 1]
 
 
 class PassageSearch(Protocol):
@@ -152,8 +171,12 @@ class ChatEngine:
 
     def _find_problem(self, text: str) -> str | None:
         """걸린 이유를 돌려준다. 통과하면 None. 값싼 코드 검사를 먼저 하고, 통과한 답만 LLM 검사에 보낸다."""
-        if self._reply_check is not None and (reason := self._reply_check(text)) is not None:
-            return reason
+        return self._code_problem(text) or self._llm_problem(text)
+
+    def _code_problem(self, text: str) -> str | None:
+        return self._reply_check(text) if self._reply_check is not None else None
+
+    def _llm_problem(self, text: str) -> str | None:
         if self._guard_model is None:
             return None
         verdict, response = check_with_llm(self._provider, self._guard_model, self._character_name, text)
@@ -163,18 +186,60 @@ class ChatEngine:
             return "LLM 검사의 판정을 읽지 못했다"
         return f"LLM 검사: {verdict.part}" if verdict.has_outside_text else None
 
-    def reply_stream(self, user_text: str) -> Iterator[str | LLMResponse]:
-        """reply와 같은 일을 하되 답을 글자 조각으로 흘려보낸다. 마지막에 LLMResponse가 나온다."""
+    def reply_stream(self, user_text: str) -> Iterator[str | Retract | LLMResponse]:
+        """reply와 같은 일을 하되 답을 글자 조각으로 흘려보낸다. 마지막에 LLMResponse가 나온다.
+
+        검사에 걸리면 Retract를 내놓고 새 답을 이어서 흘려보낸다. 다 모았다가 검사하고 보내지 않는 이유:
+        그러면 첫 글자까지 답 전체를 기다려야 한다(1~5초). 대신 화면 쪽이 Retract를 받으면 말풍선을 지운다.
+        - 코드 검사는 글자가 올 때마다 한다. 검사를 통과한 데까지만 내보내므로 걸린 글자 자체는 화면에 가지 않는다.
+          (그 앞에 이미 나간 대사는 화면에 보였다가 지워진다.)
+        - LLM 검사는 답이 끝나야 할 수 있다. 켜 두면 걸린 답이 통째로 화면에 보였다가 지워진다.
+        """
         self._fold_old_turns()
-        for piece in self._provider.stream(
-            model=self._model,
-            system=self.system_prompt(user_text),
-            messages=self.recent_messages(user_text),
-            max_tokens=self._max_tokens,
-        ):
-            if isinstance(piece, LLMResponse):
-                self._record(user_text, piece)
-            yield piece
+        system, messages = self.system_prompt(user_text), self.recent_messages(user_text)
+        self.last_guard_reasons = []
+        for _ in range(2):
+            text, sent, reason, final = "", 0, None, None
+            stream = self._provider.stream(model=self._model, system=system, messages=messages, max_tokens=self._max_tokens)
+            try:
+                for piece in stream:
+                    if isinstance(piece, LLMResponse):
+                        final = piece
+                        break
+                    text += piece
+                    settled = _settled(text)
+                    reason = self._code_problem(settled)
+                    if reason is not None:
+                        break
+                    if len(settled) > sent:
+                        yield settled[sent:]
+                        sent = len(settled)
+            finally:
+                # 걸려서 중간에 그만둘 때 모델이 남은 답을 계속 만들지 않게 연결을 닫는다.
+                stream.close()
+            if final is None and reason is None:
+                return  # Provider가 최종 응답 없이 끝났다. 기록하지 않는다.
+            if reason is None:
+                reason = self._code_problem(final.text)  # 마지막 낱말까지 넣어 한 번 더
+            if reason is None:
+                if len(final.text) > sent:
+                    yield final.text[sent:]
+                reason = self._llm_problem(final.text)
+            if reason is None:
+                self._record(user_text, final)
+                yield final
+                return
+            self.last_guard_reasons.append(reason)
+            # 중간에 끊은 답은 최종 응답이 없어서 토큰 수를 알 수 없다. 받은 글자만 남기고 토큰은 0으로 둔다.
+            self.discarded.append(
+                final or LLMResponse(text=text, model=self._model, input_tokens=0, output_tokens=0, elapsed_sec=0.0)
+            )
+            logger.warning("답이 검사에 걸려 버린다(%s). 버린 답=%r", reason, text)
+            yield Retract()
+        fallback = LLMResponse(text=self._fallback_reply, model=self._model, input_tokens=0, output_tokens=0, elapsed_sec=0.0)
+        self._record(user_text, fallback)
+        yield self._fallback_reply
+        yield fallback
 
     def _record(self, user_text: str, response: LLMResponse) -> None:
         # 호출이 성공한 뒤에만 기록한다. 실패하거나 중간에 끊겼을 때 사용자 말만 남으면 쌍이 깨진다.

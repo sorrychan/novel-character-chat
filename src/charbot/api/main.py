@@ -12,7 +12,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-from charbot.chat.engine import ChatEngine, PassageSearch
+from charbot.chat.engine import ChatEngine, PassageSearch, Retract
+from charbot.chat.guard import check_no_latin
 from charbot.providers import LLMResponse, Provider
 from charbot.storage.chat_store import ChatStore, Conversation
 
@@ -97,6 +98,8 @@ def create_app(dependencies: Callable[[], dict] = _real_dependencies) -> FastAPI
                 get("models")[conversation.model],
                 get("persona"),
                 retriever=retriever() if conversation.rag else None,
+                # 이 서버는 점순이만 상대한다. 점순이는 서양 글자를 모르므로 로마자가 든 답은 내보내지 않는다.
+                reply_check=check_no_latin,
             )
             # 서버를 껐다 켠 뒤에도 대화를 이어 가도록 저장된 기록을 엔진에 되돌려 넣는다.
             engine.history = store.messages(conversation.id)
@@ -124,7 +127,9 @@ def create_app(dependencies: Callable[[], dict] = _real_dependencies) -> FastAPI
     def chat_stream(request: ChatRequest) -> StreamingResponse:
         """답을 SSE(Server-Sent Events)로 흘려보낸다.
 
-        이벤트는 세 가지다. start(대화 번호) → text(글자 조각)가 여러 번 → done(토큰 수와 시간).
+        이벤트는 네 가지다. start(대화 번호) → text(글자 조각)가 여러 번 → done(토큰 수와 시간).
+        답이 검사에 걸리면 중간에 retract가 온다. 화면은 그때까지 받은 text를 지우고 "입력 중"으로 바꾼다.
+        retract 뒤에는 새 답의 text가 처음부터 다시 온다. done의 토큰 수에는 버린 답의 몫이 들어 있지 않다.
         """
         conversation, engine = engine_for(request)
 
@@ -141,6 +146,8 @@ def create_app(dependencies: Callable[[], dict] = _real_dependencies) -> FastAPI
                             "elapsed_sec": piece.elapsed_sec,
                         }
                     )
+                elif isinstance(piece, Retract):
+                    yield _sse({"type": "retract"})
                 else:
                     yield _sse({"type": "text", "text": piece})
 

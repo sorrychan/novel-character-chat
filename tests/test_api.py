@@ -76,3 +76,20 @@ def test_empty_message_is_rejected(tmp_path) -> None:
     client, _ = make_client(tmp_path, [])
 
     assert client.post("/chat", json={"message": ""}).status_code == 422
+
+
+def test_stream_sends_retract_when_a_reply_is_caught_and_stores_only_the_new_reply(tmp_path) -> None:
+    client, provider = make_client(tmp_path, ["얘, 너 서울 사람이니?\n\nWait—I should not invent facts.", "얘, 너 어디서 왔니?"])
+
+    response = client.post("/chat/stream", json={"message": "나 울타리 엮는 게 처음이야."})
+    events = [json.loads(line[len("data: "):]) for line in response.text.split("\n\n") if line]
+
+    kinds = [e["type"] for e in events]
+    cut = kinds.index("retract")
+    assert events[cut] == {"type": "retract"}  # 걸린 이유는 화면으로 보내지 않는다
+    assert "Wait" not in response.text
+    assert "".join(e["text"] for e in events[cut + 1 :] if e["type"] == "text") == "얘, 너 어디서 왔니?"
+    cid = events[0]["conversation_id"]
+    client2, provider2 = make_client(tmp_path, ["응"])
+    client2.post("/chat", json={"message": "또", "conversation_id": cid})
+    assert [m.content for m in provider2.calls[0]["messages"]][:2] == ["나 울타리 엮는 게 처음이야.", "얘, 너 어디서 왔니?"]

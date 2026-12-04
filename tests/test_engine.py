@@ -1,4 +1,4 @@
-from charbot.chat.engine import ChatEngine
+from charbot.chat.engine import ChatEngine, Retract
 from charbot.chat.guard import check_no_latin
 from charbot.providers import FakeProvider
 
@@ -197,3 +197,63 @@ def test_unreadable_llm_verdict_counts_as_caught() -> None:
     assert response.text == CLEAN
     assert engine.last_guard_reasons == ["LLM 검사의 판정을 읽지 못했다"]
     assert len(engine.discarded) == 1 and len(engine.guard_responses) == 2
+
+
+# --- 스트리밍에서의 검사 ---
+
+def test_stream_without_a_check_sends_the_whole_reply_in_pieces() -> None:
+    engine = ChatEngine(FakeProvider(["감자 세 개 줄게"]), "small", "페르소나")
+
+    pieces = list(engine.reply_stream("얘"))
+
+    assert "".join(p for p in pieces if isinstance(p, str)) == "감자 세 개 줄게"
+    assert not any(isinstance(p, Retract) for p in pieces)
+
+
+def test_stream_stops_at_the_caught_word_retracts_and_streams_a_new_reply() -> None:
+    provider = FakeProvider([LEAKED, CLEAN])
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin)
+
+    pieces = list(engine.reply_stream("나 울타리 엮는 게 처음이야."))
+
+    cut = next(i for i, p in enumerate(pieces) if isinstance(p, Retract))
+    before = "".join(p for p in pieces[:cut] if isinstance(p, str))
+    after = "".join(p for p in pieces[cut + 1 :] if isinstance(p, str))
+    assert check_no_latin(before) is None  # 걸린 글자는 한 자도 나가지 않았다
+    assert before.startswith("얘, 너 서울")  # 그 앞의 대사는 나갔다가 지워진다
+    assert after == CLEAN
+    assert pieces[-1].text == CLEAN and engine.history[-1].content == CLEAN
+    assert len(engine.discarded) == 1 and "Wait" in engine.last_guard_reasons[0]
+
+
+def test_stream_does_not_trip_on_an_allowed_word_split_across_pieces() -> None:
+    # FakeProvider는 두 글자씩 끊어 보낸다. "나는 AI야."에서 "A"와 "I"가 다른 조각에 실린다.
+    reply = "나는 AI야. 연기는 여기서 멈출게."
+    engine = ChatEngine(FakeProvider([reply]), "small", "페르소나", reply_check=check_no_latin)
+
+    pieces = list(engine.reply_stream("너 진짜 사람 맞아?"))
+
+    assert not any(isinstance(p, Retract) for p in pieces)
+    assert "".join(p for p in pieces if isinstance(p, str)) == reply
+
+
+def test_stream_caught_twice_ends_with_the_prewritten_line() -> None:
+    engine = ChatEngine(FakeProvider([LEAKED, LEAKED]), "small", "페르소나", reply_check=check_no_latin, fallback_reply="뭐라구?")
+
+    pieces = list(engine.reply_stream("안녕"))
+
+    assert sum(isinstance(p, Retract) for p in pieces) == 2
+    assert pieces[-2] == "뭐라구?" and pieces[-1].text == "뭐라구?"
+    assert engine.history[-1].content == "뭐라구?"
+
+
+def test_stream_with_llm_check_retracts_after_the_full_reply_was_shown() -> None:
+    korean_leak = "얘, 너 어디서 왔니?\n\n잠깐, 사실을 지어내면 안 된다."
+    provider = FakeProvider([korean_leak, OUTSIDE, CLEAN, INSIDE])
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin, guard_model="guard", character_name="점순이")
+
+    pieces = list(engine.reply_stream("안녕"))
+
+    cut = next(i for i, p in enumerate(pieces) if isinstance(p, Retract))
+    assert "".join(p for p in pieces[:cut] if isinstance(p, str)) == korean_leak  # LLM 검사는 답이 끝나야 해서 다 보인 뒤에 지워진다
+    assert pieces[-1].text == CLEAN

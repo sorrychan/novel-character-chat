@@ -12,7 +12,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from charbot.chat.engine import ChatEngine
+from charbot.chat.engine import ChatEngine, Retract
+from charbot.chat.guard import check_no_latin
 from charbot.chat.persona import build_persona
 from charbot.config import get_settings
 from charbot.extraction.chunking import RETRIEVAL_KO
@@ -51,7 +52,7 @@ def main() -> None:
         if use_summary
         else {}
     )
-    engine = ChatEngine(AnthropicProvider(), model, persona, retriever=retriever, **summary_options)
+    engine = ChatEngine(AnthropicProvider(), model, persona, retriever=retriever, reply_check=check_no_latin, **summary_options)
 
     print(f"{NAME}와 대화한다({model}, 원문 검색 {'켬' if use_rag else '끔'}, 요약 {'켬' if use_summary else '끔'}). 빈 줄에서 Enter를 치면 끝난다.\n")
     turns = []
@@ -68,6 +69,9 @@ def main() -> None:
             for piece in engine.reply_stream(user_text):
                 if isinstance(piece, LLMResponse):
                     response = piece
+                elif isinstance(piece, Retract):
+                    # 터미널에서는 이미 찍은 글자를 지울 수 없어서 줄을 바꿔 알린다. 앱에서는 말풍선을 지운다.
+                    print(f"\n    (검사에 걸려 다시 받는다: {engine.last_guard_reasons[-1]})\n{NAME}> ", end="", flush=True)
                 else:
                     print(piece, end="", flush=True)
             print()
@@ -76,6 +80,8 @@ def main() -> None:
         else:
             response = engine.reply(user_text)
             print(f"{NAME}> {response.text.strip()}")
+            for reason in engine.last_guard_reasons:
+                print(f"    (검사에 걸려 다시 받았다: {reason})")
         if engine.summary != summary_before:
             print(f"    (요약을 고쳤다: {engine.summary})")
         for p in engine.last_passages:
