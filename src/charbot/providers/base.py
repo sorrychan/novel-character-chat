@@ -34,6 +34,7 @@ class LLMResponse(BaseModel):
     # 모델은 답하기 전에 생각을 할 수도, 안 할 수도 있고(요청마다 모델이 정한다), 생각한 분량은 답에는 안 보이지만 output_tokens에 들어 있다.
     thinking_tokens: int = 0     # output_tokens 중 생각에 쓴 분량
     block_types: list[str] = []  # 응답 블록의 종류를 온 순서대로. 예: ["thinking", "text"]
+    stop_reason: str | None = None  # 모델이 왜 멈췄는지(end_turn, max_tokens 등). 응답이 덜 끝난 채 왔을 때 원인을 가리려고 남긴다.
 
 
 class Provider(ABC):

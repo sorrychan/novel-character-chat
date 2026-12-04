@@ -26,6 +26,7 @@ def test_thinking_block_is_left_out_of_text_but_recorded() -> None:
 
     assert response.text == "뭐? 그것도 모르니?"
     assert (response.thinking_tokens, response.block_types) == (40, ["thinking", "text"])
+    assert response.stop_reason == "end_turn"
 
 
 def test_response_without_token_details_counts_zero_thinking() -> None:

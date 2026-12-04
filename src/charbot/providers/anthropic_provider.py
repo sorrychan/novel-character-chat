@@ -81,6 +81,7 @@ class AnthropicProvider(Provider):
             # output_tokens_details는 없을 수도 있는 값이라(SDK 타입이 None 허용) 없으면 0으로 둔다.
             thinking_tokens=(details.thinking_tokens or 0) if (details := message.usage.output_tokens_details) else 0,
             block_types=[block.type for block in message.content],
+            stop_reason=message.stop_reason,
         )
         logger.info(
             "LLM 호출 model=%s 입력=%d 출력=%d(생각 %d) 토큰 %.1f초 블록=%s",
