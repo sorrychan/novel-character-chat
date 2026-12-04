@@ -7,6 +7,7 @@
       uv run python scripts/diagnose_leak.py --times 20                   # 울타리 질문(js-08), 작은 모델
       uv run python scripts/diagnose_leak.py --questions js-08 js-20 js-02 --times 40     # 여러 질문
       uv run python scripts/diagnose_leak.py --times 150 --rule rule2                     # 시험 중인 규칙을 붙여서
+      uv run python scripts/diagnose_leak.py --questions js-17 js-02 --times 30 --watch 점순네   # 답에 든 낱말 세기
 비용: 작은 모델로 호출 하나에 입력 약 5천 토큰. 20번이면 $0.02 안팎(pricing.py 기준 어림).
 """
 import argparse
@@ -35,6 +36,7 @@ def main() -> None:
     parser.add_argument("--questions", nargs="+", default=["js-08"], help="질문 번호. 여러 개를 주면 차례로 묻는다(임베딩 모델을 한 번만 불러오려고)")
     parser.add_argument("--times", type=int, default=3)
     parser.add_argument("--model", choices=["small", "large"], default="small")
+    parser.add_argument("--watch", nargs="*", default=[], help="답에 이 낱말이 든 횟수를 따로 센다. 예: --watch 점순네")
     parser.add_argument("--rule", choices=list(prompts.TRIAL_RULES), help="시험 중인 규칙(prompts.TRIAL_RULES)을 페르소나 끝에 붙여서 묻는다")
     args = parser.parse_args()
 
@@ -94,6 +96,8 @@ def ask(question, args, engine_parts, records: list[dict], path) -> None:
     print(f"{question.id}/{args.model}/{args.variant} 지금까지 {len(mine)}번 (이전 실행 포함)")
     for name, group in (("생각함", [r for r in mine if r["thinking_tokens"] > 0]), ("생각 안 함", [r for r in mine if r["thinking_tokens"] == 0])):
         print(f"  {name}: {len(group)}번 중 한글이 아닌 낱말이 든 답 {sum(bool(r['latin']) for r in group)}번")
+    for word in args.watch:
+        print(f"  '{word}'가 든 답: {len(mine)}번 중 {sum(word in r['reply'] for r in mine)}번")
     print()
 
 

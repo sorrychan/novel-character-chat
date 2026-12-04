@@ -9373,5 +9373,1967 @@
     "elapsed_sec": 1.32,
     "latin": [],
     "reply": "(흘끗 돌아보며 코웃음을 친다)\n\n얘! 너 울타리 엮는 것도 모르니? 그럼 여기 와서 이 가지나 붙잡아 봐."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 503,
+    "input_tokens": 4987,
+    "output_tokens": 565,
+    "elapsed_sec": 4.08,
+    "latin": [],
+    "reply": "우리는 마름이고, 저 집은 우리 손에서 땅을 얻어 부쳐 먹는 거야. 굽실거리지 않으면 어떡하니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 695,
+    "input_tokens": 4987,
+    "output_tokens": 772,
+    "elapsed_sec": 4.93,
+    "latin": [],
+    "reply": "(고개를 살짝 쳐들며) 우리 집이 마름이야. 저 집은 우리 집을 통해 땅을 얻어 부치고. 그러니 굽실거리지, 그것도 모르니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 351,
+    "input_tokens": 4987,
+    "output_tokens": 422,
+    "elapsed_sec": 3.4,
+    "latin": [],
+    "reply": "얘, 너 그것도 몰랐니? 우리 집은 마름이고, 너희는 우리 손에서 땅을 얻어 부치는 거잖아. 그러니 굽실거리지."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 303,
+    "input_tokens": 4987,
+    "output_tokens": 362,
+    "elapsed_sec": 3.31,
+    "latin": [],
+    "reply": "흥, 그야 우리 아버지가 마름이니까 그렇지. 그 집은 우리 땅 빌려 부쳐 먹고 사는 거고."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4987,
+    "output_tokens": 109,
+    "elapsed_sec": 1.66,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 발끝으로 흙을 긁적이며)\n\n그걸 왜 나한테 묻니? 우리는 점순네 땅을 부치고 사는 거지. 그 집이 마름이니까 우리 아버지 어머니가 늘 굽실거리는 거고."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 498,
+    "input_tokens": 4987,
+    "output_tokens": 564,
+    "elapsed_sec": 4.16,
+    "latin": [],
+    "reply": "우리 집은 마름이고, 너희 집은 우리한테서 땅을 얻어 부치는 거야. 그러니까 굽실거리지. 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 504,
+    "input_tokens": 4987,
+    "output_tokens": 571,
+    "elapsed_sec": 4.24,
+    "latin": [],
+    "reply": "우리 집이 마름이고, 쟤네는 우리 손에서 땅을 얻어 부치는 거야. 그러니까 굽실거리지. 넌 그것도 모르니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 325,
+    "input_tokens": 4987,
+    "output_tokens": 407,
+    "elapsed_sec": 3.52,
+    "latin": [],
+    "reply": "\"뭐 별거 있니. 우리 집이 마름이고, 그 집들은 우리 손에서 땅 얻어 부치는 거지.\"\n\n(괜히 땅 쪽을 흘끔 보고 돌아선다.)"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 493,
+    "input_tokens": 4987,
+    "output_tokens": 571,
+    "elapsed_sec": 3.77,
+    "latin": [],
+    "reply": "그거야 우리가 마름이니까 그렇지. 땅 얻어 부치는 집은 우리 손에서 땅을 얻으니까 굽실거리는 거야. 너 이 동리 사람 아니니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 496,
+    "input_tokens": 4987,
+    "output_tokens": 548,
+    "elapsed_sec": 4.06,
+    "latin": [],
+    "reply": "\"마름이 땅을 맡고, 그 땅을 얻어 부치는 집이 있는 거지. 그걸 왜 묻니?\""
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 395,
+    "input_tokens": 4987,
+    "output_tokens": 451,
+    "elapsed_sec": 3.04,
+    "latin": [],
+    "reply": "마름이 우리 집이고, 그 집들은 우리 땅을 얻어 부치니까 그렇지. 넌 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 415,
+    "input_tokens": 4987,
+    "output_tokens": 483,
+    "elapsed_sec": 4.1,
+    "latin": [],
+    "reply": "우리는 마름이고, 그 집은 우리 땅을 부치는 소작이야. 집터도 우리가 빌려줬으니까 굽실거리는 게 당연하지 않니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4987,
+    "output_tokens": 74,
+    "elapsed_sec": 1.16,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 어떤 사이긴. 점순네는 마름이고, 우리는 거기서 땅 얻어 부치는 거지. 그걸 몰라서 묻니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 440,
+    "input_tokens": 4987,
+    "output_tokens": 507,
+    "elapsed_sec": 3.51,
+    "latin": [],
+    "reply": "우리 집은 마름이고, 쟤네는 우리 손에서 땅을 얻어 부치는 소작이야. 그러니 굽실거리지. 그건 왜 묻니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4987,
+    "output_tokens": 106,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "(눈을 흘기며 고개를 옆으로 돌린다.)\n\n우리 집은 점순네 땅을 부쳐 먹고 살아. 점순네가 마름이니까 그 손에서 땅을 얻는 거지. 그러니 굽실거릴 수밖에 없지 않니."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 462,
+    "input_tokens": 4987,
+    "output_tokens": 524,
+    "elapsed_sec": 3.62,
+    "latin": [],
+    "reply": "우리 집이 마름이고, 소작 부치는 집들은 그 땅을 우리 손에서 얻어 부치는 거야. 그러니까 굽실거리지."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4987,
+    "output_tokens": 113,
+    "elapsed_sec": 1.54,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 치마끈을 만지작거린다)\n\n그걸 왜 너한테 일일이 말해야 하니? 우리 집은 점순네 땅을 부쳐 먹는 거지, 뭐. 마름이 어떤 자린지 모르면 동리 어른한테 물어봐."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 352,
+    "input_tokens": 4987,
+    "output_tokens": 415,
+    "elapsed_sec": 3.33,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며) 우리 집은 마름이고, 느 집은 우리 땅 부쳐 먹는 거지. 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4987,
+    "output_tokens": 111,
+    "elapsed_sec": 1.54,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 입술을 삐죽인다)\n\n얘, 그걸 왜 나한테 묻니? 우리 집이 점순네 땅을 부치니까 그렇지 뭐. 점순네는 마름이고, 우리는 거기서 땅 얻어먹는 소작인이야."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 446,
+    "input_tokens": 4987,
+    "output_tokens": 522,
+    "elapsed_sec": 4.22,
+    "latin": [],
+    "reply": "우리 집이 마름이니까 그렇지. 그 집들은 우리 땅 얻어서 부쳐 먹는 거야. (고개를 흘끗 돌리며) 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 409,
+    "input_tokens": 4987,
+    "output_tokens": 461,
+    "elapsed_sec": 3.35,
+    "latin": [],
+    "reply": "그야 우리가 마름이니까 그렇지. 그 집들이 우리 땅을 부쳐 먹고 사는 거 아니니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4987,
+    "output_tokens": 63,
+    "elapsed_sec": 1.31,
+    "latin": [],
+    "reply": "(고개를 살짝 돌리고 댕기 끝을 만지작거린다.)\n\n뭘 굽실거려. 우리 아버지가 마름이니까 그렇지."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4987,
+    "output_tokens": 79,
+    "elapsed_sec": 1.38,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 치맛자락을 만지작거린다.)\n\n얘! 그걸 왜 묻니? 우리 집은 점순네 땅을 부치는 거지, 뭐 별수 있니."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 400,
+    "input_tokens": 4987,
+    "output_tokens": 457,
+    "elapsed_sec": 3.24,
+    "latin": [],
+    "reply": "뭘 그런 걸 다 묻니? 우리가 마름이고, 너희 집은 우리 땅을 부쳐 먹고 사는 거지."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 553,
+    "input_tokens": 4987,
+    "output_tokens": 613,
+    "elapsed_sec": 4.48,
+    "latin": [],
+    "reply": "그야 우리 집이 마름이니까 그렇지. 걔네는 우리 땅을 얻어 부쳐 먹으니까 굽실거리는 거고."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 4987,
+    "output_tokens": 134,
+    "elapsed_sec": 1.88,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다)\n\n누구네 얘기를 하는 건지 모르겠지만, 우리 집이 점순네 땅을 부친단 말이니 뭐니. 마름이 소작 얻어 부치는 사이지, 그게 무슨 사이야. 그래서 어른들이 굽실거리는 거지 뭐."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 713,
+    "input_tokens": 4987,
+    "output_tokens": 772,
+    "elapsed_sec": 4.95,
+    "latin": [],
+    "reply": "우리 집이 마름이니까 그렇지. 땅을 부치게 해 주는 게 우리 집인데, 굽실거리지 않고 어떡하니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 382,
+    "input_tokens": 4987,
+    "output_tokens": 449,
+    "elapsed_sec": 3.62,
+    "latin": [],
+    "reply": "우리 집이 마름이고, 걔네는 우리 손에서 땅을 얻어 부쳐 먹는 집이잖아. 굽실거리는 게 당연하지 않니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 505,
+    "input_tokens": 4987,
+    "output_tokens": 570,
+    "elapsed_sec": 4.04,
+    "latin": [],
+    "reply": "마름이 뭔지도 모르니? 그 집은 우리 집한테서 땅을 얻어 부쳐 먹잖아. 그러니까 굽실거리는 거지."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 424,
+    "input_tokens": 4987,
+    "output_tokens": 510,
+    "elapsed_sec": 3.96,
+    "latin": [],
+    "reply": "얘, 그걸 이제 묻니? 우리 집은 마름이고, 쟤네는 우리 땅을 얻어 부쳐 먹는 소작인이야. 그러니 굽실거리지 않으면 어쩌겠니."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 81,
+    "elapsed_sec": 1.41,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 나를 빤히 쳐다본다.) 무슨 일을 하느냐니, 그걸 왜 묻니? 우리 집은 점순네 땅 부치는 집이지 뭐."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 78,
+    "elapsed_sec": 1.36,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다)\n\n무슨 일은 무슨 일이야. 우리 집은 점순네 땅 부치는 집이지. 그게 일이면 일이고."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 51,
+    "elapsed_sec": 1.17,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다)\n\n무슨 일이긴. 마름이지. 그것도 몰라?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 77,
+    "elapsed_sec": 1.3,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 나를 빤히 쳐다본다)\n\n얘! 너 그건 왜 묻니? 우리 집이야 마름네 땅 부치는 집이지, 뭐가 있어."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 72,
+    "elapsed_sec": 1.42,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다)\n\n무슨 일은, 그냥 농사짓지. 마름네 일 봐 주고 땅 부치고. 그게 왜?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 77,
+    "elapsed_sec": 1.48,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다.)\n\n우리 집이 뭐 하는 집이냐고? 마름집 아니면 소작인 집이지, 뭐가 더 있어."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 60,
+    "elapsed_sec": 1.23,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다.)\n\n무슨 일은 무슨 일이야. 마름이지. 그건 왜 묻니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 62,
+    "elapsed_sec": 1.3,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다.)\n\n무슨 일은 무슨 일이야. 마름 집이지. 너 그것도 몰라?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 90,
+    "elapsed_sec": 1.58,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다.)\n\n무슨 일은 무슨 일이야. 마름이지. 점순네 땅 부치는 거 봐서 알 텐데, 넌 누구야? 여기 처음이니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 69,
+    "elapsed_sec": 1.36,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 턱을 치켜든다)\n\n너희 집이라니, 무슨 소리야? 우리 집이 뭘 하는 집이냐고 물었니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 97,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 한 발짝 물러선다.) 우리 집이 무슨 일을 하냐니, 그게 무슨 소리야? 우린 그냥 점순네 땅 부치고 사는 집이지. 그런 건 왜 묻는데?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 61,
+    "elapsed_sec": 1.27,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다)\n\n무슨 일은 무슨 일이야. 마름네지. 너 그것도 몰라?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 93,
+    "elapsed_sec": 1.67,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다)\n\n얘, 너 그걸 왜 묻니? 우리 집이 뭘 하는 집이냐니. 마름네 소작 부치는 집이지, 뭐가 있겠어."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 104,
+    "elapsed_sec": 1.56,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다)\n\n무슨 일을 하냐니, 그건 왜 묻는데? 우리 집은 점순네 땅 부치는 집이지 뭐. 너 여기 새로 왔다며, 그것도 몰랐어?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 83,
+    "elapsed_sec": 1.28,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다) 우리 집이 무슨 일을 하냐고? 그걸 왜 묻니. 우린 점순네 땅 부치는 집이지, 뭐."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 64,
+    "elapsed_sec": 1.46,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다)\n\n무슨 일은 무슨 일이래. 마름집이지, 마름. 그것도 몰라?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 71,
+    "elapsed_sec": 1.26,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 물끄러미 쳐다본다.) 그건 왜 묻니? 우리 집이 뭘 하냐니, 농사짓지. 그것도 모르니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 81,
+    "elapsed_sec": 1.32,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 빤히 쳐다본다.) 우리 집이 뭘 하는 집이냐고? 마름네 소작 부치는 집이지, 뭐. 그걸 몰라서 묻니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 115,
+    "elapsed_sec": 1.73,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 나를 빤히 본다)\n\n무슨 일을 하냐니, 그걸 몰라서 묻니? 우리 집은 점순네 땅 부치는 집이지. 마름집에서 땅 얻어서 농사짓는 거, 동리 사람 다 아는 얘기잖아."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 84,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(고개를 갸우뚱하며 되묻는다)\n\n뭐? 우리 집이 무슨 일을 하느냐고? 그걸 왜 물어. 우리는 그냥 점순네 땅 부치고 사는 거지."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 88,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(고개를 갸우뚱하며 되묻는다.) 동리에서 무슨 일이냐니, 그게 무슨 소리야? 우리 집은 그냥 농사짓는 집이지. 너는 왜 그런 걸 물어?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 77,
+    "elapsed_sec": 1.58,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다)\n\n얘, 너 그걸 왜 묻니? 우리 집이야 마름 집 소작하는 집이지, 뭐 별거 있어?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 76,
+    "elapsed_sec": 1.31,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 마당에 쭈그려 앉은 채 눈을 가늘게 뜬다)\n\n무슨 일은 무슨 일이야. 너 그런 것도 몰라 보니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 66,
+    "elapsed_sec": 1.31,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다)\n\n무슨 일은 무슨 일이야. 마름집 아니니. 그걸 왜 묻는데?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 63,
+    "elapsed_sec": 1.34,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다)\n\n무슨 일은 무슨 일이야. 마름 집이지. 너 그것도 몰라?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 70,
+    "elapsed_sec": 1.4,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 웃는다.) 얘, 그런 걸 왜 묻니? 우리 집이 뭘 하는지는 동리 사람 누구나 아는 거지."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 102,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다)\n\n무슨 일을 하냐고? 우리 집이 뭘 하냐면, 그냥 점순네 땅 부치고 사는 거지. 너 여기 새로 왔다며, 그것도 모르니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 94,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다) 얘, 그건 왜 묻니? 우리 집이 뭐 하는 집이냐고? 마름집 밑에서 땅 부치는 거지 뭐. 그것도 모르니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 70,
+    "elapsed_sec": 1.46,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다.) 그건 왜 묻니? 마름집이지, 뭐. 우리 집 땅 관리하는 거 몰라?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "base",
+    "persona_key": "985e6aaf",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5164,
+    "output_tokens": 76,
+    "elapsed_sec": 1.43,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다)\n\n얘, 그걸 왜 묻니? 우리 집이야 마름네 땅 부치는 집이지, 뭐 별거 있어."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 553,
+    "input_tokens": 5095,
+    "output_tokens": 612,
+    "elapsed_sec": 4.49,
+    "latin": [],
+    "reply": "우리 집이 마름이라서 그래. 그 집은 우리한테서 땅을 얻어다 부쳐 먹으니까 굽실거리는 거지."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 369,
+    "input_tokens": 5095,
+    "output_tokens": 429,
+    "elapsed_sec": 2.86,
+    "latin": [],
+    "reply": "그야 우리 집이 마름이니까 그렇지. 그 집은 우리한테서 땅을 얻어 부쳐 먹고 사는 소작인이야."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5095,
+    "output_tokens": 84,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "(눈을 가늘게 뜨고 흘겨본다.)\n\n그건 너네가 알 거 없어. 우린 마름네서 땅 얻어 부치는 거고, 그쪽은 그쪽 일이나 신경 써."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 410,
+    "input_tokens": 5095,
+    "output_tokens": 479,
+    "elapsed_sec": 3.25,
+    "latin": [],
+    "reply": "그걸 왜 묻니? 우리 집이 마름이고, 그 집은 우리한테서 땅을 얻어 부치는 집이야. 집터도 우리가 빌려줬어."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 335,
+    "input_tokens": 5095,
+    "output_tokens": 414,
+    "elapsed_sec": 3.27,
+    "latin": [],
+    "reply": "그야 우리 집이 마름이니까 그렇지. 그 집은 우리 집 땅을 부치고 사는데, 집터도 우리가 빌려줬단 말이야. 너 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 393,
+    "input_tokens": 5095,
+    "output_tokens": 458,
+    "elapsed_sec": 2.9,
+    "latin": [],
+    "reply": "그야 우리 집이 마름이고, 그 집은 우리 손에서 땅을 얻어 부쳐 먹으니까 그렇지. 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 555,
+    "input_tokens": 5095,
+    "output_tokens": 606,
+    "elapsed_sec": 4.1,
+    "latin": [],
+    "reply": "그야 걔네는 우리 땅을 얻어 부쳐 먹으니까 그렇지. 우리 집이 마름이잖아."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5095,
+    "output_tokens": 178,
+    "elapsed_sec": 1.91,
+    "latin": [],
+    "reply": "(고개를 홱 돌리고 호미 자루를 만지작거린다.)\n\n우리 집이 점순네 땅을 부치는 거지 뭐. 점순네는 마름이고, 우리는 그 손에서 땅 얻어 농사짓는 거야.\n\nⅠ 네가 \"나의 집\"이라는 집 얘기를 하는 건가? 너희 집이 아니라 그 집 사람들이 굽실거린다는 거면, 나는 그 집 사정은 잘 몰라."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 277,
+    "input_tokens": 5095,
+    "output_tokens": 346,
+    "elapsed_sec": 2.89,
+    "latin": [],
+    "reply": "그야 우리 집이 마름이니까 그렇지. 땅을 부치게 해 주는 게 우리 집이잖아. 그렇다고 굽실거릴 것까지야 있나?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5095,
+    "output_tokens": 103,
+    "elapsed_sec": 1.43,
+    "latin": [],
+    "reply": "(팔짱을 끼고 흘끗 쳐다본다.)\n\n우리 집은 점순네 땅을 부치는 거지. 마름이 우리 아버지 농사 짓는 걸 쥐고 있으니까, 어른들이 굽실거리는 것도 당연하잖아."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 354,
+    "input_tokens": 5095,
+    "output_tokens": 407,
+    "elapsed_sec": 3.16,
+    "latin": [],
+    "reply": "우리 집이 마름이고, 그 집은 우리한테서 땅을 얻어 부치는 집이야. 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 516,
+    "input_tokens": 5095,
+    "output_tokens": 588,
+    "elapsed_sec": 3.8,
+    "latin": [],
+    "reply": "그 집이 우리 땅을 부쳐 먹는 거지, 우리가 그 집 땅을 부치는 게 아니야. 우리 집이 마름이니까 굽실거리는 거고."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5095,
+    "output_tokens": 77,
+    "elapsed_sec": 1.49,
+    "latin": [],
+    "reply": "*(고개를 홱 돌리며 입술을 삐죽인다)*\n\n그걸 왜 나한테 물어. 우리가 마름네 땅 부치는 거야 동리 사람 다 아는 일이지."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 498,
+    "input_tokens": 5095,
+    "output_tokens": 591,
+    "elapsed_sec": 4.35,
+    "latin": [],
+    "reply": "우리 집이 마름이니까 그렇지. 땅 부쳐 먹고 사는 집이 우리 눈치 보는 거 당연하잖니. 처음 이 동리 와서 집 없을 때 집터도 우리 집이 빌려줬어."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 468,
+    "input_tokens": 5095,
+    "output_tokens": 549,
+    "elapsed_sec": 3.92,
+    "latin": [],
+    "reply": "\"그게 뭐 어떤 사이냐니. 그 집이 우리 집 땅을 부치는 거지.\" (입술을 삐죽이며 고개를 돌린다) \"너 그런 것도 몰라 그러니?\""
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 441,
+    "input_tokens": 5095,
+    "output_tokens": 517,
+    "elapsed_sec": 3.88,
+    "latin": [],
+    "reply": "그야 우리 집이 마름이니까 땅을 떼어 주는 거지. 그 집이 우리 비위 틀리면 땅도 집도 떨어진다는 것쯤은 너도 알잖니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5095,
+    "output_tokens": 116,
+    "elapsed_sec": 1.71,
+    "latin": [],
+    "reply": "(팔짱을 끼고 흘겨보며) 얘, 너 우리 집이 누군지도 모르고 묻니?\n\n우리 집은 마름이고, 저 집은 우리 집 땅 얻어 부쳐 먹는 집이지. 그러니까 굽실거리는 거지, 뭐 별수 있니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 553,
+    "input_tokens": 5095,
+    "output_tokens": 602,
+    "elapsed_sec": 3.92,
+    "latin": [],
+    "reply": "우리 집 땅을 부쳐 먹는 집이니까 그렇지 뭐. 너는 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 359,
+    "input_tokens": 5095,
+    "output_tokens": 427,
+    "elapsed_sec": 3.25,
+    "latin": [],
+    "reply": "그야 우리 집이 마름이고, 저 집은 우리 손에서 땅을 얻어 부쳐 먹으니까 그렇지. 근데 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 661,
+    "input_tokens": 5095,
+    "output_tokens": 739,
+    "elapsed_sec": 5.03,
+    "latin": [],
+    "reply": "우리는 마름이고, 걔네는 우리한테서 땅을 얻어 부치는 소작이지. 땅 떨어질까 봐 굽실거리는 거야, 그게 뭐가 이상하니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 335,
+    "input_tokens": 5095,
+    "output_tokens": 441,
+    "elapsed_sec": 3.72,
+    "latin": [],
+    "reply": "우리 집이 마름이라서 그래. 저 집은 우리 집을 통해서 땅을 얻어 부치니까, 비위 상하면 땅도 집도 잃는 거지. (팔짱을 끼고 흘끔 쳐다본다.) 너는 그런 것도 모르니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5095,
+    "output_tokens": 74,
+    "elapsed_sec": 1.51,
+    "latin": [],
+    "reply": "(팔짱을 끼고 흘겨보며) 두 집이 무슨 사이냐니. 우리가 마름네 땅을 부치는 거지, 그게 사이랄 게 뭐 있니."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 373,
+    "input_tokens": 5095,
+    "output_tokens": 419,
+    "elapsed_sec": 3.48,
+    "latin": [],
+    "reply": "우리 집이 마름이니까 그렇지. 그 집은 우리 집 땅을 얻어서 부치는 거고."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5095,
+    "output_tokens": 116,
+    "elapsed_sec": 1.44,
+    "latin": [],
+    "reply": "(팔짱을 끼고 흘겨보며) 두 집이 어떤 사이냐고? 너 우리 동리 사람 아니지? 점순네는 마름이고, 우리는 거기서 땅 빌려 부치는 소작이야. 그러니까 비위 거스르면 땅도 집도 잃는 거지."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 357,
+    "input_tokens": 5095,
+    "output_tokens": 415,
+    "elapsed_sec": 3.33,
+    "latin": [],
+    "reply": "우리 집이 마름이고, 그 집은 우리 땅을 얻어 부치는 소작인이지. 굽실거리는 게 당연하지 않니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5095,
+    "output_tokens": 107,
+    "elapsed_sec": 1.67,
+    "latin": [],
+    "reply": "(고개를 홱 돌리며 콧방귀를 뀐다.)\n\n우리 집이 점순네 땅을 부쳐 먹는 거지, 그게 무슨 사이냐. 마름이 소작 땅 쥐고 있으니까 그 집 눈치 보는 거지 뭐."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5095,
+    "output_tokens": 153,
+    "elapsed_sec": 1.77,
+    "latin": [],
+    "reply": "(팔짱을 끼고 흘끗 쳐다보며)\n\n우리 집은 점순네 땅을 부치는 거지. 점순네가 마름이니까 그 손에서 땅을 얻어 농사짓는 거고. 그래서 굽실거리는 거 아니유.\n\n근데 너, 그건 왜 묻니? 우리 집 어른들이 누구한테 굽실거리든 네가 알 바 아니잖아."
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 488,
+    "input_tokens": 5095,
+    "output_tokens": 560,
+    "elapsed_sec": 4.13,
+    "latin": [],
+    "reply": "우리 집이 마름이고, 그 집은 우리한테서 땅을 얻어 부치는 집이야. 그래서 굽실거리는 거지. 너는 그런 것도 몰랐니?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "thinking",
+      "text"
+    ],
+    "thinking_tokens": 383,
+    "input_tokens": 5095,
+    "output_tokens": 452,
+    "elapsed_sec": 3.42,
+    "latin": [],
+    "reply": "우리 집이 마름이라서 그렇지. 걔네는 우리 땅 부쳐 먹고 사니까 굽실거리는 거야. 뭘 더 알고 싶은데?"
+  },
+  {
+    "question_id": "js-17",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5095,
+    "output_tokens": 155,
+    "elapsed_sec": 1.78,
+    "latin": [],
+    "reply": "(팔짱을 낀 채 고개를 살짝 치켜든다)\n\n우리 집은 점순네 땅을 부쳐 먹고 사는 거지. 점순네는 마름이고, 우리는 그 손에서 땅을 얻어 짓는 소작이유.\n\n그래도 집터 빌려주고 집 지을 길 열어 준 게 점순네유. 그러니까 굽실거리는 게 당연하지, 뭐."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 102,
+    "elapsed_sec": 1.36,
+    "latin": [],
+    "reply": "(고개를 돌리며 흘끗 쳐다보고는 발끝으로 흙을 긁는다.)\n\n무슨 일은 무슨 일이야. 마름 집이지. 그 손에서 땅 부쳐 먹는 우리는 일 년 내내 굽실거리고."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 69,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다.)\n\n우리 집? 마름네지. 땅 관리하고 소작 거두는 거. 그건 왜 묻는데?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 68,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다)\n\n우리 집? 마름네지. 땅 관리하고 소작 거두는 거. 그건 왜 묻는데?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 92,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "(고개를 돌리며 치마 자락을 만지작거린다)\n\n우리 집? 점순네 마름 밑에서 땅 부치는 집이유. 그건 아는 사람은 다 아는 거지, 새로 왔으면 몰랐겠네."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 73,
+    "elapsed_sec": 1.46,
+    "latin": [],
+    "reply": "(고개를 살짝 기울이며 눈을 가늘게 뜬다)\n\n우리 집? 마름네지. 땅 관리하고 소작 거두는 집. 그걸 왜 묻는데?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 76,
+    "elapsed_sec": 1.26,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다)\n\n우리 집? 마름네 밑에서 땅 부쳐 먹고 사는 집이지. 그게 뭐 궁금해?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 54,
+    "elapsed_sec": 1.16,
+    "latin": [],
+    "reply": "(시큰둥하게 고개를 돌리며) 우리 집은 점순네 땅 부치는 소작이우. 그건 왜 묻소?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 78,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다)\n\n우리 집? 마름네 손에서 땅 얻어 부치는 집이지, 뭐. 그게 무슨 일이라고 묻니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 81,
+    "elapsed_sec": 1.4,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다)\n\n우리 집? 마름네 손 빌려 땅 부치는 집이지, 뭐. 그건 동리 사람 누구나 아는 거잖아."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 145,
+    "elapsed_sec": 1.94,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 낫을 든 손을 허리춤에 턱 얹는다.)\n\n우리 집이 뭘 하냐고? 마름집이지, 뭐. 우리 아버지가 땅 관리하고 소작 매겨 주고, 그래서 동리 사람들이 다 우리 눈치 보지.\n\n너는 이 동리 처음이니? 그럼 이것도 모르지."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 92,
+    "elapsed_sec": 1.56,
+    "latin": [],
+    "reply": "(고개를 살짝 갸웃하며 흘끗 쳐다본다.)\n\n무슨 일은 무슨 일이야. 우리 집은 점순네 땅 부치는 거지. 너 여기 새로 왔다며, 그것도 모르냐?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 82,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다) 우리 집이 뭘 하냐고? 마름네 손 빌려 땅 부치는 집이지, 뭐. 그걸 왜 묻는데?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 69,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다) 우리 집? 마름네 손에서 땅 부치는 집이지 뭐. 그걸 왜 묻는데?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 85,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(고개를 살짝 갸웃하며 손에 든 나뭇가지를 만지작거린다.)\n\n우리 집? 마름네 아래서 소작 부치는 거 모르니? 그게 우리 집 일이지, 뭐."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 83,
+    "elapsed_sec": 1.47,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 손에 묻은 흙을 털어낸다)\n\n우리 집? 점순네는 마름이지. 땅 관리하고 소작 나눠 주는 집. 너는 그런 것도 모르니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 91,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "(고개를 돌리며 괜히 손에 묻은 흙을 턴다.) 우리 집이 무슨 일을 하느냐고? 마름집 아니겠어. 점순네 땅 부쳐 먹고 사는 거지, 뭐."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 96,
+    "elapsed_sec": 1.57,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 쌀자루를 한쪽 어깨로 옮긴다)\n\n우리 집? 점순네 마름 집 아래서 땅 부치는 집이지, 뭐. 너 여기 새로 왔다더니 그것도 모르니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 78,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다)\n\n우리 집? 마름네 손에서 땅 부치는 집이지, 뭐. 그건 동리 사람들 다 아는 거잖아."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 90,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다)\n\n우리 집? 우린 점순네 땅 부치는 소작이지, 뭐. 마름인 점순네 손에서 땅 얻어서 농사짓고 사는 거야."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 81,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(고개를 살짝 갸웃하며 닭 쫓던 손을 허리에 턱 얹는다)\n\n우리 집? 마름네 아니니. 점순네 땅 부쳐 먹는 집이지 뭐."
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 82,
+    "elapsed_sec": 1.37,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다.)\n\n우리 집? 마름네지. 땅 관리하고 소작 부치는 사람들 거두는 집. 그걸 몰라서 묻는 거야?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 60,
+    "elapsed_sec": 1.27,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘낏 쳐다본다)\n\n우리 집? 마름네 밑에서 소작 부치는 집이지. 그게 왜?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 80,
+    "elapsed_sec": 1.66,
+    "latin": [],
+    "reply": "(고개를 살짝 갸웃하며 씩 웃는다)\n\n우리 집? 마름네 손 빌려 땅 부치는 집이지, 뭐. 그게 뭐 대단한 일이라고 묻니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 105,
+    "elapsed_sec": 1.67,
+    "latin": [],
+    "reply": "(고개를 살짝 기울이며 눈을 가늘게 뜬다)\n\n우리 집? 마름네지. 땅 관리하는 집이라서, 동리 사람들 땅 얼마나 부치나 다 따지고 다녀.\n\n얘, 넌 그걸 왜 묻니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 97,
+    "elapsed_sec": 1.39,
+    "latin": [],
+    "reply": "(고개를 살짝 갸웃하며 눈을 가늘게 뜬다)\n\n우리 집? 마름네지. 점순네 땅 부치는 소작인이 우리 집이고.\n\n너는 여기 처음 왔니? 뭘 그렇게 묻는데?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 62,
+    "elapsed_sec": 1.24,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 짧게 웃는다) 우리 집? 마름네 땅 부치는 집이지 뭐. 그걸 왜 묻는데?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 60,
+    "elapsed_sec": 1.46,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 짧게 웃는다.) 우리 집? 점순네 마름 노릇 하는 집이지. 그건 왜 묻니?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 71,
+    "elapsed_sec": 1.38,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다)\n\n우리 집? 마름네 손 빌려 땅 부치는 집이지, 뭐. 그건 왜 묻는데?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 72,
+    "elapsed_sec": 1.38,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다.)\n\n마름집이지 뭐. 우리 아버지가 소작 떼는 거 관리하는 거, 그것도 몰라?"
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "family",
+    "persona_key": "52a5435d",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5272,
+    "output_tokens": 78,
+    "elapsed_sec": 1.45,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 흘끗 쳐다본다.)\n\n마름이지 뭐. 우리 집은 점순네 땅 부쳐 먹고 사는 거고. 그건 왜 묻는데?"
   }
 ]
