@@ -93,3 +93,25 @@ def test_stream_sends_retract_when_a_reply_is_caught_and_stores_only_the_new_rep
     client2, provider2 = make_client(tmp_path, ["응"])
     client2.post("/chat", json={"message": "또", "conversation_id": cid})
     assert [m.content for m in provider2.calls[0]["messages"]][:2] == ["나 울타리 엮는 게 처음이야.", "얘, 너 어디서 왔니?"]
+
+
+def test_root_serves_the_chat_page_without_touching_the_model(tmp_path) -> None:
+    client, provider = make_client(tmp_path, [])
+
+    response = client.get("/")
+
+    assert response.status_code == 200 and response.headers["content-type"].startswith("text/html")
+    assert "/chat/stream" in response.text and "retract" in response.text  # 화면이 스트리밍과 지우기 신호를 다룬다
+    assert "http://" not in response.text and "https://" not in response.text  # 밖에서 받아 오는 것이 없다
+    assert provider.calls == []
+
+
+def test_chat_page_font_is_served_from_this_server_with_its_license(tmp_path) -> None:
+    client, _ = make_client(tmp_path, [])
+
+    font = client.get("/static/PretendardVariable.woff2")
+    license_text = client.get("/static/Pretendard-LICENSE.txt")
+
+    assert font.status_code == 200 and font.content[:4] == b"wOF2"
+    assert license_text.status_code == 200 and "SIL OPEN FONT LICENSE" in license_text.text.upper()
+    assert "/static/PretendardVariable.woff2" in client.get("/").text

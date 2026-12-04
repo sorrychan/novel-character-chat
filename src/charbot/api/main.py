@@ -1,7 +1,7 @@
-"""FastAPI 서버. 지금은 대화 엔드포인트만 있다.
+"""FastAPI 서버. 대화 엔드포인트와, 그것을 써 보는 채팅 화면 하나가 있다.
 
 실행: uv run uvicorn charbot.api.main:app --reload
-확인: http://127.0.0.1:8000/docs 에서 요청을 직접 보내 볼 수 있다.
+확인: http://127.0.0.1:8000/ 에서 대화해 볼 수 있다. http://127.0.0.1:8000/docs 에서는 요청을 직접 보내 볼 수 있다.
 """
 import json
 from collections.abc import Callable, Iterator
@@ -9,7 +9,8 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import StreamingResponse
+from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from charbot.chat.engine import ChatEngine, PassageSearch, Retract
@@ -19,6 +20,7 @@ from charbot.storage.chat_store import ChatStore, Conversation
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE, NAME, LISTENER = "dongbaekkot", "점순이", "동리에 새로 이사 온 또래"
+CHAT_PAGE = Path(__file__).with_name("chat.html")
 
 
 class ChatRequest(BaseModel):
@@ -105,6 +107,15 @@ def create_app(dependencies: Callable[[], dict] = _real_dependencies) -> FastAPI
             engine.history = store.messages(conversation.id)
             engines[conversation.id] = engine
         return conversation, engines[conversation.id]
+
+    @app.get("/", response_class=HTMLResponse)
+    def chat_page() -> str:
+        # 내 컴퓨터에서 띄워 써 보는 화면이다. 인증이 없으니 이 서버를 그대로 인터넷에 내놓으면 안 된다.
+        # 요청마다 파일을 읽는다. 화면을 고치고 새로 고침만 하면 보이게 하려는 것이다(혼자 쓰는 서버라 느려질 일이 없다).
+        return CHAT_PAGE.read_text(encoding="utf-8")
+
+    # 채팅 화면이 쓰는 글꼴 파일을 내준다. 밖(CDN)에서 받아 오지 않으려고 저장소에 같이 둔다.
+    app.mount("/static", StaticFiles(directory=CHAT_PAGE.with_name("static")), name="static")
 
     @app.get("/health")
     def health() -> dict:

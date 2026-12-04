@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>점순이와 대화</title>
+<!--
+  서버가 "/"에서 내주는 채팅 화면. 밖에서 받아 오는 것이 없다. 글꼴(Pretendard)도 이 서버의 /static에서 받는다.
+  POST /chat/stream 의 이벤트 네 가지를 받는다.
+    start   → 대화 번호를 기억한다
+    text    → 말풍선에 이어 붙인다
+    retract → 지금까지 받은 이번 답을 지우고 "입력 중" 표시로 돌아간다(답이 검사에 걸려 서버가 새로 받는 중이다)
+    done    → 답이 끝났다. 토큰 수와 시간을 적는다
+  받은 글은 textContent로만 넣는다. 모델이 낸 글을 HTML로 해석하지 않는다.
+-->
+<style>
+  /* Pretendard 1.3.9 (SIL Open Font License 1.1). 글꼴 파일과 라이선스 글은 api/static/에 같이 둔다.
+     굵기를 하나의 파일로 다 담은 가변 글꼴이라 파일은 하나만 받는다. */
+  @font-face {
+    font-family: "Pretendard Variable";
+    font-weight: 45 920;
+    font-style: normal;
+    font-display: swap;
+    src: url("/static/PretendardVariable.woff2") format("woff2-variations");
+  }
+  :root {
+    --hill: #1f3a34;      /* 산자락. 머리띠와 내가 한 말 */
+    --blossom: #e9c21a;   /* 노란 동백꽃. 입력 중 표시와 인용 줄 */
+    --ground: #f2f5f0;    /* 바탕 */
+    --ink: #1b2420;
+    --quiet: #66756f;     /* 몸짓, 토큰 수 같은 곁말 */
+    --line: #d5ddd6;
+    --sans: "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 16px/1.6 var(--sans); color: var(--ink); background: var(--ground); display: flex; flex-direction: column; }
+
+  header { background: var(--hill); color: #fff; padding: 14px 20px; }
+  header .inner, main, form.say, footer { width: 100%; max-width: 680px; margin: 0 auto; }
+  header h1 { font: 700 20px/1.3 var(--sans); margin: 0 0 8px; letter-spacing: -0.01em; }
+  .settings { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: 14px; }
+  .settings label { display: inline-flex; gap: 6px; align-items: center; }
+  .settings select, .settings button { font: inherit; color: var(--hill); background: #fff; border: 0; border-radius: 4px; padding: 3px 8px; }
+  .settings button { margin-left: auto; cursor: pointer; }
+  .settings :disabled { opacity: .55; }
+
+  main { flex: 1; overflow-y: auto; padding: 24px 20px 8px; }
+  .empty { color: var(--quiet); margin-top: 8vh; }
+  .empty p { margin: 0 0 12px; }
+  .empty button { display: block; font: inherit; text-align: left; color: var(--hill); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; margin: 0 0 8px; cursor: pointer; }
+  .empty button:hover { border-color: var(--hill); }
+
+  /* 내가 한 말: 오른쪽, 색을 채운 조각 */
+  .me { margin: 0 0 18px auto; max-width: 78%; width: fit-content; background: var(--hill); color: #fff; padding: 8px 14px; border-radius: 14px 14px 2px 14px; white-space: pre-wrap; }
+  /* 점순이의 말: 상자에 넣지 않고 노란 줄 하나를 옆에 세운다. 내가 한 말보다 조금 크고 굵게 */
+  .her { margin: 0 0 22px; max-width: 86%; border-left: 3px solid var(--blossom); padding: 2px 0 2px 14px; }
+  .her .speech { font: 500 18px/1.7 var(--sans); letter-spacing: -0.01em; white-space: pre-wrap; min-height: 1.7em; }
+  .her .gesture { font: 400 14px/1.6 var(--sans); letter-spacing: 0; color: var(--quiet); }
+  .her .meta { font-size: 12px; color: var(--quiet); margin-top: 4px; }
+  .her.failed { border-left-color: #b3402e; }
+  .her.failed .speech { font: 400 15px/1.6 var(--sans); color: #b3402e; }
+
+  /* 입력 중: 노란 점 셋 */
+  .typing { display: inline-flex; gap: 6px; padding: 10px 0 6px; }
+  .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--blossom); animation: bob 1.1s infinite ease-in-out; }
+  .typing i:nth-child(2) { animation-delay: .15s; }
+  .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes bob { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .8; } }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  form.say { display: flex; gap: 8px; padding: 10px 20px 6px; }
+  form.say textarea { flex: 1; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; resize: none; height: 44px; }
+  form.say button { font: inherit; font-weight: 600; color: #fff; background: var(--hill); border: 0; border-radius: 6px; padding: 0 18px; cursor: pointer; }
+  form.say button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 3px solid var(--blossom); outline-offset: 2px; }
+  footer { font-size: 12px; color: var(--quiet); padding: 0 20px 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <h1>점순이와 대화</h1>
+    <div class="settings">
+      <label>모델
+        <select id="model">
+          <option value="small">작은 모델 (빠름)</option>
+          <option value="large">큰 모델</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="rag" checked> 원작에서 관련 대목 찾아 주기</label>
+      <button type="button" id="reset">새 대화</button>
+    </div>
+  </div>
+</header>
+
+<main id="log" aria-live="polite">
+  <div class="empty" id="empty">
+    <p>점순이에게 말을 걸어 보세요. 당신은 동리에 새로 이사 온 또래입니다.</p>
+    <button type="button">안녕, 난 어제 이사 왔어. 넌 이름이 뭐야?</button>
+    <button type="button">나 울타리 엮는 게 처음이라 잘 모르겠어. 좀 봐줄래?</button>
+    <button type="button">너희 집 수탉은 어떻게 생겼어?</button>
+  </div>
+</main>
+
+<form class="say" id="form">
+  <label class="visually-hidden" for="input">점순이에게 할 말</label>
+  <textarea id="input" placeholder="할 말을 적고 Enter" autofocus></textarea>
+  <button type="submit" id="send">보내기</button>
+</form>
+<footer>점순이는 김유정 「동백꽃」(1936)의 인물이고, AI가 연기합니다. 원작에 없는 것은 모른다고 하거나 딴말로 넘깁니다.</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let conversationId = null;   // 서버가 start 이벤트로 알려 준다. 새 대화를 누르면 비운다.
+let busy = false;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function typingDots() {
+  const dots = el("span", "typing");
+  dots.append(el("i"), el("i"), el("i"), el("span", "visually-hidden", "점순이가 말하는 중"));
+  return dots;
+}
+
+// 괄호나 별표로 적힌 몸짓은 곁말처럼 작게, 대사는 그대로 보여 준다. 글자는 모두 textContent로 넣는다.
+function renderSpeech(box, text) {
+  box.replaceChildren();
+  const parts = text.split(/(\*?\([^)]*\)\*?|\*[^*\n]+\*)/g);
+  for (const part of parts) {
+    if (!part) continue;
+    const isGesture = /^\*?\(.*\)\*?$|^\*.+\*$/s.test(part);
+    box.append(isGesture ? el("span", "gesture", part.replace(/^\*|\*$/g, "")) : document.createTextNode(part));
+  }
+}
+
+function scrollDown() { $("log").scrollTop = $("log").scrollHeight; }
+
+function setBusy(now) {
+  busy = now;
+  $("send").disabled = now;
+  // 모델과 원작 검색은 대화를 시작할 때 정해지고 그 대화 동안 바뀌지 않는다(서버가 그렇게 한다).
+  $("model").disabled = $("rag").disabled = now || conversationId !== null;
+}
+
+async function say(message) {
+  if (busy || !message.trim()) return;
+  $("empty")?.remove();
+  $("log").append(el("div", "me", message));
+  const her = el("div", "her"), speech = el("div", "speech"), meta = el("div", "meta");
+  her.append(speech, meta);
+  speech.append(typingDots());
+  $("log").append(her);
+  scrollDown();
+  setBusy(true);
+
+  let text = "";
+  try {
+    const response = await fetch("/chat/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, conversation_id: conversationId, model: $("model").value, rag: $("rag").checked }),
+    });
+    if (!response.ok) throw new Error(`서버가 ${response.status}로 답했습니다.`);
+
+    // SSE는 "data: {...}" 한 줄과 빈 줄 하나가 이벤트 하나다. 조각이 이벤트 중간에서 끊겨 올 수 있어서 모아 두고 자른다.
+    const reader = response.body.getReader(), decoder = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let cut;
+      while ((cut = buffer.indexOf("\n\n")) !== -1) {
+        const line = buffer.slice(0, cut); buffer = buffer.slice(cut + 2);
+        if (!line.startsWith("data: ")) continue;
+        const event = JSON.parse(line.slice(6));
+        if (event.type === "start") conversationId = event.conversation_id;
+        else if (event.type === "text") { text += event.text; renderSpeech(speech, text.trimStart()); }
+        else if (event.type === "retract") { text = ""; speech.replaceChildren(typingDots()); }  // 받은 글을 지우고 다시 "입력 중"
+        else if (event.type === "done") {
+          meta.textContent = `토큰 입력 ${event.input_tokens.toLocaleString()}, 출력 ${event.output_tokens.toLocaleString()}, ${event.elapsed_sec}초`;
+        }
+        scrollDown();
+      }
+    }
+    if (!text) throw new Error("답이 비어서 왔습니다.");
+  } catch (error) {
+    her.classList.add("failed");
+    speech.textContent = `답을 받지 못했습니다. ${error.message} 서버가 켜져 있는지, .env에 API 키가 있는지 확인해 주세요.`;
+  } finally {
+    setBusy(false);
+    scrollDown();
+    $("input").focus();
+  }
+}
+
+$("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const message = $("input").value;
+  $("input").value = "";
+  say(message);
+});
+// Enter로 보내고 Shift+Enter로 줄을 바꾼다. 한글을 조합하는 중의 Enter는 글자를 확정하는 것이라 보내지 않는다.
+$("input").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); $("form").requestSubmit(); }
+});
+$("empty").addEventListener("click", (event) => { if (event.target.tagName === "BUTTON") say(event.target.textContent); });
+$("reset").addEventListener("click", () => { if (!busy) location.reload(); });
+</script>
+</body>
+</html>
