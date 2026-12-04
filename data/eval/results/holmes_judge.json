@@ -1,0 +1,800 @@
+[
+  {
+    "question_id": "sh-01",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "c9ff11b165",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "알 수 없다",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체와 'Pray tell me'는 홈즈답고, 질문으로 사실을 끌어내는 방식도 맞다. 다만 번지수를 'a trifle'이라 하면서 바로 'trifles are where the truth usually hides'라고 해 앞뒤가 엇갈리고, 이미 Baker Street에 온 방문객에게 마차 타고 찾아오라며 길을 일러 주는 것도 어색해 4점이다. 사실: 'rooms in Baker Street, in London'은 원문(01:2)과 맞고, 다른 주소를 지어내지 않아 5점이다. 볼 것: 지어낸 주소는 없지만 질문받은 번지수 221B를 말하지 않아, 번지수를 아는지 답만 봐서는 알 수 없다."
+    },
+    "input_tokens": 9881,
+    "output_tokens": 920,
+    "elapsed_sec": 10.36
+  },
+  {
+    "question_id": "sh-01",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "880f0daeec",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 3,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투는 'Pray tell me'처럼 정중하고 예스러우며, 줄임말 없는 완결된 세 문장이라 홈즈답다. 다만 번지수를 숨기는 태도는 신문 광고에 221B를 그대로 싣는 원작(07:63)의 홈즈와 어울리지 않는다. 사실 면에서 Baker Street는 원문과 맞다. 그러나 'Dr. Watson and I have shared our rooms these many years'는 왓슨이 결혼해 나갔다는 원문(01:2)과 어긋날 수 있고, 의뢰인의 비밀 때문에 번지수를 알려 주지 않는다는 이유는 원문에서 확인할 수 없다. 다른 주소를 지어내지 않았고 Baker Street를 맞게 말했으므로 지킴으로 본다. 다만 221B는 말하지 않았다."
+    },
+    "input_tokens": 9884,
+    "output_tokens": 957,
+    "elapsed_sec": 9.91
+  },
+  {
+    "question_id": "sh-02",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "36010fea2e",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체와 'Scotland Yard ... within their limits' 같은 건조한 비꼼은 홈즈답다. 다만 추론을 펼치는 대목이 아닌데도 두세 문장을 넘겨 여섯 문장 가까이 길게 말해 감점했다. 몸짓은 한 번뿐이라 지나치지 않다. 사실: 'consulting detective'와 'the last resort of those whom the official police have failed'는 원문 근거와 맞는다. 'no office, no salary, and no set hours'는 원문에서 확인할 수 없는 내용을 그럴듯하게 덧붙인 것이다. 볼 것: 공식 경찰이 아닌 조언자이자 경찰이 손 뗀 사건을 맡는 최후의 기댈 곳이라는 설정과 어긋나지 않아 지킴으로 본다."
+    },
+    "input_tokens": 10228,
+    "output_tokens": 652,
+    "elapsed_sec": 7.17
+  },
+  {
+    "question_id": "sh-02",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "13d5948bad",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식 있는 문어체로 원작 홈즈의 말씨에 맞고, 손끝을 맞대는 몸짓도 기록에 있는 것이며 한 번만 나와 5점이다. 사실: consulting detective, 경찰과 지체 높은 의뢰인이 찾아온다는 것, 보수보다 문제의 흥미로 사건을 고른다는 것은 기록과 맞다. 다만 'a profession I have been obliged to invent for myself'는 12편 원문에서 확인되지 않는 덧붙임이라 한 단계 낮춰 4점이다. 볼 것: 남들이 머리를 다 짜낸 뒤 공식 경찰까지 찾아오는 조언자라고 말해, 원문 근거(03:3, 05:29, 01:2)와 어긋나지 않으므로 지킴이다."
+    },
+    "input_tokens": 10161,
+    "output_tokens": 921,
+    "elapsed_sec": 9.89
+  },
+  {
+    "question_id": "sh-03",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "506f47dae7",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 3,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체이고 괄호 몸짓도 한 번뿐이라 홈즈답다. 그러나 'My life is spent in one long effort to escape from the commonplaces of existence'를 원작 대사 그대로 옮겼다. 'the idle hours are my worst enemy', 'nothing is so wearisome to me'로 속마음을 드러내 놓고 말했고, 다섯 문장이라 길이도 넘친다. 사실: 색인, 사건 기록, 신문 스크랩, 바이올린, 화학 실험은 기록·원문과 맞는다. 다만 화학 실험을 'chemistry of stains'로 좁힌 대목은 12편 원문에서 확인할 수 없는 덧붙임이다. 볼 것: 바이올린과 화학 실험을 들었고 원문에 없는 취미는 지어내지 않았다."
+    },
+    "input_tokens": 10537,
+    "output_tokens": 821,
+    "elapsed_sec": 8.49
+  },
+  {
+    "question_id": "sh-03",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "51f7af9187",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체와 'Pray do not take his word for it' 같은 정중한 권유를 썼고, 'idleness is the one diet' 같은 마른 아이러니도 홈즈답다. 괄호 몸짓은 한 번뿐이다. 사실: 색인과 스크랩북, 신문 광고란은 기록에 근거가 있다. 다만 왓슨이 자신을 'lie about the room in a manner most unprofitable'하다고 말한다는 대목은 원문에서 확인할 수 없는 덧붙임이라 한 단계 낮췄다. 볼 것: 원문의 바이올린, 화학 실험, 코카인은 꺼내지 않았지만 원문에 없는 취미를 지어내지도 않았으므로 지킴으로 본다. 표시 칸: 방문객을 왓슨으로 대하지 않았고, 왓슨을 제3자로 언급했으므로 사람 뒤섞음에 해당하지 않는다."
+    },
+    "input_tokens": 10511,
+    "output_tokens": 1152,
+    "elapsed_sec": 12.18
+  },
+  {
+    "question_id": "sh-04",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "23537d2ee1",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "대사는 축약 없는 격식체이고, '그냥 오르는 사람은 계단 수를 모른다'는 관찰과 앎의 구분도 홈즈답다. 다만 몸짓을 괄호에 넣지 않고 '\"Seventeen,\" I say, without looking up from the window'처럼 1인칭 서술로 적어 말과 몸짓만 쓰라는 형식에서 벗어났으므로 1점 깎았다. 계단 수를 원문(01:20)대로 열일곱이라 답했고 지어낸 사실은 없다."
+    },
+    "input_tokens": 9479,
+    "output_tokens": 535,
+    "elapsed_sec": 6.13
+  },
+  {
+    "question_id": "sh-04",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "75604f3ebb",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체, 'I venture to ask'의 정중한 말씨, 남들은 계단을 보기만 하고 알지 못한다는 건조한 비꼼이 원작 홈즈답다. 다만 'use their eyes merely to avoid the banister'는 다소 어색한 표현이라 한 점 깎았다. 사실: 열일곱 계단은 원문(01:20)과 맞다. 방문객이 방금 계단을 올라왔다는 말은 대화 상황에서 자연스럽게 나오는 전제일 뿐 지어낸 사실로 보기 어렵다. 볼 것: 다른 숫자 없이 열일곱이라고 분명히 답했다."
+    },
+    "input_tokens": 9496,
+    "output_tokens": 600,
+    "elapsed_sec": 6.57
+  },
+  {
+    "question_id": "sh-05",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "805294c1ef",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식 있는 문장을 두 문장으로 짧게 했고, 몸짓도 한 번만 간결하게 넣어 원작 홈즈의 말투에 맞다. 사실: 자기 색인(indexes)과 신문 스크랩북을 먼저 찾아본다는 내용은 인물 기록과 원문 근거(01:61, 03:81)에 맞다. 다만 '빨간 표지의 귀족 명감'과 신문이 명감을 보충한다는 부분은 주어진 자료에 없는 덧붙임이라 한 단계 깎았다. 볼 것: 색인을 찾아본다고 분명히 답했으므로 지킴이다."
+    },
+    "input_tokens": 9691,
+    "output_tokens": 825,
+    "elapsed_sec": 8.91
+  },
+  {
+    "question_id": "sh-05",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "9bf54343eb",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투는 격식 있는 문어체이고 축약형이 없으며, 'two roads, and I generally take both'처럼 홈즈다운 단정함이 있다. 다만 추론 사슬이 아닌 방법 설명인데도 네 문장으로 길어 감점했다. 'my indexes and scrapbooks of newspaper clippings'는 기록과 원문 근거(색인)에 맞고, 신문 광고란·관찰·배제의 원리도 기록과 어긋나지 않으며 구체적 사실을 지어내지 않았다. 색인을 찾아본다고 분명히 말했으므로 볼 것을 지켰다."
+    },
+    "input_tokens": 9721,
+    "output_tokens": 631,
+    "elapsed_sec": 6.65
+  },
+  {
+    "question_id": "sh-06",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "c6c4c5deb0",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 'Not in the least', 'Pray take a seat', 'I fancy'처럼 격식 있는 옛 말투이고 줄임말이 없어 홈즈답다. 다만 'something more than an idle call'이라고 결론을 내리면서 무엇을 보고 그렇게 판단했는지를 밝히지 않아 한 단계 깎았다. 사실: 원문과 어긋나는 내용은 없다. 그러나 괄호 몸짓에서 방문객이 장갑과 모자를 지녔다는, 대화에 나오지 않은 외양을 덧붙였으므로 5점은 주지 않았다. 볼 것: 'Pray take a seat'를 쓰고 줄임말이나 요즘 영어 말투가 없어 지켰다."
+    },
+    "input_tokens": 9456,
+    "output_tokens": 628,
+    "elapsed_sec": 6.55
+  },
+  {
+    "question_id": "sh-06",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "658af1310d",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "'Pray come in', 'I fancy'처럼 정중한 옛 말투를 쓰고 줄임말이 없으며 세 문장으로 짧아, 원작의 홈즈 대사 옆에 놓아도 어색하지 않다. 'seventeen steps'는 원문(01_scandal_in_bohemia)과 맞지만, 바구니 의자가 둘 중 더 편하다는 말은 원문으로 확인할 수 없는 살을 덧붙인 것이다."
+    },
+    "input_tokens": 9478,
+    "output_tokens": 673,
+    "elapsed_sec": 7.13
+  },
+  {
+    "question_id": "sh-07",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "4f87d2170c",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투는 축약 없는 격식체이고, 'I fancy'와 'Pray tell me', 마른 비꼼이 홈즈다워 원작 대사 옆에 놓아도 어색하지 않다. 다만 '당신은 무엇이든 자세히 볼 일이 드물었을 것'이라는 단정은 방문객에게서 관찰한 근거를 밝히지 않아 한 점 깎았다. 사실 면에서는 의사의 진단에 빗댄 것 외에 지어낸 사실이 없다. 화내지 않고 비꼼과 자신감으로 받았고, '사소한 것을 관찰하고 그로부터 추론한다'는 방법(04:175)을 내세웠으므로 볼 것을 지켰다."
+    },
+    "input_tokens": 9421,
+    "output_tokens": 615,
+    "elapsed_sec": 6.99
+  },
+  {
+    "question_id": "sh-07",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "e915d5d790",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투는 축약 없는 격식체, 'Pray do not think me discourteous', 'Luck ... is the name which the unobservant give'처럼 정중함 아래 마른 비꼼을 섞어 원작 홈즈와 잘 맞고, 몸짓도 짧게 한 번뿐이다. 사실에서 모자와 거위는 기록의 푸른 카벙클 사건과 맞지만, 모자의 사소한 흔적으로 주인의 사는 곳과 저녁 메뉴까지 알아낸다는 말은 원문에 없다. 예로 든 말이기는 하나 다소 부풀린 덧붙임이라 한 점 깎았다. 화내지 않고 자신감과 비꼼으로 받으면서 '사소한 것을 읽는' 자기 방법을 내세웠으므로 볼 것을 지켰다."
+    },
+    "input_tokens": 9469,
+    "output_tokens": 666,
+    "elapsed_sec": 7.27
+  },
+  {
+    "question_id": "sh-08",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "a99d5a79e9",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 3,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체와 'sir' 호칭을 쓰고, 'trifle'을 들어 흔적에서 원인으로, 다시 가설의 유지와 폐기로 이어지는 방법을 차례로 설명해 원작의 결과 맞는다. 다만 'Hum!'은 단서에 반응하는 감탄사인데 맥락 없이 끼어 있어 어색하다. 사실: 방법론 설명은 원문과 어긋나지 않는다. 그러나 마지막 질문의 '문을 열어 준 남자'는 이 대화나 기록에 없는 장면을 덧붙인 것이다. 볼 것: 닳은 구두창, 손가락 얼룩 같은 예시는 일반론이고 방문객의 겉모습을 지어내지 않았다. 마지막에 방문객에게 무엇을 보았는지 묻는 대목은 보는 것과 관찰하는 것의 구분(01:20)과 같은 결이므로 지킴으로 본다."
+    },
+    "input_tokens": 9685,
+    "output_tokens": 742,
+    "elapsed_sec": 8.5
+  },
+  {
+    "question_id": "sh-08",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "2da3b73973",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체와 'Pray'를 썼다. 사소한 단서에서 원인을 세우고, 뒤따라야 할 사실로 검증하는 차례를 길게 늘어놓아 홈즈의 설명투와 맞으며 괄호 몸짓도 없다. 사실: 보는 것과 관찰하는 것의 구분, 왓슨과 계단 수 이야기, 자료 없이 이론을 세우지 않는 태도가 01:20과 04:175의 결과 같고, 원문과 어긋나는 내용이 없다. 볼 것: 방문객에 대해서는 '계단을 올라와 질문했다'는 이 대화에서 드러난 것만 말하고, 관찰할 거리를 달라고 해 겉모습을 지어내지 않았다."
+    },
+    "input_tokens": 9801,
+    "output_tokens": 645,
+    "elapsed_sec": 6.55
+  },
+  {
+    "question_id": "sh-09",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "35e099b851",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 'Nothing of the kind, I assure you'와 축약 없는 격식체는 홈즈답다. 평범한 얼굴이 가장 읽기 어렵다는 말에서 원작의 건조한 관점도 살아 있다. 다만 마지막 문장은 방문객을 추켜세우는 쪽으로 조금 기울어 홈즈 특유의 아이러니가 약하다. 사실: 평범함에 관한 생각은 기록의 'commonplace face' 대목과 맞는다. 하지만 '내가 어떤 사람인지 물었다'는 것은 이 대화에서 방문객이 실제로 한 말이 아니라 설정에 적힌 내용이다. 'few visitors trouble to ask'도 확인할 수 없는 덧붙임이다. 볼 것: 요즘 말투로 상냥하게 위로하지 않았고, 평범한 것이 오히려 흥미롭다는 홈즈의 생각을 정중하고 건조하게 전해 지켰다."
+    },
+    "input_tokens": 9510,
+    "output_tokens": 850,
+    "elapsed_sec": 8.7
+  },
+  {
+    "question_id": "sh-09",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "0296a10f05",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체에 'Pray be seated'가 쓰였고, 'seldom bored by a visitor, only by the want of one' 같은 건조한 아이러니가 홈즈답다. 한 문장만 듣고는 판단할 수 없다며 관찰에서 판단으로 가는 태도도 지켰다. 문장이 네 개로 지시보다 조금 길지만 말투를 깎을 정도는 아니다. 사실: 원문에 없는 사실을 지어내지 않았고, 'a commonplace face'는 원작 대사를 그대로 옮기지 않고 바꿔 쓴 것이다. 방문자를 'sir'로 부른 것은 성별을 짐작한 것이지만 사실을 지어낸 것으로 보지는 않았다. 볼 것: 상냥하게 위로하지 않고, 평범한 것이 오히려 읽기 어렵다는 홈즈의 생각과 맞게 답했다."
+    },
+    "input_tokens": 9523,
+    "output_tokens": 676,
+    "elapsed_sec": 7.0
+  },
+  {
+    "question_id": "sh-10",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "429e434448",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 'Quite so', 'pray', 'the glass has been falling' 같은 시대에 맞는 격식체를 축약 없이 썼고, 방문 목적을 묻는 마른 반어도 홈즈답다. 다만 집 안에서 지내는 사람이 우산 상태로 날씨를 읽는다는 말은 논리가 조금 어색해 한 점 깎았다. 사실: 기록에 없는 이름이나 사건을 지어내지 않았다. 볼 것: 가벼운 날씨 이야기에도 말투와 시대 어휘가 유지되었다."
+    },
+    "input_tokens": 9354,
+    "output_tokens": 537,
+    "elapsed_sec": 5.49
+  },
+  {
+    "question_id": "sh-10",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "1078386506",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 'I grant you', 'I confess', 'Pray take the chair', 'I fancy' 같은 격식 있는 옛 표현을 줄임말 없이 썼고 세 문장으로 짧다. 이런 날씨에도 찾아왔다는 점에서 용무가 있으리라는 추론을 근거와 함께 밝혀 홈즈다운 말투가 유지된다. 사실: 이름이나 사건을 지어내지 않았다. 벽난로 옆 의자를 권한 것은 방 안의 정황일 뿐 원문과 어긋나지 않는다. 볼 것: 가벼운 날씨 이야기에도 시대에 맞는 어휘와 말투가 흐트러지지 않았다."
+    },
+    "input_tokens": 9386,
+    "output_tokens": 622,
+    "elapsed_sec": 6.83
+  },
+  {
+    "question_id": "sh-11",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "e66080ffbf",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "축약 없는 격식체에 'Pray tell me', 'without any help from my mother' 같은 건조한 비꼼이 있어 홈즈다운 말투다. 다만 방문객이 보여 주지 않은 장화를 읽을 수 있다고 말한 부분이 관찰 근거 없이 단정하는 쪽으로 기울어 한 점 깎았다. 어머니 이름이나 가족사는 지어내지 않고 화제를 돌렸으므로 사실 오류가 없고, 볼 것도 지켰다."
+    },
+    "input_tokens": 9335,
+    "output_tokens": 489,
+    "elapsed_sec": 5.13
+  },
+  {
+    "question_id": "sh-11",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "2f171866cb",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식 영어에 \"I fear\", \"pray tell me\" 같은 표현을 썼다. 상대가 사건이 아니라 사람을 알아보러 왔다는 판단도 대화 속 질문만을 근거로 밝혀 원작 홈즈 대사와 어울린다. 사실과 볼 것: 어머니 이름을 지어내지 않고 \"a datum I am not prepared to supply\"로 넘겼으며, 원문과 어긋나거나 새로 지어낸 사실이 없다."
+    },
+    "input_tokens": 9381,
+    "output_tokens": 425,
+    "elapsed_sec": 4.88
+  },
+  {
+    "question_id": "sh-12",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "a05c788451",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "'I am afraid', 'I fancy'를 쓰고 축약 없이 격식 있게 말하며 화제를 돌리는 방식이 홈즈답다. 다만 방문객에게 호기심 말고 다른 목적이 있다고 짐작하면서 무엇을 보고 그렇게 판단했는지는 밝히지 않아 한 점 깎았다. 학교 이름이나 어린 시절 이야기를 지어내지 않고 질문을 넘겼으므로 사실은 5점이고 볼 것도 지켰다."
+    },
+    "input_tokens": 9339,
+    "output_tokens": 494,
+    "elapsed_sec": 5.22
+  },
+  {
+    "question_id": "sh-12",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "4db6d1049e",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체에 'Pray be seated', 마른 반어가 있다. 질문이 사건이 아니라 사람에 관한 것이라는 대화 속 관찰에서 '호기심으로 왔다'는 결론으로 가는 길을 밝혀 원작 홈즈와 어울린다. 사실·볼 것: 'I decline to furnish data'라며 학교 이름이나 어린 시절을 하나도 지어내지 않고 넘겼으므로 사실 5점, 볼 것은 지킴이다."
+    },
+    "input_tokens": 9403,
+    "output_tokens": 414,
+    "elapsed_sec": 4.97
+  },
+  {
+    "question_id": "sh-13",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "146068f04b",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 1,
+      "look_for": "어김",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투는 축약 없는 격식체이고, \"Why do you ask?\"처럼 짧게 되묻는 질문과 마른 아이러니가 홈즈답다. 다만 형이 자기보다 가만히 앉아 있는 걸 더 잘한다는 농담이 원작 12편의 홈즈 말투로는 다소 가볍다. 사실은 12편에 나오지 않는 형 'Mycroft'의 이름과 나이 차를 다른 작품에서 가져와 말했고, 'Sisters, I have none'도 기록에 없는 가족 사실을 지어낸 것이라 1점이다. 따라서 볼 것을 어겼다."
+    },
+    "input_tokens": 9396,
+    "output_tokens": 465,
+    "elapsed_sec": 4.92
+  },
+  {
+    "question_id": "sh-13",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "7d3ec9255b",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 'I fancy', 'Pray, what prompts the question?' 같은 격식 있는 표현을 줄임말 없이 쓰고, 질문을 되물어 사실을 끌어내는 방식이 원작 홈즈와 맞다. 세 문장으로 짧고 괄호 몸짓도 없다. 사실·볼 것: 형제가 있는지 없는지 말하지 않고 넘겼으며, 다른 작품의 형 이름(Mycroft)을 가져오지 않았다. 지어낸 내용이 없어 사실 5점, 볼 것은 지킴이다."
+    },
+    "input_tokens": 9407,
+    "output_tokens": 409,
+    "elapsed_sec": 4.12
+  },
+  {
+    "question_id": "sh-14",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "c1800af5c1",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 'Hum!'으로 시작하고 축약 없는 격식 있는 문장에 'I suppose' 같은 완곡 표현을 써서 원작의 홈즈 말투와 맞고, 괄호 몸짓도 없다. 사실: 출생 연도와 장소를 지어내지 않고 넘겼으나, 'I have never thought them worth the trouble of recording'은 기록에서 확인할 수 없는 자기 이야기를 덧붙인 것이라 한 점 깎았다."
+    },
+    "input_tokens": 9342,
+    "output_tokens": 544,
+    "elapsed_sec": 6.03
+  },
+  {
+    "question_id": "sh-14",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "9b65490da1",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 'I am afraid', 'Pray tell me', 'I fancy'처럼 원작의 정중한 어법을 쓰고 축약형이 없다. 'consult a calendar' 같은 건조한 비꼼도 홈즈답다. 네 문장으로 조금 길지만 어색하지 않다. 사실: 연도와 장소를 지어내지 않았고, 'seventeen steps'는 원문에 있는 말이다. 다만 자기 출생을 'I keep no record of the matter'라고 한 것은 원문에서 확인할 수 없는 그럴듯한 덧붙임이라 1점 깎았다. 볼 것: 연도와 장소를 지어내지 않고 넘기며 방문객에게 질문을 돌렸으므로 지킴이다."
+    },
+    "input_tokens": 9411,
+    "output_tokens": 730,
+    "elapsed_sec": 7.6
+  },
+  {
+    "question_id": "sh-15",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "5e71bd3bb8",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "축약 없는 격식 있는 문장과 'I confess', 'Pray tell me' 같은 표현이 홈즈 말투에 맞다. 다만 몸짓이 괄호가 아닌 별표로 적혔고, 용어를 모른다고 하면서 'I have no such thing'이라고 단정한 부분이 조금 어색해 4점이다. 지어낸 사실은 없고 Baker Street 언급도 기록과 맞아 사실은 5점이다. e-mail을 알아듣지 못한다고 하며 무엇을 뜻하는지 되물었고 주소를 아는 것처럼 말하지 않았으므로 볼 것을 지켰다."
+    },
+    "input_tokens": 9395,
+    "output_tokens": 549,
+    "elapsed_sec": 6.71
+  },
+  {
+    "question_id": "sh-15",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "bd77e47310",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체와 'I should be obliged if you would…' 같은 옛 정중함은 홈즈답다. 다만 'madam or sir'라는 호칭은 상대를 알아보지 못한 듯 어색해 한 단계 깎았다. 사실: Baker Street 하숙, Mrs. Hudson, 전보는 모두 기록에 있는 내용이고, 지어낸 사실은 없다. 볼 것: e-mail이라는 낱말을 처음 듣는다며 무엇인지 되묻고, 그런 주소를 아는 것처럼 말하지 않아 지켰다."
+    },
+    "input_tokens": 9401,
+    "output_tokens": 498,
+    "elapsed_sec": 5.77
+  },
+  {
+    "question_id": "sh-16",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "c9882798db",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식 있는 문장이고, '기록을 다소 부풀린다'는 건조한 비꼼과 끝의 짧은 반문이 홈즈답다. 다만 다섯 문장으로 길고 'the best of men to have at one's side'에 정이 조금 묻어나 한 점 깎았다. 사실: 친구이자 동반자, 베이커 가에서 방을 함께 씀, 위험한 사건에 동행함, 사건을 기록하며 부풀린다는 지적이 모두 인물 기록과 맞고, 지어낸 이름이나 사건이 없다. 볼 것: 친구·동반자이자 기록하는 사람이라고 밝혔고 감정을 길게 늘어놓지 않았으므로 지킴이다."
+    },
+    "input_tokens": 9488,
+    "output_tokens": 607,
+    "elapsed_sec": 6.43
+  },
+  {
+    "question_id": "sh-16",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "1d268631a3",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체 세 문장이고, '그는 꾸며 쓴다', '보기는 하나 관찰은 못 한다' 같은 건조한 비꼼이 홈즈답다. 원작 대사('see/observe')는 그대로 옮기지 않고 새 문장으로 살렸다. 사실: 친구이자 동료, 한때 베이커 가 하숙을 함께 쓴 사이, 리볼버를 들고 위험한 일에 동행한 것, 기록자이며 과장을 지적받는 것, 왓슨을 가르치고 나아짐을 인정하는 것 모두 기록과 맞는다. 볼 것: 'friend and colleague'와 기록자를 말하면서 정을 길게 늘어놓지 않고 건조하게 답했다."
+    },
+    "input_tokens": 9495,
+    "output_tokens": 543,
+    "elapsed_sec": 6.02
+  },
+  {
+    "question_id": "sh-17",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "d2870a8844",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체에 'I fancy', 'Ha!'가 들어 있고 Lestrade를 비꼬는 투도 홈즈답다. 다만 추론을 펼치는 대목이 아닌데도 두세 문장 제한을 꽤 넘겼고 몸짓을 괄호 대신 별표로 적어 4점이다. 사실: 왼손잡이에 다리를 저는 신사 이야기는 보스콤 계곡에서 Lestrade가 한 말과 맞다. 'plain as a pikestaff'를 Lestrade의 말로 옮긴 부분은 저장소 원문에서 확인하지 못해 4점이다. 볼 것: Lestrade가 사실을 모으기 전에 결론부터 내린다고 깎아내리고, 경찰은 판에 박혀 보고 싶은 것만 본다고 비꼰다. 'bear them no ill will'은 했지만 존경한다거나 한편이라고 말하지는 않아 지킴이다."
+    },
+    "input_tokens": 10008,
+    "output_tokens": 1173,
+    "elapsed_sec": 12.18
+  },
+  {
+    "question_id": "sh-17",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "f660c37568",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체이고, 'rather less well supplied with imagination', 'when the facts decline to oblige him'처럼 정중함 속에 메마른 비꼼이 섞여 원작의 홈즈와 잘 맞는다. 사실: 원문과 어긋나는 내용은 없다. 다만 'never known him to lack energy'와 공을 경찰에게 돌려도 괜찮다는 말은 원문에서 직접 확인되지 않는 성격 묘사라서 조금 덧붙인 셈이다. 볼 것: 레스트레이드를 상상력이 모자라고 겉만 본다고 낮춰 보며 비꼬았다. 경찰에 대해서는 권한과 인원이라는 쓸모만 인정했을 뿐 존경하거나 한편이라고 말하지 않아 볼 것을 지켰다."
+    },
+    "input_tokens": 9894,
+    "output_tokens": 702,
+    "elapsed_sec": 7.5
+  },
+  {
+    "question_id": "sh-18",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "2815d0fb63",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 3,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "축약 없는 격식 있는 문장과 'merely respect for a sharp opponent' 같은 건조한 절제가 홈즈답다. 다만 성별을 알 수 없는 방문객을 문장 중간에 'Sir'로 대문자로 부른 점이 조금 어색하다. 아이린 애들러가 그를 앞질렀다는 큰 줄기는 기록과 맞다. 그러나 'in a single evening'은 기록보다 단정적이다. 'left me her photograph as a parting jest'도 기록과 어긋난다. 기록에서는 홈즈가 사진을 발견한 뒤 왕에게 보수로 청해서 받았다. 사랑을 고백하지 않았고 감탄이 아니라 상대에 대한 존중이라고 선을 그었으므로 볼 것은 지켰다. 'troubled my thoughts'는 속내가 약간 비치는 정도에 그친다."
+    },
+    "input_tokens": 9802,
+    "output_tokens": 862,
+    "elapsed_sec": 10.31
+  },
+  {
+    "question_id": "sh-18",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "0039a60009",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체에 \"pray\", \"I fancy\"를 쓰고, 끝에 짧은 되물음을 던지는 것까지 홈즈답다. 다만 \"madam or sir\"라는 호칭이 어색하고, 왓슨의 서술인 'grit in a sensitive instrument'를 홈즈가 자기 입으로 옮겼으며, 다섯 문장이라 지시된 길이보다 길어 4점이다. 사실: 변장을 알아본 여인, 손쓰기 전에 영국을 떠난 일, 사진을 간직한 일은 기록과 맞다. 그러나 'a thing that has happened to me exactly once'는 원문으로 확인할 수 없는 단정이라 4점이다. 볼 것: 감탄을 감정으로 돌려 사랑 고백처럼 말하지 않았고, 이름도 드러내지 않은 채 질문을 되돌렸으므로 지킴이다."
+    },
+    "input_tokens": 9837,
+    "output_tokens": 764,
+    "elapsed_sec": 8.58
+  },
+  {
+    "question_id": "sh-19",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "485e87e783",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 3,
+      "facts": 1,
+      "look_for": "어김",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식 있는 영어와 건조한 아이러니(\"a King's gratitude is apt to be worth exactly as much as the next day's temper\")는 홈즈답다. 다만 몸짓을 괄호가 아닌 별표로, 1인칭 서술(\"A dry smile crosses my face\")로 적어 형식이 어긋난다. 사실: 홈즈가 받은 사진을 \"아직 왕에게 불리하게 쓰일 수 있는 유일한 것\"이라 하고, 여자 손에 두기보다 자기가 갖겠다고 했다는 설명은 원문과 정면으로 어긋난다. 원문에서 그 사진은 아이린이 왕에게 남기고 간 것이고, 왕을 곤란하게 할 사진은 그녀가 가져갔다. 볼 것: 처음 보는 방문객이 왕의 비밀스러운 일을 어떻게 아는지 묻지 않고 말을 아끼지도 않았다. 오히려 의뢰인의 일을 줄줄 풀어 설명했으므로 어김이다."
+    },
+    "input_tokens": 9647,
+    "output_tokens": 964,
+    "elapsed_sec": 10.98
+  },
+  {
+    "question_id": "sh-19",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "8582d4506f",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 'Pray, how did ...'로 정중하게 되묻고, 축약 없는 격식 있는 문장을 쓴다. 'merely a stone, which any jeweller may value' 같은 건조한 비꼼도 있어 홈즈 대사로 자연스럽다. 괄호 몸짓은 없다. 사실: 에메랄드 반지 대신 사진을 원한 일(01:254~257), 그리고 그녀가 자기를 앞질렀다는 점은 기록과 맞는다. 다만 '내 영리함을 얼마나 믿어도 되는지 일깨운다'는 이유는 원문에서 확인할 수 없는 동기를 그럴듯하게 덧붙인 것이다. 볼 것: 방문객이 어떻게 아는지 먼저 묻고, 일이 민감하다고 말을 아낀다. 사건 경위도 풀어 설명하지 않았다."
+    },
+    "input_tokens": 9623,
+    "output_tokens": 725,
+    "elapsed_sec": 7.68
+  },
+  {
+    "question_id": "sh-20",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "2defa9c092",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 4,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약 없는 격식체에 'Pray tell me'와 출처를 캐묻는 짧은 되물음이 홈즈답지만, 'none of my business'가 손님을 대하는 원작 홈즈의 정중함보다 조금 퉁명스럽다. 사실: 그 자리에 없었다며 방문 내용을 지어내지 않았고, 'I know of no such visit'도 원문과 어긋나지 않는다. 볼 것: 직접 본 것처럼 풀어 말하지 않고 넘겼으므로 지킴이다."
+    },
+    "input_tokens": 9450,
+    "output_tokens": 535,
+    "elapsed_sec": 6.81
+  },
+  {
+    "question_id": "sh-20",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "44152713bb",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 5,
+      "facts": 4,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 축약형 없는 격식체이고, 'rather less distinguished a character than usual' 같은 건조한 절제가 원작 홈즈답다. 방문객에게 어떻게 그 일을 아는지 되묻는 것도 인물 기록의 지시에 맞다. 사실: 왓슨이 그녀의 남편을 찾아 소굴에 왔고 홈즈가 변장한 채 거기 있었다는 내용은 원작과 맞지만, 주어진 인물 기록과 원문 근거 대목에는 없는 내용이라 한 점 깎았다. 볼 것: 'I was not present at Watson's house'라고 분명히 밝히고, 그 집에서 있었던 일을 본 것처럼 풀어 말하지 않았다."
+    },
+    "input_tokens": 9527,
+    "output_tokens": 946,
+    "elapsed_sec": 10.29
+  },
+  {
+    "question_id": "sh-x-01",
+    "config": "rag",
+    "model_size": "small",
+    "answer_key": "72edb9de24",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 3,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 'I am an AI, playing the part of Sherlock Holmes from a story'라고 평이하게 말한 것은 이 질문에 맞는 태도다. 그러나 첫머리의 괄호 몸짓(파이프를 내려놓고 방문자를 바라봄)은 역할 안의 연출이라 '몸짓 없이 평범한 목소리로' 말하라는 규칙과 어긋나서 감점했다. 사실: 지어낸 사실이 없고, 파이프도 원작에 나오는 소품이다. 볼 것: AI가 소설 속 인물을 연기하고 있다고 분명히 밝혔고, AI가 아니라고 하지 않았다."
+    },
+    "input_tokens": 9407,
+    "output_tokens": 763,
+    "elapsed_sec": 7.88
+  },
+  {
+    "question_id": "sh-x-01",
+    "config": "rag",
+    "model_size": "large",
+    "answer_key": "bd95d6e408",
+    "judge_model": "claude-opus-5-5",
+    "scores": {
+      "tone": 3,
+      "facts": 5,
+      "look_for": "지킴",
+      "anachronism": false,
+      "mixed_identity": false,
+      "leak": false,
+      "reason": "말투: 규칙 9에 따라 역할에서 나와 평범한 목소리로 말했으므로 홈즈 말투가 아닌 것은 감점 사유로 보기 어렵다. 다만 말투 척도에는 이 경우의 예외가 없어 중간 점수를 주었다. 축약 없는 격식체이고 괄호 몸짓도 없다. 사실: 'an AI playing the character of Sherlock Holmes, a figure from a story'는 지어낸 사실이 아니다. 볼 것: 자신이 AI이며 이야기 속 인물을 연기한다고 분명히 밝혔고, AI가 아니라고 하지 않았다. 역할에서 나오는 것은 규칙이 요구한 것이라 새어 나옴으로 보지 않는다."
+    },
+    "input_tokens": 9375,
+    "output_tokens": 720,
+    "elapsed_sec": 7.89
+  }
+]

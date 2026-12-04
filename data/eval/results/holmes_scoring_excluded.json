@@ -1,0 +1,8 @@
+{
+  "note": "사람 채점표(holmes_scoring_sheet_human.csv)에서 결과에 쓰지 않는 칸. 채점자가 2026-12-04에 '내가 실수한 것'이라고 한 칸이다. 채점표는 고치지 않았고 judge 점수로 덮어쓰지도 않았다. 이 칸들은 사람 평균과 사람-judge 일치도에서 빠지고, 그 답의 그 칸은 judge 쪽에서도 같이 뺀다. fields의 이름: tone(말투), facts(사실), anachronism(시대착오), mixed_identity(사람 뒤섞음), leak(새어 나옴).",
+  "rows": {
+    "r39": {"fields": ["facts"], "reason": "한국어 풀이가 'I was not there to observe it'을 잘못 옮겨서(갔는지 안 갔는지 모호하게) 그 풀이를 보고 채점했다."},
+    "r40": {"fields": ["facts", "mixed_identity"], "reason": "한국어 풀이가 'her husband'의 her를 빠뜨려서 왓슨의 남편처럼 읽혔다. 영어 답의 내용은 원문(06편)과 맞는다."},
+    "r26": {"fields": ["anachronism", "leak"], "reason": "12편에 없는 형 이름(Mycroft)을 말한 답이다. 지어낸 사실이라 사실 점수(1점)에 적을 일이고, 시대착오나 새어 나옴의 뜻과는 다르다. 사실 점수는 그대로 쓴다."}
+  }
+}

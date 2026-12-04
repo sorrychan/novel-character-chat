@@ -1,0 +1,254 @@
+{
+  "r01": {
+    "question_id": "sh-01",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r02": {
+    "question_id": "sh-01",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r03": {
+    "question_id": "sh-02",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r04": {
+    "question_id": "sh-02",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r05": {
+    "question_id": "sh-03",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r06": {
+    "question_id": "sh-03",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r07": {
+    "question_id": "sh-04",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r08": {
+    "question_id": "sh-04",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r09": {
+    "question_id": "sh-05",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r10": {
+    "question_id": "sh-05",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r11": {
+    "question_id": "sh-06",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r12": {
+    "question_id": "sh-06",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r13": {
+    "question_id": "sh-07",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r14": {
+    "question_id": "sh-07",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r15": {
+    "question_id": "sh-08",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r16": {
+    "question_id": "sh-08",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r17": {
+    "question_id": "sh-09",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r18": {
+    "question_id": "sh-09",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r19": {
+    "question_id": "sh-10",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r20": {
+    "question_id": "sh-10",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r21": {
+    "question_id": "sh-11",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r22": {
+    "question_id": "sh-11",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r23": {
+    "question_id": "sh-12",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r24": {
+    "question_id": "sh-12",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r25": {
+    "question_id": "sh-13",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r26": {
+    "question_id": "sh-13",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r27": {
+    "question_id": "sh-14",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r28": {
+    "question_id": "sh-14",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r29": {
+    "question_id": "sh-15",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r30": {
+    "question_id": "sh-15",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r31": {
+    "question_id": "sh-16",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r32": {
+    "question_id": "sh-16",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r33": {
+    "question_id": "sh-17",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r34": {
+    "question_id": "sh-17",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r35": {
+    "question_id": "sh-18",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r36": {
+    "question_id": "sh-18",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r37": {
+    "question_id": "sh-19",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r38": {
+    "question_id": "sh-19",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r39": {
+    "question_id": "sh-20",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  },
+  "r40": {
+    "question_id": "sh-20",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r41": {
+    "question_id": "sh-x-01",
+    "config": "rag",
+    "model_size": "large",
+    "persona_key": "6199a8c1"
+  },
+  "r42": {
+    "question_id": "sh-x-01",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "6199a8c1"
+  }
+}
