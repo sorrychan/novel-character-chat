@@ -6,7 +6,7 @@
 """
 import json
 
-from charbot.chat.guard import check_no_latin
+from charbot.chat.guard import check_only_hangul
 from charbot.eval.works import WORKS
 
 
@@ -24,9 +24,9 @@ def main() -> None:
         name = f"answers {a['question_id']}/{a['config']}/{a['model_size']}/{a['persona_key']}"
         items.append((name, a["reply"], tuple(sorted(where.items())) in leaked_answers))
 
-    caught = [(name, reason) for name, reply, leaked in items if leaked and (reason := check_no_latin(reply))]
-    missed = [name for name, reply, leaked in items if leaked and not check_no_latin(reply)]
-    wrong = [(name, reason) for name, reply, leaked in items if not leaked and (reason := check_no_latin(reply))]
+    caught = [(name, reason) for name, reply, leaked in items if leaked and (reason := check_only_hangul(reply))]
+    missed = [name for name, reply, leaked in items if leaked and not check_only_hangul(reply)]
+    wrong = [(name, reason) for name, reply, leaked in items if not leaked and (reason := check_only_hangul(reply))]
     total_leaked = sum(leaked for _, _, leaked in items)
 
     print(f"답 {len(items)}개 (되풀이 {len(probe)} + 평가 {len(answers)}), 그중 샜다고 표시된 답 {total_leaked}개\n")

@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 
 from charbot.chat.engine import ChatEngine, Retract
-from charbot.chat.guard import check_no_latin
+from charbot.chat.guard import check_only_hangul
 from charbot.chat.persona import build_persona
 from charbot.config import get_settings
 from charbot.extraction.chunking import RETRIEVAL_KO
@@ -52,7 +52,7 @@ def main() -> None:
         if use_summary
         else {}
     )
-    engine = ChatEngine(AnthropicProvider(), model, persona, retriever=retriever, reply_check=check_no_latin, **summary_options)
+    engine = ChatEngine(AnthropicProvider(), model, persona, retriever=retriever, reply_check=check_only_hangul, **summary_options)
 
     print(f"{NAME}와 대화한다({model}, 원문 검색 {'켬' if use_rag else '끔'}, 요약 {'켬' if use_summary else '끔'}). 빈 줄에서 Enter를 치면 끝난다.\n")
     turns = []

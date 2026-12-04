@@ -15,7 +15,7 @@ from charbot.retrieval.retriever import Passage
 
 logger = logging.getLogger(__name__)
 
-# 답을 받아 걸린 이유를 돌려주는 검사(안 걸리면 None). 예: guard.check_no_latin
+# 답을 받아 걸린 이유를 돌려주는 검사(안 걸리면 None). 예: guard.check_only_hangul
 ReplyCheck = Callable[[str], str | None]
 
 

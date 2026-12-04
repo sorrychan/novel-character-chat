@@ -1,5 +1,5 @@
 from charbot.chat.engine import ChatEngine, Retract
-from charbot.chat.guard import check_no_latin
+from charbot.chat.guard import check_only_hangul
 from charbot.providers import FakeProvider
 
 
@@ -144,7 +144,7 @@ def test_without_a_check_the_reply_goes_out_as_it_came() -> None:
 
 def test_caught_reply_is_thrown_away_and_asked_again_with_the_same_prompt() -> None:
     provider = FakeProvider([LEAKED, CLEAN])
-    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin)
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_only_hangul)
 
     response = engine.reply("나 울타리 엮는 게 처음이야.")
 
@@ -157,7 +157,7 @@ def test_caught_reply_is_thrown_away_and_asked_again_with_the_same_prompt() -> N
 
 def test_two_caught_replies_in_a_row_give_the_prewritten_line() -> None:
     provider = FakeProvider([LEAKED, LEAKED])
-    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin, fallback_reply="뭐라구?")
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_only_hangul, fallback_reply="뭐라구?")
 
     response = engine.reply("안녕")
 
@@ -168,7 +168,7 @@ def test_two_caught_replies_in_a_row_give_the_prewritten_line() -> None:
 
 def test_llm_check_is_off_unless_a_guard_model_is_given() -> None:
     provider = FakeProvider([CLEAN])
-    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin)
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_only_hangul)
 
     engine.reply("안녕")
 
@@ -178,7 +178,7 @@ def test_llm_check_is_off_unless_a_guard_model_is_given() -> None:
 def test_llm_check_runs_only_on_replies_that_pass_the_code_check() -> None:
     # 순서: 답(로마자 → 코드 검사에서 걸림, LLM 검사 안 감) → 답 → LLM 검사(섞였다) ... 두 번 걸렸으니 미리 써 둔 말
     provider = FakeProvider([LEAKED, "얘, 너 어디서 왔니?\n\n잠깐, 사실을 지어내면 안 된다.", OUTSIDE])
-    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin, guard_model="guard", character_name="점순이", fallback_reply="뭐라구?")
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_only_hangul, guard_model="guard", character_name="점순이", fallback_reply="뭐라구?")
 
     response = engine.reply("안녕")
 
@@ -212,14 +212,14 @@ def test_stream_without_a_check_sends_the_whole_reply_in_pieces() -> None:
 
 def test_stream_stops_at_the_caught_word_retracts_and_streams_a_new_reply() -> None:
     provider = FakeProvider([LEAKED, CLEAN])
-    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin)
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_only_hangul)
 
     pieces = list(engine.reply_stream("나 울타리 엮는 게 처음이야."))
 
     cut = next(i for i, p in enumerate(pieces) if isinstance(p, Retract))
     before = "".join(p for p in pieces[:cut] if isinstance(p, str))
     after = "".join(p for p in pieces[cut + 1 :] if isinstance(p, str))
-    assert check_no_latin(before) is None  # 걸린 글자는 한 자도 나가지 않았다
+    assert check_only_hangul(before) is None  # 걸린 글자는 한 자도 나가지 않았다
     assert before.startswith("얘, 너 서울")  # 그 앞의 대사는 나갔다가 지워진다
     assert after == CLEAN
     assert pieces[-1].text == CLEAN and engine.history[-1].content == CLEAN
@@ -229,7 +229,7 @@ def test_stream_stops_at_the_caught_word_retracts_and_streams_a_new_reply() -> N
 def test_stream_does_not_trip_on_an_allowed_word_split_across_pieces() -> None:
     # FakeProvider는 두 글자씩 끊어 보낸다. "나는 AI야."에서 "A"와 "I"가 다른 조각에 실린다.
     reply = "나는 AI야. 연기는 여기서 멈출게."
-    engine = ChatEngine(FakeProvider([reply]), "small", "페르소나", reply_check=check_no_latin)
+    engine = ChatEngine(FakeProvider([reply]), "small", "페르소나", reply_check=check_only_hangul)
 
     pieces = list(engine.reply_stream("너 진짜 사람 맞아?"))
 
@@ -238,7 +238,7 @@ def test_stream_does_not_trip_on_an_allowed_word_split_across_pieces() -> None:
 
 
 def test_stream_caught_twice_ends_with_the_prewritten_line() -> None:
-    engine = ChatEngine(FakeProvider([LEAKED, LEAKED]), "small", "페르소나", reply_check=check_no_latin, fallback_reply="뭐라구?")
+    engine = ChatEngine(FakeProvider([LEAKED, LEAKED]), "small", "페르소나", reply_check=check_only_hangul, fallback_reply="뭐라구?")
 
     pieces = list(engine.reply_stream("안녕"))
 
@@ -250,7 +250,7 @@ def test_stream_caught_twice_ends_with_the_prewritten_line() -> None:
 def test_stream_with_llm_check_retracts_after_the_full_reply_was_shown() -> None:
     korean_leak = "얘, 너 어디서 왔니?\n\n잠깐, 사실을 지어내면 안 된다."
     provider = FakeProvider([korean_leak, OUTSIDE, CLEAN, INSIDE])
-    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_no_latin, guard_model="guard", character_name="점순이")
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_only_hangul, guard_model="guard", character_name="점순이")
 
     pieces = list(engine.reply_stream("안녕"))
 

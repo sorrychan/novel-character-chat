@@ -13,7 +13,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from charbot.chat.engine import ChatEngine, PassageSearch, Retract
-from charbot.chat.guard import check_no_latin
+from charbot.chat.guard import check_only_hangul
 from charbot.providers import LLMResponse, Provider
 from charbot.storage.chat_store import ChatStore, Conversation
 
@@ -99,7 +99,7 @@ def create_app(dependencies: Callable[[], dict] = _real_dependencies) -> FastAPI
                 get("persona"),
                 retriever=retriever() if conversation.rag else None,
                 # 이 서버는 점순이만 상대한다. 점순이는 서양 글자를 모르므로 로마자가 든 답은 내보내지 않는다.
-                reply_check=check_no_latin,
+                reply_check=check_only_hangul,
             )
             # 서버를 껐다 켠 뒤에도 대화를 이어 가도록 저장된 기록을 엔진에 되돌려 넣는다.
             engine.history = store.messages(conversation.id)
