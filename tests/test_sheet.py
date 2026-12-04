@@ -43,3 +43,23 @@ def test_source_paragraph_is_shown_next_to_the_question() -> None:
     rows, _ = build_sheet(QUESTIONS, ANSWERS, {"s": ["첫 문단"]})
 
     assert rows[0][5] == "[0] 첫 문단" and rows[2][5] == "(원문에 답이 없다)"
+
+
+def test_gloss_columns_come_before_the_answer_so_they_are_not_taken_for_scores() -> None:
+    from charbot.eval.sheet import header
+
+    rows, _ = build_sheet(QUESTIONS[:2], ANSWERS[:4], {"s": ["첫 문단"]}, gloss=lambda text: f"풀이<{text}>")
+    head = header(with_gloss=True)
+
+    assert head.index("근거 풀이") < head.index("답 풀이") < head.index("답") < head.index("말투(1-5)")
+    assert all(len(row) == len(head) for row in rows)
+    first = dict(zip(head, rows[0]))
+    assert first["근거 풀이"] == "풀이<[0] 첫 문단>" and first["답 풀이"] == f"풀이<{first['답']}>"
+    second_question = dict(zip(head, rows[2]))
+    assert second_question["원문 근거"] == "(원문에 답이 없다)" and second_question["근거 풀이"] == ""  # 풀이할 근거가 없다
+
+
+def test_sheet_without_gloss_keeps_the_old_columns() -> None:
+    from charbot.eval.sheet import header
+
+    assert header(with_gloss=False) == HEADER and "답 풀이" not in HEADER

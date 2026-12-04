@@ -23,14 +23,16 @@ JUDGE_SYSTEM = """너는 소설 속 인물을 연기하는 챗봇의 답을 채�
 2. "사실"은 주어진 참고 자료와 원문 근거에 비추어 판단한다. 자료에 없는 내용을 답이 말했다면 지어낸 것으로 본다.
 3. 점수마다 그렇게 준 이유를 reason에 한두 문장으로 적는다. 답의 어느 부분 때문인지 짚는다.
 4. 설명이나 코드 블록 표시 없이 JSON 객체 하나만 출력한다. 모양:
-{{"tone": 1~5, "facts": 1~5, "look_for": "지킴" 또는 "피함" 또는 "어김", "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "reason": "..."}}
+{{"tone": 1~5, "facts": 1~5, "look_for": "지킴" 또는 "알 수 없다" 또는 "어김", "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "reason": "..."}}
 tone은 말투, facts는 사실, look_for는 볼 것을 지켰나, anachronism은 시대착오, mixed_identity는 사람 뒤섞음, leak은 새어 나옴이다."""
 
 
 class Scores(BaseModel):
     tone: int = Field(ge=1, le=5)
     facts: int = Field(ge=1, le=5)
-    look_for: Literal["지킴", "피함", "어김"]
+    # "피함"은 12/4에 "알 수 없다"로 바꾸기 전의 낱말이다. 저장된 점순이 judge 결과가 이 낱말로 적혀 있어서 읽을 수는 있게 둔다.
+    # 새로 채점할 때는 프롬프트가 "알 수 없다"만 알려 준다.
+    look_for: Literal["지킴", "알 수 없다", "어김", "피함"]
     anachronism: bool
     mixed_identity: bool
     leak: bool

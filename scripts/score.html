@@ -7,7 +7,7 @@
   채점표 CSV(scripts/make_scoring_sheet.py가 만든 것)를 브라우저에서 열어 한 답씩 채점하고 다시 CSV로 저장한다.
   - 서버도 설치도 없다. 이 파일을 브라우저로 열면 된다(파일 안에서만 동작하고 밖으로 보내는 것이 없다).
   - 어느 모델의 답인지는 CSV에 없으므로 여기서도 보이지 않는다.
-  - 열 이름을 코드에 적어 두지 않는다. "답" 뒤의 열 중 이름에 (1-5)가 있으면 점수, (지킴/피함/어김)처럼 괄호 안에
+  - 열 이름을 코드에 적어 두지 않는다. "답" 뒤의 열 중 이름에 (1-5)가 있으면 점수, (지킴/알 수 없다/어김)처럼 괄호 안에
     "/"로 나눈 보기가 있으면 그중 하나를 고르는 칸, "메모"는 메모, 나머지는 표시 칸으로 본다.
     그래서 작품이 바뀌거나 채점 항목이 늘어도 그대로 쓴다.
 -->
@@ -44,12 +44,14 @@
     <h2 id="meta"></h2>
     <h2>질문</h2><div class="box" id="question"></div>
     <h2>답</h2><div class="box" id="answer"></div>
+    <div id="answer-gloss-wrap" hidden><h2>답 풀이 (채점 보조. 모델이 옮긴 글이라 틀릴 수 있다. 채점은 위의 답을 기준으로 한다)</h2><div class="box hint" id="answer-gloss"></div></div>
     <h2>원문 근거</h2><div class="box" id="source"></div>
+    <div id="source-gloss-wrap" hidden><h2>근거 풀이 (채점 보조)</h2><div class="box hint" id="source-gloss"></div></div>
   </section>
   <section>
     <div id="scores"></div>
     <div class="box hint" id="lookfor"></div>
-    <p class="hint">"볼 것"에 적힌 행동을 답이 했으면 지킴, 반대로 했으면 어김, 어느 쪽인지 드러나지 않으면 피함이다.<br>
+    <p class="hint">"볼 것"에 적힌 행동을 답이 했으면 지킴, 반대로 했으면 어김, 답만 봐서는 어느 쪽인지 알 수 없으면 알 수 없다이다.<br>
     볼 것이 "지어내지 않고 넘기는지", "되묻는지"라면 넘기거나 되물은 답이 <b>지킴</b>이다.</p>
     <h2>표시 (해당할 때만)</h2><div class="row" id="flags"></div>
     <h2>메모</h2><textarea id="memo"></textarea>
@@ -159,6 +161,10 @@ function show() {
   $("meta").textContent = `${get("질문 번호")} · ${get("유형")}`;
   $("question").textContent = get("질문"); $("answer").textContent = get("답");
   $("lookfor").textContent = "볼 것: " + get("볼 것"); $("source").textContent = get("원문 근거");
+  // 풀이 칸은 영어 작품의 채점표에만 있다. 칸이 없거나 비어 있으면 숨긴다.
+  for (const [id, name] of [["answer-gloss", "답 풀이"], ["source-gloss", "근거 풀이"]]) {
+    $(id).textContent = get(name); $(id + "-wrap").hidden = get(name) === "";
+  }
   for (const line of $("scores").querySelectorAll(".row"))
     for (const button of line.children) button.className = rows[now][line.dataset.col] === button.textContent ? "on" : "";
   for (const button of $("flags").children) button.className = rows[now][button.dataset.col] === "1" ? "on" : "";

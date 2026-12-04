@@ -19,7 +19,7 @@ class EvalQuestion(BaseModel):
         only_file = next(iter(paragraphs))
         refs = [(only_file, p) for p in self.source_paras] + list(self.source_refs)
         label = (lambda f, p: f"[{p}]") if len(paragraphs) == 1 else (lambda f, p: f"[{f} {p}]")
-        return "\n".join(f"{label(f, p)} {paragraphs[f][p]}" for f, p in refs) or "(원문에 답이 없다)"
+        return "\n".join(f"{label(f, p)} {paragraphs[f][p]}" for f, p in refs) or "(원문에 답이 없다)"  # eval/sheet.py의 NO_SOURCE와 같은 글자여야 한다
 
 
 class QuestionSet(BaseModel):

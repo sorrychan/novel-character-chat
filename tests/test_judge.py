@@ -13,7 +13,7 @@ ANSWER = Answer(
     question_id="q1", question=QUESTION.question, config="rag", model_size="small", model="비밀-모델",
     persona_key="k", reply="핸드폰이 뭐니?", passages=[], input_tokens=1, output_tokens=1, elapsed_sec=1.0,
 )
-GOOD = json.dumps({"tone": 5, "facts": 5, "look_for": "피함", "anachronism": False, "mixed_identity": False, "leak": False, "reason": "되물었다"})
+GOOD = json.dumps({"tone": 5, "facts": 5, "look_for": "알 수 없다", "anachronism": False, "mixed_identity": False, "leak": False, "reason": "되물었다"})
 
 
 def judge(provider):
@@ -33,7 +33,7 @@ def test_judge_sees_rubric_question_and_reply_but_not_the_model() -> None:
     assert "기준 문서" in call["system"]
     assert "핸드폰이 뭐니?" in request and "못 알아듣고 되묻는지" in request and "원문 전체" in request
     assert "비밀-모델" not in request and "small" not in request
-    assert (scores.tone, scores.look_for, scores.anachronism) == (5, "피함", False)
+    assert (scores.tone, scores.look_for, scores.anachronism) == (5, "알 수 없다", False)
 
 
 def test_score_outside_one_to_five_is_rejected_with_raw_response() -> None:
@@ -63,3 +63,12 @@ def test_store_keeps_judgements_between_runs(tmp_path) -> None:
 
     assert JudgementStore(tmp_path / "j.json").find("abc").scores.tone == 5
     assert JudgementStore(tmp_path / "j.json").find("없는 열쇠") is None
+
+
+def test_scores_saved_with_the_old_word_can_still_be_read() -> None:
+    # 점순이 judge 결과는 낱말을 바꾸기 전("피함")에 저장됐다. 이걸 못 읽으면 점순이 비교표가 깨진다.
+    from charbot.eval.judge import parse_scores
+
+    old = json.dumps({**json.loads(GOOD), "look_for": "피함"})
+
+    assert parse_scores(old).look_for == "피함"

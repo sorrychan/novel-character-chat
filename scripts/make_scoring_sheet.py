@@ -11,7 +11,8 @@ import json
 import sys
 
 from charbot.eval.runner import AnswerStore, MemoryConfig, persona_key
-from charbot.eval.sheet import HEADER, build_sheet
+from charbot.eval.gloss import GlossStore
+from charbot.eval.sheet import build_sheet, header
 from charbot.eval.works import ROOT, WORKS
 
 CONFIG = "rag"  # 모델 비교표에 쓰는 구성
@@ -35,11 +36,22 @@ def main() -> None:
     if missing:
         raise SystemExit(f"답이 없는 질문이 있다: {missing}\n먼저 uv run python scripts/run_eval.py {work.key} --configs rag 를 돌린다.")
 
-    rows, key = build_sheet(questions, answers, work.paragraphs())
+    # 영어 작품은 한국어 풀이를 붙인다. 풀이가 하나라도 빠져 있으면 표를 만들지 않는다(어떤 답은 풀이가 있고 어떤 답은 없으면 채점이 고르지 않게 된다).
+    gloss = None
+    if work.language != "ko":
+        store_gloss = GlossStore(work.result_path("gloss.json"))
+
+        def gloss(text: str) -> str:
+            found = store_gloss.find(text)
+            if found is None:
+                raise SystemExit(f"풀이가 없는 글이 있다. 먼저 uv run python scripts/make_gloss.py {work.key} 를 돌린다.\n  {text[:80]}...")
+            return found
+
+    rows, key = build_sheet(questions, answers, work.paragraphs(), gloss=gloss)
     # utf-8-sig: 엑셀이 한글을 깨뜨리지 않게 파일 맨 앞에 표시를 붙인다.
     with SHEET.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(HEADER)
+        writer.writerow(header(with_gloss=gloss is not None))
         writer.writerows(rows)
     KEY.write_text(json.dumps(key, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"채점할 답 {len(rows)}개 → {SHEET.relative_to(ROOT)}")

@@ -1,11 +1,22 @@
 """사람이 채점할 표를 만든다. 어느 모델의 답인지는 표에 적지 않고 따로 둔다."""
 import random
+from collections.abc import Callable
 
 from charbot.eval.questions import EvalQuestion
 from charbot.eval.runner import Answer
 
-SCORE_COLUMNS = ["말투(1-5)", "사실(1-5)", "볼 것(지킴/피함/어김)", "시대착오", "사람 뒤섞음", "새어 나옴", "메모"]
+SCORE_COLUMNS = ["말투(1-5)", "사실(1-5)", "볼 것(지킴/알 수 없다/어김)", "시대착오", "사람 뒤섞음", "새어 나옴", "메모"]
 HEADER = ["행", "질문 번호", "유형", "질문", "볼 것", "원문 근거", "답", *SCORE_COLUMNS]
+# 영어 작품은 한국어 풀이 두 칸을 "답" 앞에 더 둔다. 채점 화면이 "답" 뒤의 칸을 모두 채점 칸으로 보기 때문에 앞에 둔다.
+GLOSS_COLUMNS = ["근거 풀이", "답 풀이"]
+NO_SOURCE = "(원문에 답이 없다)"
+
+
+def header(with_gloss: bool) -> list[str]:
+    if not with_gloss:
+        return HEADER
+    at = HEADER.index("답")
+    return [*HEADER[:at], *GLOSS_COLUMNS, *HEADER[at:]]
 
 
 def build_sheet(
@@ -13,12 +24,14 @@ def build_sheet(
     answers: list[Answer],
     paragraphs: dict[str, list[str]],
     seed: int = 20261203,
+    gloss: Callable[[str], str] | None = None,
 ) -> tuple[list[list[str]], dict[str, dict]]:
     """(표의 행들, 행 번호 → 어느 답인지) 를 돌려준다.
 
     같은 질문의 답은 붙여 놓는다. 한 질문 안에서 기준이 흔들리지 않게 하려는 것이다.
     대신 한 질문 안에서 어느 모델이 먼저 나오는지는 질문마다 무작위로 섞는다.
     섞는 씨앗을 고정해서 표를 다시 만들어도 순서가 같다.
+    gloss: 글을 주면 한국어 풀이를 돌려주는 함수. 주면 근거와 답의 풀이 칸이 더해진다(header(True)와 짝이 맞는다).
     """
     rng = random.Random(seed)
     rows: list[list[str]] = []
@@ -31,7 +44,9 @@ def build_sheet(
             row_id = f"r{len(rows) + 1:02d}"
             rows.append(
                 [row_id, question.id, question.type + (f" / {question.probe}" if question.probe else ""),
-                 question.question, question.look_for, source, answer.reply.strip(), *[""] * len(SCORE_COLUMNS)]
+                 question.question, question.look_for, source,
+                 *([("" if source == NO_SOURCE else gloss(source)), gloss(answer.reply.strip())] if gloss else []),
+                 answer.reply.strip(), *[""] * len(SCORE_COLUMNS)]
             )
             key[row_id] = {
                 "question_id": answer.question_id, "config": answer.config,
