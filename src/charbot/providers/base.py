@@ -30,6 +30,10 @@ class LLMResponse(BaseModel):
     input_tokens: int
     output_tokens: int
     elapsed_sec: float
+    # 아래 둘은 답에 캐릭터 밖의 글이 섞이는 문제를 진단하려고 남긴다(12/4).
+    # 모델은 답하기 전에 생각을 할 수도, 안 할 수도 있고(요청마다 모델이 정한다), 생각한 분량은 답에는 안 보이지만 output_tokens에 들어 있다.
+    thinking_tokens: int = 0     # output_tokens 중 생각에 쓴 분량
+    block_types: list[str] = []  # 응답 블록의 종류를 온 순서대로. 예: ["thinking", "text"]
 
 
 class Provider(ABC):

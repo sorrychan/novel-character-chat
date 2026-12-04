@@ -78,10 +78,14 @@ class AnthropicProvider(Provider):
             # 소수 둘째 자리(0.01초)까지만 남긴다. 호출 한 번이 1초 안팎에서 수십 초라
             # 모델 간 속도 비교에는 충분하고, 그 아래 자리는 잴 때마다 달라지는 값이다.
             elapsed_sec=round(elapsed, 2),
+            # output_tokens_details는 없을 수도 있는 값이라(SDK 타입이 None 허용) 없으면 0으로 둔다.
+            thinking_tokens=(details.thinking_tokens or 0) if (details := message.usage.output_tokens_details) else 0,
+            block_types=[block.type for block in message.content],
         )
         logger.info(
-            "LLM 호출 model=%s 입력=%d 출력=%d 토큰 %.1f초",
-            response.model, response.input_tokens, response.output_tokens, response.elapsed_sec,
+            "LLM 호출 model=%s 입력=%d 출력=%d(생각 %d) 토큰 %.1f초 블록=%s",
+            response.model, response.input_tokens, response.output_tokens, response.thinking_tokens,
+            response.elapsed_sec, "+".join(response.block_types),
         )
         if message.stop_reason == "max_tokens":
             # 답이 중간에 잘렸다는 뜻이다. JSON 추출에서는 검증 실패의 원인이 되므로 눈에 띄게 남긴다.
