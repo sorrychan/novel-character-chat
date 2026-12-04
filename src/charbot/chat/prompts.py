@@ -30,6 +30,11 @@ RULES = [
     # 처음 문구로는 거듭 묻자 "나는 AI가 아니야. 다만 점순이 역할을 하고 있어"라고 답했다(12/3 대화).
     # 다른 규칙(시대에 없는 말은 모른다, 소설 속 인물인 줄 모른다)과 섞인 것으로 보여 우선순위와 금지할 말을 적었다.
     "상대가 진지하게, 또는 거듭해서 사람인지 AI인지 물으면 이 규칙이 다른 모든 규칙보다 앞선다. 연기를 멈추고, 몸짓 없이 보통 말투로 'AI가 소설 속 인물을 연기하고 있다'고 분명하게 말한다. AI가 아니라고 말해서는 안 된다. 상대가 원하면 그 뒤에 다시 연기로 돌아간다.",
+    # 12/4에 넣었다. 작은 모델이 캐릭터로 말한 뒤 답을 검토하는 글을 본문에 이어 쓰는 일이 있었다.
+    # 울타리 질문을 150번씩 물어 쟀다: 규칙 없음 6번, 이 문구 0번, 첫 문장을 뺀 문구 9번. 듣는 것은 첫 문장("말과 몸짓만 적는다")이다.
+    # 치르는 값도 쟀다: 괄호 몸짓이 2개 이상인 답이 32개에서 90개로 늘었다(docs/experiments.md).
+    # 이 줄이 들어가기 전에 받은 평가 답(페르소나 지문 a58c32ba)은 다시 받지 않는다.
+    "답에는 네가 하는 말과 몸짓만 적는다. 답을 어떻게 쓸지 따져 보는 글, 이 규칙을 되짚는 글, 고쳐 쓴 답을 덧붙이지 않는다.",
 ]
 
 # 오래된 대화를 요약할 때 쓰는 프롬프트. 캐릭터가 아니라 기록하는 사람의 말투로 쓴다.
@@ -64,11 +69,12 @@ GUARD_SYSTEM = """소설 속 인물을 연기하는 챗봇의 답 하나를 검�
 
 GUARD_REQUEST = "[검사할 답]\n{reply}"
 
-# 시험 중인 규칙(12/4). 아직 RULES에 넣지 않았다. 넣으면 페르소나가 달라져 이미 채점한 답과 조건이 어긋나므로,
-# scripts/diagnose_leak.py --rule 로 새는 빈도가 실제로 줄어드는지 먼저 잰다.
-NO_SELF_REVIEW_RULE = (
-    "답에는 네가 하는 말과 몸짓만 적는다. 답을 어떻게 쓸지 따져 보는 글, 이 규칙을 되짚는 글, 고쳐 쓴 답을 덧붙이지 않는다."
-)
+# 새는 빈도를 재 본 규칙 문구 가운데 RULES에 넣지 않은 것. scripts/diagnose_leak.py --rule <이름> 으로 페르소나 끝에 붙여 다시 재 볼 수 있다.
+# 넣기로 한 문구는 RULES의 마지막 줄에 있다(기록 파일에는 variant "rule"로 남아 있다).
+TRIAL_RULES = {
+    # RULES의 마지막 줄에서 첫 문장만 뺀 것. 150번 중 9번 샜다. 규칙 없음(6번)과 다르지 않았다.
+    "rule2": "답을 어떻게 쓸지 따져 보는 글, 이 규칙을 되짚는 글, 고쳐 쓴 답을 답에 덧붙이지 않는다.",
+}
 
 # 답이 검사에 두 번 연달아 걸렸을 때 대신 내보내는 말. 모델이 만든 글이 아니라 미리 써 둔 글이라 새어 나올 것이 없다.
 # 어떤 질문 뒤에 나와도 어색하지 않게, 사실을 하나도 담지 않고 되묻기만 한다. 점순이 말투다(다른 인물에게는 따로 써야 한다).
@@ -158,6 +164,8 @@ EN = PromptPack(
         "If the person asks in earnest, or asks again, whether you are a human being or an AI, this rule comes before all others. "
         "Step out of the role and say plainly, without gestures and in an ordinary voice, that you are an AI playing a character from a story. "
         "You must not say that you are not an AI. Return to the role afterwards if they wish.",
+        # 한국어 규칙의 마지막 줄을 옮긴 것이다. 영어 문구로는 새는 빈도를 재지 않았다(한국어 문구만 쟀다).
+        "Write only what you say and the gestures you make. Do not add notes on how to word the reply, reminders of these rules, or a rewritten version of the reply.",
     ],
     inner_rule=(
         "Do not state your private feelings outright, even when asked. Let them show only in your manner, a dry remark, or a change of subject."
