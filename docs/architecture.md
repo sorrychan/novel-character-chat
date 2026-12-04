@@ -3,7 +3,7 @@
 지금 어디까지 만들었고 데이터가 어떻게 흐르는지 한눈에 보는 문서다. 단계가 끝날 때마다 고친다.
 아직 만들지 않은 부분은 "예정"이라고 적는다.
 
-마지막 갱신: 2026-12-03 (대화 API까지)
+마지막 갱신: 2026-12-04 (답을 내보내기 전의 검사까지)
 
 ## 전체 흐름
 
@@ -18,7 +18,7 @@ flowchart TD
         CHUNK --> RC["검색용 청크<br/>250단어, 1문단 겹침"]
     end
 
-    subgraph 추출["메타 정보 추출 (예정, 12/2)"]
+    subgraph 추출["메타 정보 추출 (완료)"]
         EC --> EXT["청크마다 LLM 호출"]
         EXT --> VAL["Pydantic 검증<br/>schemas.py (완료)"]
         VAL --> MERGE["청크 결과 병합"]
@@ -30,12 +30,14 @@ flowchart TD
         EMB --> RAG["원문 검색<br/>상위 3개 + 앞뒤 1문단"]
         CJ --> PERSONA["페르소나<br/>persona.py (코드로 조립)"]
         PERSONA --> ENGINE["대화 엔진"]
+        ENGINE --> GUARD["내보내기 전 검사<br/>guard.py<br/>코드 검사(항상) + LLM 검사(기본 끔)"]
+        GUARD -- "걸리면 버리고<br/>한 번 다시 받음" --> ENGINE
         RAG --> ENGINE
         RECENT["최근 대화"] --> ENGINE
         SUMMARY["대화 요약<br/>밀려난 대화를 모아<br/>이전 요약에 합침"] --> ENGINE
     end
 
-    subgraph 평가["평가 (예정, 12/4)"]
+    subgraph 평가["평가 (점순이: 채점까지, 홈즈: 예정)"]
         Q["질문 20개"] --> RUN["답변 생성<br/>SMALL / LARGE"]
         ENGINE --> RUN
         RUN --> HUMAN["사람 채점<br/>(모델·구성 가림)"]
@@ -45,6 +47,7 @@ flowchart TD
     end
 
     API["FastAPI<br/>POST /chat, /chat/stream(SSE)"] --> ENGINE
+    GUARD -- "통과한 답만" --> API
     ENGINE --> DB[("SQLite<br/>대화 기록")]
     APP["Flutter 채팅 화면 (예정, 12/5)"] --> API
     PROVIDER["providers/<br/>Provider 인터페이스 (완료)<br/>generate, stream"]
@@ -84,6 +87,9 @@ classDiagram
         int input_tokens
         int output_tokens
         float elapsed_sec
+        int thinking_tokens
+        list~str~ block_types
+        str stop_reason
     }
     class Provider {
         <<abstract>>
@@ -141,6 +147,47 @@ classDiagram
     Provider ..> LLMResponse : 돌려준다
     AnthropicProvider ..> Settings : 키를 읽는다
 ```
+
+## 답을 내보내기 전의 검사
+
+작은 모델이 가끔 캐릭터로 말한 뒤에 답을 검토하는 글("Wait—I should not invent facts...")을 본문에 이어 쓴다.
+울타리 질문에서 63번 중 3번이었다(experiments.md 12/4). 그래서 엔진이 답을 내보내기 전에 검사한다.
+
+- 코드 검사(`check_no_latin`): 답에 로마자가 있으면 걸린다. "AI" 한 낱말은 허용한다. 점순이의 규칙이라 엔진을 만드는 쪽(API, CLI)이 넣어 준다.
+- LLM 검사(`check_with_llm`): 작은 모델에게 "인물 밖의 글이 섞였는지"만 묻는다. 엔진의 `guard_model`을 줘야 켜진다. 판정을 읽지 못하면 걸린 것으로 친다.
+- 걸리면 답 전체를 버리고 같은 프롬프트로 한 번 다시 받는다. 두 번 다 걸리면 미리 써 둔 말(`FALLBACK_REPLY`)을 내보낸다.
+- 평가 실행기는 검사를 넣지 않는다. 모델이 낸 답 그대로를 채점한다.
+- 이 검사가 보장하는 것은 "규칙에 걸리는 답은 나가지 않는다"까지다.
+
+스트리밍에서는 답을 다 모으지 않고, 검사를 통과한 데까지만 흘려보낸다. 걸리면 `retract`를 보낸다.
+
+```mermaid
+sequenceDiagram
+    participant APP as 화면
+    participant API as /chat/stream
+    participant ENGINE as 대화 엔진
+    participant LLM as 모델
+    APP->>API: 말
+    API-->>APP: start
+    ENGINE->>LLM: 답 요청
+    LLM-->>ENGINE: 글자 조각
+    ENGINE-->>APP: text (낱말이 끝난 데까지, 검사 통과분만)
+    LLM-->>ENGINE: 로마자가 든 조각
+    Note over ENGINE: 걸림. 연결을 끊고 답을 버린다
+    ENGINE-->>APP: retract
+    Note over APP: 말풍선을 지우고 "..." 표시
+    ENGINE->>LLM: 같은 프롬프트로 다시 요청
+    LLM-->>ENGINE: 글자 조각
+    ENGINE-->>APP: text ...
+    ENGINE-->>APP: done
+```
+
+| 이벤트 | 내용 | 화면에서 할 일 |
+|---|---|---|
+| `start` | `conversation_id` | 대화 번호를 기억한다 |
+| `text` | `text` | 말풍선에 이어 붙인다 |
+| `retract` | 없음 | 이번 답으로 받은 글자를 지우고 "입력 중"으로 바꾼다. 한 답에 많아야 두 번 온다 |
+| `done` | 토큰 수, 시간 | 답이 끝났다. 버린 답의 토큰은 들어 있지 않다 |
 
 ## 모델 역할
 
