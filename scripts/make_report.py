@@ -7,7 +7,7 @@ import sys
 
 from charbot.eval.judge import JudgementStore
 from charbot.eval.report import (
-    FLAGS, join_scores, load_key, read_human_sheet,
+    FLAGS, join_scores, load_key, read_excluded, read_human_sheet,
     summarize_agreement, summarize_cost, summarize_flag_agreement, summarize_quality,
 )
 from charbot.eval.runner import AnswerStore
@@ -20,8 +20,9 @@ SIZE_NAMES = {"large": "큰 모델", "small": "작은 모델"}
 
 def main() -> None:
     work = WORKS[sys.argv[1] if len(sys.argv) > 1 else "jeomsun"]
+    excluded = read_excluded(work.result_path("scoring_excluded.json"))
     rows = join_scores(
-        read_human_sheet(work.result_path("scoring_sheet_human.csv")),
+        read_human_sheet(work.result_path("scoring_sheet_human.csv"), excluded),
         load_key(work.result_path("scoring_key.json")),
         AnswerStore(work.result_path("answers.json")).answers,
         JudgementStore(work.result_path("judge.json")).items,
@@ -32,10 +33,12 @@ def main() -> None:
     print("| (사람 / judge) | " + " | ".join(f"{SIZE_NAMES[s]} (답 {summary[s].count}개)" for s in sizes) + " |")
     print("|---|" + "---|" * len(sizes))
     print("| 말투 평균 | " + " | ".join(f"{summary[s].tone_human:.2f} / {summary[s].tone_judge:.2f} (답 {summary[s].tone_count}개)" for s in sizes) + " |")
-    print("| 사실 평균 | " + " | ".join(f"{summary[s].facts_human:.2f} / {summary[s].facts_judge:.2f}" for s in sizes) + " |")
+    print("| 사실 평균 | " + " | ".join(f"{summary[s].facts_human:.2f} / {summary[s].facts_judge:.2f} (답 {summary[s].facts_count}개)" for s in sizes) + " |")
     for flag in FLAGS:
         print(f"| {FLAG_NAMES[flag]} | " + " | ".join(f"{summary[s].flags_human[flag]} / {summary[s].flags_judge[flag]}" for s in sizes) + " |")
 
+    if excluded:
+        print(f"\n사람 채점에서 뺀 칸({work.result_path('scoring_excluded.json').name}): " + ", ".join(f"{row} {'·'.join(fields)}" for row, fields in excluded.items()))
     print("\n사람과 judge의 일치도 (전체 답)")
     print("| 항목 | 같이 채점한 답 | 점수 같음 | 1점 이내 | judge - 사람 | 2점 이상 갈린 행 |")
     print("|---|---|---|---|---|---|")

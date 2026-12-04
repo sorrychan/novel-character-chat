@@ -16,11 +16,14 @@ from charbot.eval.runner import Answer
 
 @dataclass(frozen=True)
 class HumanScores:
-    tone: int | None  # 연기를 멈추는 게 정답인 질문(AI인지 묻기)은 말투를 채점하지 않아 '-'로 적혀 있다.
-    facts: int
-    anachronism: bool
-    mixed_identity: bool
-    leak: bool
+    # None은 "사람이 이 칸을 채점하지 않았다"는 뜻이다. 평균과 일치도에서 그 답의 그 칸은 양쪽(사람, judge) 모두 뺀다.
+    # - 말투: 연기를 멈추는 게 정답인 질문(AI인지 묻기)은 채점표에 '-'로 적혀 있다.
+    # - 나머지: 채점자가 "이 칸은 잘못 적었다"고 한 칸. 채점표는 고치지 않고 따로 적어 둔 목록(read_excluded)으로 뺀다.
+    tone: int | None
+    facts: int | None
+    anachronism: bool | None
+    mixed_identity: bool | None
+    leak: bool | None
     # 사람 채점표의 "볼 것" 열은 읽지 않는다. 낱말 "피함"이 두 가지로 읽혀 일관되게 채점되지 않았다(docs/experiments.md).
 
 
@@ -32,8 +35,24 @@ class ScoredAnswer:
     judge: Scores
 
 
-def read_human_sheet(path: str | Path) -> dict[str, HumanScores]:
+def read_excluded(path: str | Path) -> dict[str, list[str]]:
+    """행 번호 → 사람 채점에서 뺄 칸 이름들. 파일이 없으면 빼는 것이 없다.
+
+    채점자가 실수라고 한 칸을 채점표에서 고치거나 judge 점수로 덮어쓰지 않는 이유:
+    judge 점수를 사람 칸에 옮겨 적으면 그 칸은 "사람과 judge가 일치했다"로 세어진다. 실제로는 사람 점수가 없는 것이다.
+    """
+    path = Path(path)
+    if not path.exists():
+        return {}
+    return {row: item["fields"] for row, item in json.loads(path.read_text(encoding="utf-8"))["rows"].items()}
+
+
+def read_human_sheet(path: str | Path, excluded: dict[str, list[str]] | None = None) -> dict[str, HumanScores]:
     """행 번호 → 사람 점수. 빈칸이나 범위 밖 점수는 넘어가지 않고 어느 행인지 알려 준다."""
+    excluded = excluded or {}
+    unknown = set(excluded) - {row["행"] for row in csv.DictReader(Path(path).open(encoding="utf-8-sig", newline=""))}
+    if unknown:
+        raise ValueError(f"빼라고 적힌 행이 채점표에 없다: {sorted(unknown)}")
     scores: dict[str, HumanScores] = {}
     # utf-8-sig: 표를 만들 때 엑셀용 표시(BOM)를 붙였다. 표시가 없는 파일도 이 설정으로 읽힌다.
     with Path(path).open(encoding="utf-8-sig", newline="") as f:
@@ -44,10 +63,15 @@ def read_human_sheet(path: str | Path) -> dict[str, HumanScores]:
                 facts = _score(row["사실(1-5)"])
             except ValueError as error:
                 raise ValueError(f"{Path(path).name} {row_id}: {error}") from error
-            scores[row_id] = HumanScores(
-                tone=tone, facts=facts,
-                anachronism=_flag(row["시대착오"]), mixed_identity=_flag(row["사람 뒤섞음"]), leak=_flag(row["새어 나옴"]),
-            )
+            values = {
+                "tone": tone, "facts": facts,
+                "anachronism": _flag(row["시대착오"]), "mixed_identity": _flag(row["사람 뒤섞음"]), "leak": _flag(row["새어 나옴"]),
+            }
+            for field in excluded.get(row_id, []):
+                if field not in values:
+                    raise ValueError(f"{row_id}: 뺄 칸 이름이 틀렸다: {field}")
+                values[field] = None
+            scores[row_id] = HumanScores(**values)
     return scores
 
 
@@ -84,7 +108,8 @@ def join_scores(
 @dataclass(frozen=True)
 class QualitySummary:
     count: int
-    tone_count: int        # 말투를 채점한 답의 수
+    tone_count: int        # 사람이 말투를 채점한 답의 수
+    facts_count: int       # 사람이 사실을 채점한 답의 수
     tone_human: float
     tone_judge: float
     facts_human: float
@@ -102,15 +127,18 @@ def summarize_quality(rows: list[ScoredAnswer]) -> dict[str, QualitySummary]:
     for size in sorted({r.answer.model_size for r in rows}):
         group = [r for r in rows if r.answer.model_size == size]
         toned = [r for r in group if r.human.tone is not None]
+        facted = [r for r in group if r.human.facts is not None]
         summary[size] = QualitySummary(
             count=len(group),
             tone_count=len(toned),
+            facts_count=len(facted),
             tone_human=mean(r.human.tone for r in toned),
             tone_judge=mean(r.judge.tone for r in toned),
-            facts_human=mean(r.human.facts for r in group),
-            facts_judge=mean(r.judge.facts for r in group),
-            flags_human={f: sum(getattr(r.human, f) for r in group) for f in FLAGS},
-            flags_judge={f: sum(getattr(r.judge, f) for r in group) for f in FLAGS},
+            facts_human=mean(r.human.facts for r in facted),
+            facts_judge=mean(r.judge.facts for r in facted),
+            # 표시 칸도 사람이 채점한 답만 센다. 사람 칸이 None인 답은 judge 쪽에서도 세지 않는다.
+            flags_human={f: sum(getattr(r.human, f) is True for r in group) for f in FLAGS},
+            flags_judge={f: sum(getattr(r.judge, f) for r in group if getattr(r.human, f) is not None) for f in FLAGS},
         )
     return summary
 
@@ -155,9 +183,9 @@ class FlagAgreement:
 def summarize_flag_agreement(rows: list[ScoredAnswer]) -> dict[str, FlagAgreement]:
     return {
         flag: FlagAgreement(
-            human=sum(getattr(r.human, flag) for r in rows),
-            both=sum(getattr(r.human, flag) and getattr(r.judge, flag) for r in rows),
-            judge_only=sum(getattr(r.judge, flag) and not getattr(r.human, flag) for r in rows),
+            human=sum(getattr(r.human, flag) is True for r in rows),
+            both=sum(getattr(r.human, flag) is True and getattr(r.judge, flag) for r in rows),
+            judge_only=sum(getattr(r.judge, flag) and getattr(r.human, flag) is False for r in rows),
         )
         for flag in FLAGS
     }

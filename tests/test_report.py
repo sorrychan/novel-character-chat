@@ -117,3 +117,41 @@ def test_cost_uses_the_given_price_and_sums_per_model() -> None:
 
     assert (cost["small"].count, cost["small"].input_tokens, cost["small"].output_tokens, cost["small"].cost_usd) == (2, 200, 20, 220)
     assert cost["large"].elapsed_mean == 1.0
+
+
+def test_excluded_cells_drop_out_of_the_human_side_without_touching_the_sheet(tmp_path) -> None:
+    from charbot.eval.report import read_excluded, summarize_agreement, summarize_flag_agreement
+
+    sheet = tmp_path / "sheet.csv"
+    sheet.write_text(HEADER + "r01,5,3,어김,,1,,\nr02,4,5,지킴,,,1,\n", encoding="utf-8-sig")
+    before = sheet.read_bytes()
+    excluded_file = tmp_path / "excluded.json"
+    excluded_file.write_text('{"note": "", "rows": {"r01": {"fields": ["facts", "mixed_identity"], "reason": "풀이가 틀렸다"}}}', encoding="utf-8")
+
+    human = read_human_sheet(sheet, read_excluded(excluded_file))
+    rows = join_scores(
+        human, {"r01": key("q1", "small"), "r02": key("q2", "small")}, [answer("q1", "small"), answer("q2", "small")],
+        [judgement("q1", "small", 5, 5, mixed=True), judgement("q2", "small", 4, 4)],
+    )
+    s = summarize_quality(rows)["small"]
+
+    assert sheet.read_bytes() == before
+    assert human["r01"].facts is None and human["r01"].mixed_identity is None and human["r01"].tone == 5
+    assert (s.facts_count, s.facts_human, s.facts_judge) == (1, 5, 4)  # r01의 judge 사실 5점도 같이 빠진다
+    assert (s.flags_human["mixed_identity"], s.flags_judge["mixed_identity"]) == (0, 0)
+    assert summarize_agreement(rows)["facts"].count == 1
+    assert summarize_flag_agreement(rows)["mixed_identity"].judge_only == 0  # 사람 칸이 없는 답은 "judge만 표시"로 세지 않는다
+
+
+def test_missing_excluded_file_means_nothing_is_dropped(tmp_path) -> None:
+    from charbot.eval.report import read_excluded
+
+    assert read_excluded(tmp_path / "none.json") == {}
+
+
+def test_excluding_a_row_that_is_not_in_the_sheet_is_an_error(tmp_path) -> None:
+    sheet = tmp_path / "sheet.csv"
+    sheet.write_text(HEADER + "r01,5,5,지킴,,,,\n", encoding="utf-8-sig")
+
+    with pytest.raises(ValueError, match="r99"):
+        read_human_sheet(sheet, {"r99": ["facts"]})
