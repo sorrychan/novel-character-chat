@@ -37,7 +37,7 @@ flowchart TD
         SUMMARY["대화 요약<br/>밀려난 대화를 모아<br/>이전 요약에 합침"] --> ENGINE
     end
 
-    subgraph 평가["평가 (점순이: 채점까지, 홈즈: 예정)"]
+    subgraph 평가["평가 (점순이: 사람 채점과 judge, 홈즈: judge만 참고용)"]
         Q["질문 20개"] --> RUN["답변 생성<br/>SMALL / LARGE"]
         ENGINE --> RUN
         RUN --> HUMAN["사람 채점<br/>(모델·구성 가림)"]
@@ -49,7 +49,7 @@ flowchart TD
     API["FastAPI<br/>POST /chat, /chat/stream(SSE)"] --> ENGINE
     GUARD -- "통과한 답만" --> API
     ENGINE --> DB[("SQLite<br/>대화 기록")]
-    APP["Flutter 채팅 화면 (예정, 12/5)"] --> API
+    APP["채팅 화면<br/>서버의 / (chat.html)"] --> API
     PROVIDER["providers/<br/>Provider 인터페이스 (완료)<br/>generate, stream"]
     EXT -.-> PROVIDER
     ENGINE -.-> PROVIDER
