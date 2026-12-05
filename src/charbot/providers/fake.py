@@ -1,7 +1,7 @@
 """테스트용 가짜 Provider. 네트워크를 쓰지 않고, 미리 정해 둔 답을 순서대로 돌려준다."""
 from collections.abc import Iterator
 
-from charbot.providers.base import LLMResponse, Message, Provider
+from charbot.providers.base import Effort, LLMResponse, Message, Provider
 
 
 class FakeProvider(Provider):
@@ -17,9 +17,10 @@ class FakeProvider(Provider):
         system: str,
         messages: list[Message],
         max_tokens: int,
+        effort: Effort | None = None,
     ) -> LLMResponse:
         self.calls.append(
-            {"model": model, "system": system, "messages": messages, "max_tokens": max_tokens}
+            {"model": model, "system": system, "messages": messages, "max_tokens": max_tokens, "effort": effort}
         )
         if not self._replies:
             # 준비한 답보다 호출이 많으면 조용히 빈 답을 주지 않고 멈춘다.
@@ -42,9 +43,10 @@ class FakeProvider(Provider):
         system: str,
         messages: list[Message],
         max_tokens: int,
+        effort: Effort | None = None,
     ) -> Iterator[str | LLMResponse]:
         # 답을 두 글자씩 끊어서 내놓는다. 조각을 이어 붙이면 원래 답이 되는지 테스트할 수 있다.
-        response = self.generate(model=model, system=system, messages=messages, max_tokens=max_tokens)
+        response = self.generate(model=model, system=system, messages=messages, max_tokens=max_tokens, effort=effort)
         for start in range(0, len(response.text), 2):
             yield response.text[start : start + 2]
         yield response

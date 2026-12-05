@@ -35,3 +35,11 @@ def test_response_without_token_details_counts_zero_thinking() -> None:
     response = convert(message)
 
     assert (response.thinking_tokens, response.block_types) == (0, ["text"])
+
+
+def test_effort_is_left_out_of_the_request_unless_given() -> None:
+    from charbot.providers.anthropic_provider import _effort_option
+
+    # 주지 않았을 때 요청이 지금까지와 한 글자도 달라지지 않아야 앞서 받은 답과 나란히 놓을 수 있다.
+    assert _effort_option(None) == {}
+    assert _effort_option("high") == {"output_config": {"effort": "high"}}

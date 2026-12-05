@@ -10,9 +10,18 @@ from collections.abc import Iterator
 import anthropic
 
 from charbot.config import get_settings
-from charbot.providers.base import LLMResponse, Message, Provider
+from charbot.providers.base import Effort, LLMResponse, Message, Provider
 
 logger = logging.getLogger(__name__)
+
+
+def _effort_option(effort: Effort | None) -> dict:
+    """effort를 SDK 인자 모양으로 바꾼다. None이면 아무것도 넣지 않는다.
+
+    None일 때 output_config 자체를 빼는 이유: 지금까지의 답은 이 인자 없이 받았다.
+    빈 값이라도 넣으면 그때와 요청이 달라져서 앞뒤 결과를 나란히 놓을 수 없게 된다.
+    """
+    return {} if effort is None else {"output_config": {"effort": effort}}
 
 
 class AnthropicProvider(Provider):
@@ -34,6 +43,7 @@ class AnthropicProvider(Provider):
         system: str,
         messages: list[Message],
         max_tokens: int,
+        effort: Effort | None = None,
     ) -> LLMResponse:
         started = time.perf_counter()
         message = self._client.messages.create(
@@ -41,6 +51,7 @@ class AnthropicProvider(Provider):
             max_tokens=max_tokens,
             system=system,
             messages=[m.model_dump() for m in messages],
+            **_effort_option(effort),
         )
         return self._to_response(message, time.perf_counter() - started, max_tokens)
 
@@ -51,6 +62,7 @@ class AnthropicProvider(Provider):
         system: str,
         messages: list[Message],
         max_tokens: int,
+        effort: Effort | None = None,
     ) -> Iterator[str | LLMResponse]:
         started = time.perf_counter()
         with self._client.messages.stream(
@@ -58,6 +70,7 @@ class AnthropicProvider(Provider):
             max_tokens=max_tokens,
             system=system,
             messages=[m.model_dump() for m in messages],
+            **_effort_option(effort),
         ) as stream:
             # text_stream은 답의 글자 조각만 준다. 모델이 생각한 내용(thinking)은 여기로 오지 않는다.
             yield from stream.text_stream

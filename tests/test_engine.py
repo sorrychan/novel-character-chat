@@ -257,3 +257,35 @@ def test_stream_with_llm_check_retracts_after_the_full_reply_was_shown() -> None
     cut = next(i for i, p in enumerate(pieces) if isinstance(p, Retract))
     assert "".join(p for p in pieces[:cut] if isinstance(p, str)) == korean_leak  # LLM 검사는 답이 끝나야 해서 다 보인 뒤에 지워진다
     assert pieces[-1].text == CLEAN
+
+
+def test_effort_goes_to_the_reply_call_but_not_to_the_summary_call() -> None:
+    provider = FakeProvider(["답1", "답2", "답3", "요약", "답4"])
+    engine = ChatEngine(
+        provider, "chat-model", persona="p", effort="high",
+        max_recent_turns=2, summary_model="summary-model", character_name="점순이", summary_batch=1,
+    )
+
+    for i in range(1, 5):
+        engine.reply(f"말{i}")
+
+    # 답을 만드는 호출만 바꾼다. 요약까지 바뀌면 무엇 때문에 답이 달라졌는지 가릴 수 없다.
+    assert [call["effort"] for call in provider.calls] == ["high", "high", "high", None, "high"]
+
+
+def test_without_effort_the_request_is_left_to_the_model() -> None:
+    provider = FakeProvider(["답", "답"])
+    engine = ChatEngine(provider, "fake", persona="p")
+
+    engine.reply("말")
+    list(engine.reply_stream("말"))
+
+    assert [call["effort"] for call in provider.calls] == [None, None]
+
+
+def test_streamed_reply_carries_the_effort_too() -> None:
+    provider = FakeProvider(["답"])
+
+    list(ChatEngine(provider, "fake", persona="p", effort="low").reply_stream("말"))
+
+    assert provider.calls[0]["effort"] == "low"

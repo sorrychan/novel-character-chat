@@ -10,6 +10,11 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+# 모델이 답하기 전에 얼마나 공들여 생각할지. Anthropic API의 output_config.effort 값 그대로다(SDK 2.16.0에서 확인, 12/4).
+# 주지 않으면(None) 요청에 넣지 않고, 생각할지 말지를 모델이 요청마다 정한다. 지금까지의 평가 답은 모두 그 조건에서 받았다.
+# 인자로 연 이유: 작은 모델이 생각을 안 한 답에서만 사람을 뒤섞었다(docs/experiments.md 12/4 밤). 생각을 더 하게 하면 줄어드는지 재려고.
+Effort = Literal["low", "medium", "high", "xhigh", "max"]
+
 
 class Message(BaseModel):
     """대화 한 턴. system 프롬프트는 대화의 일부가 아니라 설정이라서 여기에 넣지 않고 따로 넘긴다."""
@@ -52,8 +57,9 @@ class Provider(ABC):
         system: str,
         messages: list[Message],
         max_tokens: int,
+        effort: Effort | None = None,
     ) -> LLMResponse:
-        """응답 전체를 한 번에 받는다."""
+        """응답 전체를 한 번에 받는다. effort를 주지 않으면 모델의 기본 동작 그대로다."""
 
     @abstractmethod
     def stream(
@@ -63,6 +69,7 @@ class Provider(ABC):
         system: str,
         messages: list[Message],
         max_tokens: int,
+        effort: Effort | None = None,
     ) -> Iterator[str | LLMResponse]:
         """글자 조각을 차례로 내놓고, 맨 마지막에 LLMResponse 하나를 내놓는다.
 

@@ -10,6 +10,7 @@ from typing import Protocol
 from charbot.chat import prompts
 from charbot.chat.guard import check_with_llm
 from charbot.providers import LLMResponse, Message, Provider
+from charbot.providers.base import Effort
 from charbot.retrieval.retriever import Passage
 
 
@@ -59,6 +60,7 @@ class ChatEngine:
         reply_check: ReplyCheck | None = None,
         guard_model: str | None = None,
         fallback_reply: str = prompts.FALLBACK_REPLY,
+        effort: Effort | None = None,
     ) -> None:
         self._provider = provider
         self._model = model
@@ -71,6 +73,8 @@ class ChatEngine:
         self._max_recent_turns = max_recent_turns
         # 모델이 생각하는 데 쓰는 토큰도 여기에 포함된다. 너무 작으면 답이 비어서 온다.
         self._max_tokens = max_tokens
+        # 답을 만드는 호출에만 쓴다. 요약과 LLM 검사에는 넘기지 않는다(한 번에 한 가지만 바꿔서 재려고). None이면 모델에 맡긴다.
+        self._effort = effort
         self.history: list[Message] = []  # 전체 대화. 모델에는 이 중 최근 것만 보낸다.
 
         # 답을 내보내기 전의 검사. 작은 모델이 가끔 답을 검토하는 글을 본문에 이어 쓰기 때문에 둔다(docs/experiments.md 12/4).
@@ -156,7 +160,9 @@ class ChatEngine:
         system, messages = self.system_prompt(user_text), self.recent_messages(user_text)
         self.last_guard_reasons = []
         for _ in range(2):
-            response = self._provider.generate(model=self._model, system=system, messages=messages, max_tokens=self._max_tokens)
+            response = self._provider.generate(
+                model=self._model, system=system, messages=messages, max_tokens=self._max_tokens, effort=self._effort
+            )
             reason = self._find_problem(response.text)
             if reason is None:
                 self._record(user_text, response)
@@ -200,7 +206,9 @@ class ChatEngine:
         self.last_guard_reasons = []
         for _ in range(2):
             text, sent, reason, final = "", 0, None, None
-            stream = self._provider.stream(model=self._model, system=system, messages=messages, max_tokens=self._max_tokens)
+            stream = self._provider.stream(
+                model=self._model, system=system, messages=messages, max_tokens=self._max_tokens, effort=self._effort
+            )
             try:
                 for piece in stream:
                     if isinstance(piece, LLMResponse):
