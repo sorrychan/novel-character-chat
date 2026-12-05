@@ -61,6 +61,28 @@ def check_only_hangul(reply: str) -> str | None:
     return f"한글이 아닌 낱말 {len(words)}개: {' '.join(words[:6])}{' ...' if len(words) > 6 else ''}"
 
 
+# 점순이가 제 집을 가리켜 쓸 리 없는 이름. 원작의 화자가 점순이네 집을 부르는 말이다.
+# 기록의 인칭을 옮긴 뒤에도(prompts.VIEW_SHIFTS) 작은 모델이 "마름이지. 점순네 땅 부치는 사람들 관리하는 거"처럼
+# 이 이름을 남의 집 이름으로 썼다(12/5: 같은 질문 30번 중 15번). 안내 문장으로는 줄지 않아서 코드로 막는다.
+# 치르는 값: 상대가 "점순네가 어디야?"라고 물어 "점순네? 우리 집이지"라고 맞게 답한 것도 걸린다.
+JEOMSUN_OTHERS_NAME_FOR_HOME = ("점순네", "점순이네")
+
+
+def check_jeomsun(reply: str) -> str | None:
+    """점순이의 답에 하는 코드 검사 전부. 한글이 아닌 글자, 그리고 제 집을 남의 집처럼 부르는 이름.
+
+    낱말로 잡는 검사라 "마름네 땅 부치는 집"처럼 그 이름 없이 소작 집 사람으로 답한 것은 못 잡는다.
+    그쪽은 기록의 인칭을 옮겨서 줄였다(같은 질문 30번 중 15번 → 0번).
+    """
+    problem = check_only_hangul(reply)
+    if problem is not None:
+        return problem
+    for word in JEOMSUN_OTHERS_NAME_FOR_HOME:
+        if word in reply:
+            return f"제 집을 남의 집처럼 부름: {word}"
+    return None
+
+
 class OutsideTextVerdict(BaseModel):
     has_outside_text: bool
     part: str  # 인물 밖의 글이라고 본 부분의 앞머리. 잘못 잡았을 때 무엇을 보고 잡았는지 알려고 받는다.

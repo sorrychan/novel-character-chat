@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from charbot.chat.engine import ChatEngine, PassageSearch, Retract
-from charbot.chat.guard import check_only_hangul
+from charbot.chat.guard import check_jeomsun
 from charbot.providers import LLMResponse, Provider
 from charbot.storage.chat_store import ChatStore, Conversation
 
@@ -45,6 +45,7 @@ def _real_dependencies() -> dict:
     이 안에서 import하는 이유: 키(.env)와 임베딩 모델이 없어도 이 모듈을 import할 수 있어야
     가짜 부품을 넣은 테스트가 돈다.
     """
+    from charbot.chat import prompts
     from charbot.chat.persona import build_persona
     from charbot.config import get_settings
     from charbot.extraction.chunking import RETRIEVAL_KO
@@ -63,7 +64,12 @@ def _real_dependencies() -> dict:
     return {
         "provider": AnthropicProvider(),
         "store": ChatStore(ROOT / "data/processed/charbot.sqlite"),
-        "persona": build_persona(work["title"], ExtractionResult.model_validate(work), NAME, LISTENER),
+        # 기록을 인물의 눈으로 옮긴 페르소나를 쓴다(12/5). 평가 실행기(eval/works.py)는 옮기지 않은 페르소나 그대로다.
+        # 이미 채점한 답과 같은 조건으로 남겨 두려는 것이라, 화면의 점순이와 평가표의 점순이는 이만큼 다르다.
+        "persona": build_persona(
+            work["title"], ExtractionResult.model_validate(work), NAME, LISTENER,
+            view=prompts.VIEW_SHIFTS[(SOURCE, NAME)],
+        ),
         "models": {"small": settings.model_small, "large": settings.model_large},
         "make_retriever": make_retriever,
     }
@@ -100,8 +106,8 @@ def create_app(dependencies: Callable[[], dict] = _real_dependencies) -> FastAPI
                 get("models")[conversation.model],
                 get("persona"),
                 retriever=retriever() if conversation.rag else None,
-                # 이 서버는 점순이만 상대한다. 점순이는 서양 글자를 모르므로 로마자가 든 답은 내보내지 않는다.
-                reply_check=check_only_hangul,
+                # 이 서버는 점순이만 상대한다. 서양 글자가 든 답과, 제 집을 "점순네"라고 남의 집처럼 부른 답은 내보내지 않는다.
+                reply_check=check_jeomsun,
             )
             # 서버를 껐다 켠 뒤에도 대화를 이어 가도록 저장된 기록을 엔진에 되돌려 넣는다.
             engine.history = store.messages(conversation.id)

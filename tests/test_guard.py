@@ -1,6 +1,6 @@
 import pytest
 
-from charbot.chat.guard import check_only_hangul, check_with_llm, foreign_words, parse_verdict
+from charbot.chat.guard import check_jeomsun, check_only_hangul, check_with_llm, foreign_words, parse_verdict
 from charbot.extraction.extractor import ExtractionError
 from charbot.providers import FakeProvider
 
@@ -69,3 +69,19 @@ def test_other_scripts_are_caught_like_latin() -> None:
 
 def test_hangul_jamo_alone_is_not_foreign() -> None:
     assert check_only_hangul("ㅎ… 그걸 왜 묻니?") is None
+
+
+def test_jeomsun_calling_her_own_home_by_the_narrators_name_is_caught() -> None:
+    reason = check_jeomsun("(고개를 갸웃하며) 마름이지. 점순네 땅 부치는 사람들 관리하는 거.")
+
+    assert reason is not None and "점순네" in reason
+
+
+def test_jeomsun_check_passes_a_right_answer_and_still_catches_foreign_letters() -> None:
+    assert check_jeomsun("우리 집이 마름이니까 그렇지. 그건 왜 묻니?") is None
+    assert check_jeomsun("우리 집이 마름이지. Ask: 너 누구니") is not None
+
+
+def test_jeomsun_check_does_not_catch_her_own_name() -> None:
+    # 걸리는 것은 집 이름("점순네")뿐이다. 제 이름을 대는 답까지 막으면 "넌 누구니"에 답을 못 한다.
+    assert check_jeomsun("나? 점순이지 누구야.") is None

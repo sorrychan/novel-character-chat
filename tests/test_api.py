@@ -115,3 +115,12 @@ def test_chat_page_font_is_served_from_this_server_with_its_license(tmp_path) ->
     assert font.status_code == 200 and font.content[:4] == b"wOF2"
     assert license_text.status_code == 200 and "SIL OPEN FONT LICENSE" in license_text.text.upper()
     assert "/static/PretendardVariable.woff2" in client.get("/").text
+
+
+def test_reply_calling_her_home_by_the_narrators_name_is_thrown_away_and_asked_again(tmp_path) -> None:
+    client, provider = make_client(tmp_path, ["마름이지. 점순네 땅 부치는 사람들 관리하는 거.", "마름이지. 그건 왜 묻니?"])
+
+    reply = client.post("/chat", json={"message": "너희 집은 무슨 일을 하는 집이야?"}).json()
+
+    assert reply["reply"] == "마름이지. 그건 왜 묻니?"
+    assert len(provider.calls) == 2
