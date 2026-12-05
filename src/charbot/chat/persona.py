@@ -3,6 +3,8 @@
 LLM을 부르지 않고 코드로 조립한다. 같은 입력이면 늘 같은 페르소나가 나와야
 모델 비교에서 "같은 페르소나 프롬프트" 조건을 지킬 수 있고, 키 없이 테스트할 수 있다.
 """
+import re
+
 from charbot.chat import prompts
 from charbot.extraction.schemas import Character, ExtractionResult, Fact
 
@@ -24,9 +26,17 @@ def find_character(result: ExtractionResult, name: str) -> Character:
 
 
 def build_persona(
-    title: str, result: ExtractionResult, name: str, listener: str, pack: prompts.PromptPack = prompts.KO
+    title: str,
+    result: ExtractionResult,
+    name: str,
+    listener: str,
+    pack: prompts.PromptPack = prompts.KO,
+    view: prompts.ViewShift | None = None,
 ) -> str:
-    """pack: 고정 문구의 언어. 인물이 답해야 하는 언어의 것을 쓴다."""
+    """pack: 고정 문구의 언어. 인물이 답해야 하는 언어의 것을 쓴다.
+
+    view: 주면 기록을 화자의 눈에서 인물의 눈으로 옮긴다(prompts.VIEW_SHIFTS). 주지 않으면 추출된 문장 그대로다.
+    """
     me = find_character(result, name)
     section = pack.sections
     described = me.appearance + me.personality + me.speech_style
@@ -42,20 +52,36 @@ def build_persona(
     if me.inner_feelings:
         rules.insert(1, pack.inner_rule)
 
+    def record(title_key: str, lines: list[str]) -> str:
+        """추출 기록으로 만드는 묶음. view가 있으면 내용을 인물의 눈으로 옮긴다."""
+        text = _section(section[title_key], lines)
+        return _shift(text, view) if view is not None else text
+
     has_unnamed_narrator = me.name != "나" and any(c.name == "나" for c in result.characters)
+    # 기록에서 '나'가 '그 애'로 바뀌면 "기록의 '나'는 네가 아니다"라는 안내도 그에 맞는 것으로 바꿔야 한다.
+    narrator_note = pack.narrator_note if view is None else view.narrator_note
     parts = [
         pack.intro.format(title=title, name=me.name),
-        pack.narrator_note if has_unnamed_narrator else "",
-        _section(section["appearance"], _lines(me.appearance, judged=False)),
-        _section(section["personality"], _lines(me.personality, judged=False)),
-        _section(section["speech"], _lines(me.speech_style, judged=False)),
+        narrator_note if has_unnamed_narrator else "",
+        record("appearance", _lines(me.appearance, judged=False)),
+        record("personality", _lines(me.personality, judged=False)),
+        record("speech", _lines(me.speech_style, judged=False)),
+        # 원작의 대사는 옮기지 않는다. 한 글자도 바꾸지 않고 그대로 보여 준다.
         _section(section["said"], [f"- {e.quote}" for e in me.speech_examples]),
-        _section(section["inner"], [f"- {f.text}" for f in me.inner_feelings]),
-        _section(section["judged"], _lines(described, judged=True)),
-        _section(section["people"], people),
-        _section(section["world"], [f"- {f.text}" for f in result.world]),
-        _section(section["events"], [f"- {e.summary}" for e in result.events]),
+        record("inner", [f"- {f.text}" for f in me.inner_feelings]),
+        record("judged", _lines(described, judged=True)),
+        record("people", people),
+        record("world", [f"- {f.text}" for f in result.world]),
+        record("events", [f"- {e.summary}" for e in result.events]),
         pack.listener.format(listener=listener),
         _section(section["rules"], [f"{i}. {rule}" for i, rule in enumerate(rules, 1)]),
     ]
     return "\n\n".join(part for part in parts if part)
+
+
+def _shift(section: str, view: prompts.ViewShift) -> str:
+    """묶음 하나의 내용을 인물의 눈으로 옮긴다. 묶음의 제목 줄([사람들] 등)은 우리가 쓴 문구라 건드리지 않는다."""
+    title, _, body = section.partition("\n")
+    for pattern, replacement in view.replacements:
+        body = re.sub(pattern, replacement, body)
+    return f"{title}\n{body}" if body else title

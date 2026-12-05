@@ -73,3 +73,62 @@ def test_english_pack_writes_the_fixed_text_in_english() -> None:
     assert "[Character]" in text and "[Rules]" in text and "The person speaking to you now: a visitor." in text
     assert "As 나 sees you: 점순네 땅을 부친다" in text
     assert "지킬 것" not in text and "너는" not in text.split("[Character]")[0]
+
+
+# --- 기록의 시점 옮기기 (prompts.VIEW_SHIFTS) ---
+import json
+import re
+from pathlib import Path
+
+from charbot.chat import prompts
+
+JEOMSUN_VIEW = prompts.VIEW_SHIFTS[("dongbaekkot", "점순이")]
+
+
+def test_view_shift_rewrites_the_record_from_the_characters_side() -> None:
+    text = build_persona("동백꽃", RESULT, "점순이", "처음 보는 또래", view=JEOMSUN_VIEW)
+
+    # 화자 쪽에서 적은 "점순네 땅을 부친다"가 인물 쪽에서 읽히게 바뀐다.
+    assert "그 애 쪽에서 본 너: 너희 집 땅을 부친다" in text
+    assert "점순네" not in text
+
+
+def test_view_shift_leaves_our_own_wording_and_the_original_lines_alone() -> None:
+    text = build_persona("동백꽃", RESULT, "점순이", "처음 보는 또래", view=JEOMSUN_VIEW)
+
+    assert "인물 '점순이'이다" in text          # 첫 줄의 이름은 그대로
+    assert "느 집엔 이거 없지?" in text          # 원작의 대사는 그대로
+    assert JEOMSUN_VIEW.narrator_note in text    # '나'가 사라졌으니 안내도 바뀐다
+    assert prompts.NARRATOR_NOTE not in text
+
+
+def test_without_a_view_the_persona_is_unchanged() -> None:
+    assert build_persona("동백꽃", RESULT, "점순이", "처음 보는 또래", view=None) == persona()
+
+
+def test_view_shift_leaves_no_narrator_side_word_in_the_real_record() -> None:
+    """표는 지금의 추출 문장에 맞춰 손으로 썼다. 추출이 바뀌어 못 옮긴 낱말이 생기면 여기서 걸린다."""
+    root = Path(__file__).resolve().parents[1]
+    work = json.loads((root / "data/processed/characters.json").read_text(encoding="utf-8"))["dongbaekkot"]
+    text = build_persona(work["title"], ExtractionResult.model_validate(work), "점순이", "또래", view=JEOMSUN_VIEW)
+
+    # 기록 부분만 본다: 안내문 다음부터 "말 거는 사람" 앞까지, 원작 대사 묶음은 빼고.
+    record = text.split(JEOMSUN_VIEW.narrator_note)[1].split("지금 너에게 말을 거는 사람")[0]
+    said = record[record.index("[네가 실제로 한 말]") : record.index("[속마음")]
+    record = record.replace(said, "")
+
+    assert "점순" not in record
+    # 홀로 선 '나'(나는, 나를, 나의 …)가 남아 있으면 안 된다. "하나는"의 '나'처럼 낱말 끝에 붙은 것은 센다고 치지 않는다.
+    assert re.findall(r"(?<![가-힣])나(?=[는를의에와도가 :,.])", record) == []
+    assert "우리" not in record
+    # 받침이 달라져 조사가 어긋난 곳("너희 집는", "너희 집가")이 없어야 한다. 처음 표에서 "점순네는"을 빠뜨려 실제로 생겼다.
+    assert re.findall(r"너희 집[는가를]", record) == []
+
+
+def test_passage_note_goes_right_above_the_passages_and_nowhere_else() -> None:
+    header = JEOMSUN_VIEW.with_passage_note(prompts.RETRIEVED)
+
+    assert header.endswith(f"{JEOMSUN_VIEW.passage_note}\n\n{{passages}}")
+    # 덧붙인 한 문장 말고는 평가 때 쓴 머리말과 같아야 한다. 달라지면 무엇 때문에 답이 바뀌었는지 가릴 수 없다.
+    assert header.replace(f" {JEOMSUN_VIEW.passage_note}", "") == prompts.RETRIEVED
+    assert "대목 원문" in header.format(passages="대목 원문")
