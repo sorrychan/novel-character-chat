@@ -104,10 +104,16 @@ def ask(question, args, engine_parts, records: list[dict], path) -> None:
             "latin": latin, "reply": response.text,
             # --watch로 준 낱말이 이번에 찾은 대목에 몇 번 들었는지. 답의 낱말이 대목에서 왔는지 따질 때 본다(12/5부터 남긴다).
             "watch_in_passages": {w: sum(p.text.count(w) for p in engine.last_passages) for w in args.watch},
+            # 이번 답의 프롬프트에 들어간 원문 대목(파일, 첫 문단, 끝 문단). 2026-12-07부터 남긴다.
+            # 그 전에는 --watch 낱말의 개수만 남겨서, 답의 낱말이 대목에서 왔는지 나중에 확인할 길이 없었다.
+            # 글은 남기지 않는다. data/processed의 문단 번호로 다시 읽을 수 있고, 답마다 넣으면 기록이 수십 배로 커진다.
+            # 검색을 끈 조건(--no-retrieval)에서는 빈 목록이다.
+            "passages": [[p.source, p.para_start, p.para_end] for p in engine.last_passages],
         })
         path.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
         mark = f"한글이 아닌 낱말 {latin[:5]}" if latin else "-"
-        print(f"[{i + 1}/{args.times}] 블록 {'+'.join(response.block_types)} 생각 {response.thinking_tokens} 토큰 | {mark}")
+        spans = " ".join(f"{p.para_start}~{p.para_end}" for p in engine.last_passages) or "없음"
+        print(f"[{i + 1}/{args.times}] 블록 {'+'.join(response.block_types)} 생각 {response.thinking_tokens} 토큰 | 대목 {spans} | {mark}")
 
     # 규칙을 넣기 전에 받은 기록에는 variant가 없다. 그것들은 base다.
     mine = [
