@@ -63,3 +63,15 @@ def test_sheet_without_gloss_keeps_the_old_columns() -> None:
     from charbot.eval.sheet import header
 
     assert header(with_gloss=False) == HEADER and "답 풀이" not in HEADER
+
+
+def test_more_columns_go_before_the_memo_and_rows_keep_the_header_width() -> None:
+    # 1차 뒤에 더한 칸(넘김, 채운 것). 채점 화면이 "답" 뒤의 칸을 채점 칸으로 그리므로 답 뒤, 메모 앞이어야 한다.
+    from charbot.eval.sheet import MORE_COLUMNS, header
+
+    columns = header(with_gloss=False, more=True)
+    rows, _ = build_sheet(QUESTIONS, ANSWERS, {"s": ["첫 문단"]}, more=True)
+
+    assert columns[-1] == "메모" and columns[-5:-1] == MORE_COLUMNS
+    assert all(len(row) == len(columns) for row in rows)
+    assert header(with_gloss=False) == HEADER  # 달라고 하지 않으면 1차 표 그대로다

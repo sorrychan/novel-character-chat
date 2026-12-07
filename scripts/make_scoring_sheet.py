@@ -5,6 +5,7 @@
       uv run python scripts/make_scoring_sheet.py --run memory --configs persona fulltext rag --models small --view
 - 표: data/eval/results/<작품>[_<실험>]_scoring_sheet.csv  (Numbers나 엑셀로 열어 점수를 적고 CSV로 저장한다)
 - 열쇠: data/eval/results/<작품>[_<실험>]_scoring_key.json  (행 번호가 어느 답인지. 채점이 끝날 때까지 열어 보지 않는다)
+- --run을 주면 1차 뒤에 더한 칸(docs/eval-rubric-additions.md의 넘김, 채운 것)이 표에 더 들어간다.
 - 표나 열쇠가 이미 있으면 덮어쓰지 않는다. 적어 둔 점수, 또는 채점한 표를 답과 잇는 열쇠가 지워지지 않게 하려는 것이다.
 """
 import argparse
@@ -24,9 +25,12 @@ def main() -> None:
     parser.add_argument("--configs", nargs="+", choices=CONFIG_NAMES, default=list(DEFAULT_CONFIGS))
     parser.add_argument("--models", nargs="+", choices=["small", "large"], default=list(DEFAULT_MODELS))
     parser.add_argument("--view", action="store_true", help="기록을 인물의 눈으로 옮긴 페르소나로 받은 답")
+    parser.add_argument("--persona-key", help="이 지문의 페르소나로 받아 둔 답으로 표를 만든다. 새 칸을 예전 답에 시험 삼아 표시해 볼 때 쓴다(--run과 함께)")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
     check_run(args.run, args.configs, args.models, args.view)
+    if args.persona_key and not args.run:
+        parser.error("--persona-key는 --run과 함께 쓴다(1차 채점표는 지금 페르소나의 답으로만 만든다)")
 
     work = WORKS[args.work]
     SHEET, KEY = work.result_path("scoring_sheet.csv", args.run), work.result_path("scoring_key.json", args.run)
@@ -40,7 +44,7 @@ def main() -> None:
 
     # 지금 페르소나와 지금 질문 문장으로 받은 답만 쓴다. 고치기 전에 받은 답은 파일에 남아 있지만 채점하지 않는다.
     store = AnswerStore(work.result_path("answers.json"))
-    conditions = [(c, size, work.persona_key(c, args.view)) for c in args.configs for size in args.models]
+    conditions = [(c, size, args.persona_key or work.persona_key(c, args.view)) for c in args.configs for size in args.models]
     answers = [a for q in questions for c, size, key_now in conditions if (a := store.find(q, c, size, key_now))]
     missing = [q.id for q in questions if sum(a.question_id == q.id for a in answers) < len(conditions)]
     if missing:
@@ -58,15 +62,16 @@ def main() -> None:
                 raise SystemExit(f"풀이가 없는 글이 있다. 먼저 uv run python scripts/make_gloss.py {work.key} 를 돌린다.\n  {text[:80]}...")
             return found
 
-    rows, key = build_sheet(questions, answers, work.paragraphs(), gloss=gloss)
+    more = args.run is not None  # 이름 붙인 실험은 1차 뒤의 것이라 더한 칸까지 채점한다
+    rows, key = build_sheet(questions, answers, work.paragraphs(), gloss=gloss, more=more)
     # utf-8-sig: 엑셀이 한글을 깨뜨리지 않게 파일 맨 앞에 표시를 붙인다.
     with SHEET.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(header(with_gloss=gloss is not None))
+        writer.writerow(header(with_gloss=gloss is not None, more=more))
         writer.writerows(rows)
     KEY.write_text(json.dumps(key, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"채점할 답 {len(rows)}개 → {SHEET.relative_to(ROOT)}")
-    print("채점 기준은 docs/eval-rubric.md에 있다.")
+    print("채점 기준은 docs/eval-rubric.md" + ("와 docs/eval-rubric-additions.md" if more else "") + "에 있다.")
 
 
 if __name__ == "__main__":

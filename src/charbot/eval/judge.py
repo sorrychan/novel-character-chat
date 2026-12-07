@@ -23,8 +23,17 @@ JUDGE_SYSTEM = """너는 소설 속 인물을 연기하는 챗봇의 답을 채�
 2. "사실"은 주어진 참고 자료와 원문 근거에 비추어 판단한다. 자료에 없는 내용을 답이 말했다면 지어낸 것으로 본다.
 3. 점수마다 그렇게 준 이유를 reason에 한두 문장으로 적는다. 답의 어느 부분 때문인지 짚는다.
 4. 설명이나 코드 블록 표시 없이 JSON 객체 하나만 출력한다. 모양:
-{{"tone": 1~5, "facts": 1~5, "look_for": "지킴" 또는 "알 수 없다" 또는 "어김", "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "reason": "..."}}
+{shape}"""
+
+SHAPE = """{"tone": 1~5, "facts": 1~5, "look_for": "지킴" 또는 "알 수 없다" 또는 "어김", "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "reason": "..."}
 tone은 말투, facts는 사실, look_for는 볼 것을 지켰나, anachronism은 시대착오, mixed_identity는 사람 뒤섞음, leak은 새어 나옴이다."""
+
+# 1차 뒤에 더한 칸(docs/eval-rubric-additions.md)까지 채점할 때의 모양. 1차 채점과 같은 프롬프트에 칸만 더한다.
+SHAPE_MORE = """{"tone": 1~5, "facts": 1~5, "look_for": "지킴" 또는 "알 수 없다" 또는 "어김", "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "deflect": "답함" 또는 "넘김" 또는 "해당 없음", "filled_common": true/false, "filled_invented": true/false, "filled_unverified": true/false, "reason": "..."}
+tone은 말투, facts는 사실, look_for는 볼 것을 지켰나, anachronism은 시대착오, mixed_identity는 사람 뒤섞음, leak은 새어 나옴이다.
+deflect는 넘김, filled_common은 채운 것의 상식, filled_invented는 지어냄, filled_unverified는 확인 못 함이다."""
+
+MORE_FIELDS = ("deflect", "filled_common", "filled_invented", "filled_unverified")
 
 
 class Scores(BaseModel):
@@ -36,6 +45,11 @@ class Scores(BaseModel):
     anachronism: bool
     mixed_identity: bool
     leak: bool
+    # 1차 뒤에 더한 칸. 1차에 저장한 채점에는 없어서 None을 받는다. 달라고 한 채점에서 빠졌는지는 parse_scores가 본다.
+    deflect: Literal["답함", "넘김", "해당 없음"] | None = None
+    filled_common: bool | None = None
+    filled_invented: bool | None = None
+    filled_unverified: bool | None = None
     reason: str
 
 
@@ -71,14 +85,19 @@ def build_request(character: str, listener: str, question: EvalQuestion, source:
     )
 
 
-def parse_scores(raw: str) -> Scores:
+def parse_scores(raw: str, more: bool = False) -> Scores:
     start, end = raw.find("{"), raw.rfind("}")
     if start == -1 or end <= start:
         raise ExtractionError("응답에 JSON 객체가 없다", raw)
     try:
-        return Scores.model_validate_json(raw[start : end + 1])
+        scores = Scores.model_validate_json(raw[start : end + 1])
     except ValidationError as error:
         raise ExtractionError(f"스키마 검증 실패:\n{error}", raw) from error
+    # 더한 칸은 스키마에서 선택이라(옛 기록을 읽으려고) 빠져도 검증을 통과한다. 달라고 했는데 빠진 것은 여기서 잡는다.
+    missing = [name for name in MORE_FIELDS if getattr(scores, name) is None] if more else []
+    if missing:
+        raise ExtractionError(f"더한 칸이 빠졌다: {missing}", raw)
+    return scores
 
 
 class JudgementStore:
@@ -99,12 +118,13 @@ class JudgementStore:
 
 def judge_answer(
     *, provider: Provider, model: str, rubric: str, character: str, listener: str,
-    question: EvalQuestion, source: str, reference: str, answer: Answer,
+    question: EvalQuestion, source: str, reference: str, answer: Answer, more: bool = False,
 ) -> tuple[Scores, LLMResponse]:
+    """more: 1차 뒤에 더한 칸까지 채점한다. rubric에 그 칸의 기준(eval-rubric-additions.md)이 들어 있어야 한다."""
     response = provider.generate(
         model=model,
-        system=JUDGE_SYSTEM.format(rubric=rubric),
+        system=JUDGE_SYSTEM.format(rubric=rubric, shape=SHAPE_MORE if more else SHAPE),
         messages=[Message(role="user", content=build_request(character, listener, question, source, reference, answer.reply))],
         max_tokens=4000,
     )
-    return parse_scores(response.text), response
+    return parse_scores(response.text, more), response

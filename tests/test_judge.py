@@ -72,3 +72,28 @@ def test_scores_saved_with_the_old_word_can_still_be_read() -> None:
     old = json.dumps({**json.loads(GOOD), "look_for": "피함"})
 
     assert parse_scores(old).look_for == "피함"
+
+
+MORE = GOOD.replace('"reason"', '"deflect": "넘김", "filled_common": false, "filled_invented": true, "filled_unverified": false, "reason"')
+
+
+def test_more_columns_are_asked_for_and_read_only_when_wanted() -> None:
+    provider = FakeProvider([MORE, GOOD])
+
+    scores, _ = judge_answer(
+        provider=provider, model="judge", rubric="기준 문서", character="점순이", listener="또래",
+        question=QUESTION, source="(원문에 답이 없다)", reference="원문 전체", answer=ANSWER, more=True,
+    )
+    judge(provider)
+
+    assert (scores.deflect, scores.filled_invented) == ("넘김", True)
+    assert "deflect" in provider.calls[0]["system"] and "deflect" not in provider.calls[1]["system"]  # 1차 프롬프트는 그대로다
+
+
+def test_reply_missing_the_more_columns_is_rejected_when_they_were_asked_for() -> None:
+    # 더한 칸은 옛 기록을 읽으려고 스키마에서 선택으로 뒀다. 그래서 빠진 응답이 조용히 통과하지 않는지 따로 본다.
+    with pytest.raises(ExtractionError, match="더한 칸"):
+        judge_answer(
+            provider=FakeProvider([GOOD]), model="judge", rubric="기준 문서", character="점순이", listener="또래",
+            question=QUESTION, source="(원문에 답이 없다)", reference="원문 전체", answer=ANSWER, more=True,
+        )
