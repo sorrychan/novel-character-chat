@@ -124,3 +124,34 @@ def test_reply_calling_her_home_by_the_narrators_name_is_thrown_away_and_asked_a
 
     assert reply["reply"] == "마름이지. 그건 왜 묻니?"
     assert len(provider.calls) == 2
+
+
+def test_thrown_away_replies_are_kept_in_the_store_with_why_but_not_sent_to_the_screen(tmp_path) -> None:
+    # 2026-12-07: 버린 답이 엔진 메모리에만 있어서 서버를 끄면 사라졌다. 이제 대화 기록에 최종 답과 함께 남는다.
+    client, _ = make_client(tmp_path, ["마름이지. 점순네 땅 부치는 사람들 관리하는 거.", "마름이지. 그건 왜 묻니?"])
+
+    reply = client.post("/chat", json={"message": "너희 집은 무슨 일을 하는 집이야?"}).json()
+
+    kept = ChatStore(tmp_path / "test.sqlite").discarded(reply["conversation_id"])
+    assert kept == [("마름이지. 점순네 땅 부치는 사람들 관리하는 거.", "제 집을 남의 집처럼 부름: 점순네", "code")]
+    assert "점순네" not in json.dumps(reply, ensure_ascii=False)
+
+
+def test_stream_keeps_the_cut_off_part_of_a_thrown_away_reply(tmp_path) -> None:
+    client, _ = make_client(tmp_path, ["얘, 너 서울 사람이니?\n\nWait—I should not invent facts.", "얘, 너 어디서 왔니?"])
+
+    response = client.post("/chat/stream", json={"message": "나 울타리 엮는 게 처음이야."})
+    cid = json.loads(response.text.split("\n\n")[0][len("data: "):])["conversation_id"]
+
+    [(content, reason, checker)] = ChatStore(tmp_path / "test.sqlite").discarded(cid)
+    # 걸린 데서 끊었으므로 받은 데까지만 남는다. 토큰 수는 알 수 없어 0이다.
+    assert content.startswith("얘, 너 서울 사람이니?") and "Wait" in reason and checker == "code"
+
+
+def test_turn_that_passes_at_once_leaves_no_thrown_away_reply(tmp_path) -> None:
+    client, _ = make_client(tmp_path, ["왜 불러?", "점순이다."])
+
+    first = client.post("/chat", json={"message": "얘"}).json()
+    client.post("/chat", json={"message": "넌 누구니", "conversation_id": first["conversation_id"]})
+
+    assert ChatStore(tmp_path / "test.sqlite").discarded(first["conversation_id"]) == []

@@ -289,3 +289,18 @@ def test_streamed_reply_carries_the_effort_too() -> None:
     list(ChatEngine(provider, "fake", persona="p", effort="low").reply_stream("말"))
 
     assert provider.calls[0]["effort"] == "low"
+
+
+def test_each_turn_pairs_thrown_away_replies_with_their_reasons_and_starts_empty() -> None:
+    # 2026-12-07: discarded는 대화 내내 쌓이고 last_guard_reasons는 턴마다 비워져서 둘을 짝지을 수 없었다.
+    provider = FakeProvider([LEAKED, "얘, 너 어디서 왔니?\n\n잠깐, 사실을 지어내면 안 된다.", OUTSIDE, CLEAN, INSIDE])
+    engine = ChatEngine(provider, "small", "페르소나", reply_check=check_only_hangul, guard_model="guard", character_name="점순이")
+
+    engine.reply("안녕")
+    assert [(d.response.text, d.checker) for d in engine.last_discarded] == [
+        (LEAKED, "code"), ("얘, 너 어디서 왔니?\n\n잠깐, 사실을 지어내면 안 된다.", "llm"),
+    ]
+    assert [d.reason for d in engine.last_discarded] == engine.last_guard_reasons
+
+    engine.reply("또")  # 한 번에 통과한 턴: 앞 턴의 버린 답이 남아 있지 않다
+    assert engine.last_discarded == [] and len(engine.discarded) == 2

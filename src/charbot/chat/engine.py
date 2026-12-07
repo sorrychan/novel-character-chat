@@ -29,6 +29,19 @@ class Retract:
     """
 
 
+@dataclass(frozen=True)
+class Discarded:
+    """검사에 걸려 버린 답 하나와 걸린 까닭. 대화 기록(SQLite)에 최종 답과 함께 남긴다.
+
+    2026-12-07: 버린 답과 이유를 엔진 메모리에만 들고 있어서 서버를 끄면 사라졌고, 버린 답(대화 내내 쌓임)과
+    이유(턴마다 비움)를 따로 들고 있어 어느 이유가 어느 답의 것인지 짝지을 수 없었다. 그래서 셋을 한 묶음으로 둔다.
+    """
+
+    response: LLMResponse  # 스트리밍 도중에 끊은 답은 받은 데까지의 글만 있고 토큰은 0이다.
+    reason: str
+    checker: str           # "code"(코드 검사) 또는 "llm"(LLM 검사)
+
+
 def _settled(text: str) -> str:
     """마지막 공백까지의 글. 아직 끝나지 않은 마지막 낱말은 뺀다.
 
@@ -87,6 +100,7 @@ class ChatEngine:
         self.discarded: list[LLMResponse] = []        # 검사에 걸려 버린 답. 비용을 셀 때 빠뜨리지 않으려고 남긴다.
         self.guard_responses: list[LLMResponse] = []  # LLM 검사에 쓴 호출
         self.last_guard_reasons: list[str] = []       # 직전 답을 만들면서 걸린 이유들. 비어 있으면 한 번에 통과한 것이다.
+        self.last_discarded: list[Discarded] = []     # 직전 답을 만들면서 버린 답. 대화 기록에 남길 때 쓴다.
 
         # None이면 요약하지 않고, 오래된 대화는 그냥 빠진다.
         # 요약 모델을 대화 모델과 따로 받는 이유: 작은 모델과 큰 모델을 비교할 때
@@ -158,26 +172,33 @@ class ChatEngine:
         self._fold_old_turns()
         # 검색은 한 번만 한다. 다시 받을 때도 같은 대목을 보고 답하게 한다.
         system, messages = self.system_prompt(user_text), self.recent_messages(user_text)
-        self.last_guard_reasons = []
+        self._start_turn()
         for _ in range(2):
             response = self._provider.generate(
                 model=self._model, system=system, messages=messages, max_tokens=self._max_tokens, effort=self._effort
             )
-            reason = self._find_problem(response.text)
+            # 값싼 코드 검사를 먼저 하고, 통과한 답만 LLM 검사에 보낸다.
+            checker, reason = "code", self._code_problem(response.text)
+            if reason is None:
+                checker, reason = "llm", self._llm_problem(response.text)
             if reason is None:
                 self._record(user_text, response)
                 return response
-            self.last_guard_reasons.append(reason)
-            self.discarded.append(response)
-            logger.warning("답이 검사에 걸려 버린다(%s). 버린 답=%r", reason, response.text)
+            self._discard(response, reason, checker)
         # 실제 호출 두 번은 discarded에 들어 있다. 이 응답은 모델을 부르지 않았으므로 토큰과 시간이 0이다.
         fallback = LLMResponse(text=self._fallback_reply, model=self._model, input_tokens=0, output_tokens=0, elapsed_sec=0.0)
         self._record(user_text, fallback)
         return fallback
 
-    def _find_problem(self, text: str) -> str | None:
-        """걸린 이유를 돌려준다. 통과하면 None. 값싼 코드 검사를 먼저 하고, 통과한 답만 LLM 검사에 보낸다."""
-        return self._code_problem(text) or self._llm_problem(text)
+    def _start_turn(self) -> None:
+        self.last_guard_reasons = []
+        self.last_discarded = []
+
+    def _discard(self, response: LLMResponse, reason: str, checker: str) -> None:
+        self.last_guard_reasons.append(reason)
+        self.last_discarded.append(Discarded(response=response, reason=reason, checker=checker))
+        self.discarded.append(response)
+        logger.warning("답이 검사에 걸려 버린다(%s). 버린 답=%r", reason, response.text)
 
     def _code_problem(self, text: str) -> str | None:
         return self._reply_check(text) if self._reply_check is not None else None
@@ -203,9 +224,10 @@ class ChatEngine:
         """
         self._fold_old_turns()
         system, messages = self.system_prompt(user_text), self.recent_messages(user_text)
-        self.last_guard_reasons = []
+        self._start_turn()
         for _ in range(2):
             text, sent, reason, final = "", 0, None, None
+            checker = "code"
             stream = self._provider.stream(
                 model=self._model, system=system, messages=messages, max_tokens=self._max_tokens, effort=self._effort
             )
@@ -232,17 +254,16 @@ class ChatEngine:
             if reason is None:
                 if len(final.text) > sent:
                     yield final.text[sent:]
-                reason = self._llm_problem(final.text)
+                checker, reason = "llm", self._llm_problem(final.text)
             if reason is None:
                 self._record(user_text, final)
                 yield final
                 return
-            self.last_guard_reasons.append(reason)
             # 중간에 끊은 답은 최종 응답이 없어서 토큰 수를 알 수 없다. 받은 글자만 남기고 토큰은 0으로 둔다.
-            self.discarded.append(
-                final or LLMResponse(text=text, model=self._model, input_tokens=0, output_tokens=0, elapsed_sec=0.0)
+            self._discard(
+                final or LLMResponse(text=text, model=self._model, input_tokens=0, output_tokens=0, elapsed_sec=0.0),
+                reason, checker,
             )
-            logger.warning("답이 검사에 걸려 버린다(%s). 버린 답=%r", reason, text)
             yield Retract()
         fallback = LLMResponse(text=self._fallback_reply, model=self._model, input_tokens=0, output_tokens=0, elapsed_sec=0.0)
         self._record(user_text, fallback)

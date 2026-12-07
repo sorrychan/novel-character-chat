@@ -131,7 +131,7 @@ def create_app(dependencies: Callable[[], dict] = _real_dependencies) -> FastAPI
     def chat(request: ChatRequest) -> ChatReply:
         conversation, engine = engine_for(request)
         response = engine.reply(request.message)
-        get("store").add_turn(conversation.id, request.message, response)
+        get("store").add_turn(conversation.id, request.message, response, engine.last_discarded)
         return ChatReply(
             conversation_id=conversation.id,
             reply=response.text,
@@ -154,7 +154,7 @@ def create_app(dependencies: Callable[[], dict] = _real_dependencies) -> FastAPI
             yield _sse({"type": "start", "conversation_id": conversation.id})
             for piece in engine.reply_stream(request.message):
                 if isinstance(piece, LLMResponse):
-                    get("store").add_turn(conversation.id, request.message, piece)
+                    get("store").add_turn(conversation.id, request.message, piece, engine.last_discarded)
                     yield _sse(
                         {
                             "type": "done",
