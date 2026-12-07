@@ -4,18 +4,19 @@
   uv run python scripts/run_judge.py --limit 3            # 먼저 3개만 시험
   uv run python scripts/run_judge.py                      # 점순이 전부
   uv run python scripts/run_judge.py holmes               # 홈즈
+  uv run python scripts/run_judge.py --run memory --configs persona fulltext rag --models small --view
 
-- 사람 채점표와 같은 답(지금 페르소나, 지금 질문, 원문 검색 구성)을 채점한다.
+- 사람 채점표와 같은 답(지금 페르소나, 지금 질문, 고른 구성과 모델)을 채점한다. 기본은 1차 모델 비교(rag, 두 모델).
 - 채점 기준은 사람과 같은 문서(docs/eval-rubric.md)를 그대로 넣는다.
-- 결과는 data/eval/results/<작품>_judge.json에 쌓이고, 이미 채점한 답은 건너뛴다.
+- 결과는 data/eval/results/<작품>[_<실험>]_judge.json에 쌓이고, 이미 채점한 답은 건너뛴다.
 """
 import argparse
 import logging
 
 from charbot.config import get_settings
 from charbot.eval.judge import Judgement, JudgementStore, answer_key, judge_answer
-from charbot.eval.runner import AnswerStore, MemoryConfig, persona_key
-from charbot.eval.works import ROOT, WORKS
+from charbot.eval.runner import AnswerStore
+from charbot.eval.works import CONFIG_NAMES, DEFAULT_CONFIGS, DEFAULT_MODELS, ROOT, WORKS, check_run
 from charbot.extraction.extractor import ExtractionError
 from charbot.pricing import cost_usd
 from charbot.providers import AnthropicProvider
@@ -23,21 +24,24 @@ from charbot.providers import AnthropicProvider
 logging.basicConfig(level=logging.INFO, format="    (%(message)s)")
 logging.getLogger("httpx2").setLevel(logging.WARNING)
 
-CONFIG = "rag"
-
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("work", nargs="?", choices=list(WORKS), default="jeomsun")
+    parser.add_argument("--run", help="실험 이름. 주면 judge 결과를 따로 쓴다")
+    parser.add_argument("--configs", nargs="+", choices=CONFIG_NAMES, default=list(DEFAULT_CONFIGS))
+    parser.add_argument("--models", nargs="+", choices=["small", "large"], default=list(DEFAULT_MODELS))
+    parser.add_argument("--view", action="store_true", help="기록을 인물의 눈으로 옮긴 페르소나로 받은 답")
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
+    check_run(args.run, args.configs, args.models, args.view)
 
     work = WORKS[args.work]
     question_set = work.question_set()
     questions = question_set.questions + question_set.extra
     paragraphs = work.paragraphs()
     rubric = (ROOT / "docs/eval-rubric.md").read_text(encoding="utf-8")
-    persona = work.persona()
+    persona = work.persona(args.view)
     # 참고 자료: 답이 사실과 맞는지 보려면 judge도 원작을 알아야 한다.
     # 단편 하나짜리 작품은 원문 전체를 주고, 긴 작품은 전체를 넣을 수 없어 인물 기록(페르소나에 들어간 내용)을 준다.
     if len(paragraphs) == 1:
@@ -46,9 +50,9 @@ def main() -> None:
         reference = "원작에서 뽑은 인물 기록(챗봇에 준 것과 같다):\n" + persona
 
     answers = AnswerStore(work.result_path("answers.json"))
-    key_now = persona_key(persona, MemoryConfig(name=CONFIG, header=work.pack.retrieved))
-    jobs = [(q, a) for q in questions for size in ("small", "large") if (a := answers.find(q, CONFIG, size, key_now))]
-    store = JudgementStore(work.result_path("judge.json"))
+    conditions = [(c, size, work.persona_key(c, args.view)) for c in args.configs for size in args.models]
+    jobs = [(q, a) for q in questions for c, size, key_now in conditions if (a := answers.find(q, c, size, key_now))]
+    store = JudgementStore(work.result_path("judge.json", args.run))
     todo = [(q, a) for q, a in jobs if store.find(answer_key(a, rubric, reference)) is None]
     if args.limit:
         todo = todo[: args.limit]
@@ -79,7 +83,7 @@ def main() -> None:
     if done:
         tokens_in, tokens_out = sum(j.input_tokens for j in done), sum(j.output_tokens for j in done)
         print(f"\n채점한 답 {len(done)}/{len(jobs)}개, 입력 {tokens_in:,} 출력 {tokens_out:,} 토큰 → 약 ${cost_usd('judge', tokens_in, tokens_out):.2f}")
-        print(f"→ {work.result_path('judge.json').relative_to(ROOT)}")
+        print(f"→ {work.result_path('judge.json', args.run).relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

@@ -2,8 +2,9 @@
 
 실행: uv run python scripts/make_report.py            # 점순이
       uv run python scripts/make_report.py holmes     # 홈즈
+      uv run python scripts/make_report.py --run memory   # 실험 이름을 붙여 따로 채점한 것
 """
-import sys
+import argparse
 
 from charbot.eval.judge import JudgementStore
 from charbot.eval.report import (
@@ -19,13 +20,22 @@ SIZE_NAMES = {"large": "큰 모델", "small": "작은 모델"}
 
 
 def main() -> None:
-    work = WORKS[sys.argv[1] if len(sys.argv) > 1 else "jeomsun"]
-    excluded = read_excluded(work.result_path("scoring_excluded.json"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("work", nargs="?", choices=list(WORKS), default="jeomsun")
+    parser.add_argument("--run", help="실험 이름. make_scoring_sheet.py, run_judge.py에 준 것과 같아야 한다")
+    args = parser.parse_args()
+    work = WORKS[args.work]
+    excluded = read_excluded(work.result_path("scoring_excluded.json", args.run))
+    key = load_key(work.result_path("scoring_key.json", args.run))
+    # 이 표는 모델 크기별로만 묶는다. 구성이 여럿이면 서로 다른 구성의 답이 한 평균에 섞이므로 멈춘다.
+    configs = sorted({k["config"] for k in key.values()})
+    if len(configs) > 1:
+        raise SystemExit(f"구성이 여럿이다({configs}). 이 표는 모델 크기별로만 묶어서 구성끼리 섞인다. 구성별 표는 아직 없다.")
     rows = join_scores(
-        read_human_sheet(work.result_path("scoring_sheet_human.csv"), excluded),
-        load_key(work.result_path("scoring_key.json")),
+        read_human_sheet(work.result_path("scoring_sheet_human.csv", args.run), excluded),
+        key,
         AnswerStore(work.result_path("answers.json")).answers,
-        JudgementStore(work.result_path("judge.json")).items,
+        JudgementStore(work.result_path("judge.json", args.run)).items,
     )
     summary = summarize_quality(rows)
     sizes = [s for s in ("large", "small") if s in summary]
@@ -38,7 +48,7 @@ def main() -> None:
         print(f"| {FLAG_NAMES[flag]} | " + " | ".join(f"{summary[s].flags_human[flag]} / {summary[s].flags_judge[flag]}" for s in sizes) + " |")
 
     if excluded:
-        print(f"\n사람 채점에서 뺀 칸({work.result_path('scoring_excluded.json').name}): " + ", ".join(f"{row} {'·'.join(fields)}" for row, fields in excluded.items()))
+        print(f"\n사람 채점에서 뺀 칸({work.result_path('scoring_excluded.json', args.run).name}): " + ", ".join(f"{row} {'·'.join(fields)}" for row, fields in excluded.items()))
     print("\n사람과 judge의 일치도 (전체 답)")
     print("| 항목 | 같이 채점한 답 | 점수 같음 | 1점 이내 | judge - 사람 | 2점 이상 갈린 행 |")
     print("|---|---|---|---|---|---|")

@@ -5,6 +5,7 @@
   uv run python scripts/run_eval.py --configs rag                        # 모델 비교용: 원문 검색 구성, 두 모델
   uv run python scripts/run_eval.py --configs persona fulltext rag       # 메모리 구성 비교용
   uv run python scripts/run_eval.py holmes --configs rag --limit 3       # 홈즈
+  uv run python scripts/run_eval.py --configs persona fulltext rag --models small --view   # 기록을 옮긴 페르소나로
 
 - 받은 답은 data/eval/results/<작품>_answers.json에 쌓이고, 다시 실행하면 이미 있는 답은 건너뛴다.
 - 실행 전에 호출 횟수를 보여 준다. 끝나면 조건별 토큰과 비용을 보여 준다.
@@ -34,6 +35,7 @@ def main() -> None:
     parser.add_argument("work", nargs="?", choices=list(WORKS), default="jeomsun")
     parser.add_argument("--configs", nargs="+", choices=["persona", "fulltext", "rag"], default=["rag"])
     parser.add_argument("--models", nargs="+", choices=["small", "large"], default=["small", "large"])
+    parser.add_argument("--view", action="store_true", help="기록을 인물의 눈으로 옮긴 페르소나(서버·CLI와 같은 것)로 받는다")
     parser.add_argument("--limit", type=int, help="새로 만드는 답을 이만큼으로 제한한다")
     args = parser.parse_args()
 
@@ -44,7 +46,8 @@ def main() -> None:
 
     settings = get_settings()
     models = {size: {"small": settings.model_small, "large": settings.model_large}[size] for size in args.models}
-    persona = work.persona()
+    # 답 파일은 하나지만 페르소나 지문이 달라서 옮기기 전 답과 섞이지 않는다.
+    persona = work.persona(args.view)
 
     configs = []
     for name in args.configs:
