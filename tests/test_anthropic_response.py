@@ -43,3 +43,10 @@ def test_effort_is_left_out_of_the_request_unless_given() -> None:
     # 주지 않았을 때 요청이 지금까지와 한 글자도 달라지지 않아야 앞서 받은 답과 나란히 놓을 수 있다.
     assert _effort_option(None) == {}
     assert _effort_option("high") == {"output_config": {"effort": "high"}}
+
+
+def test_thinking_is_left_to_the_model_unless_turned_off() -> None:
+    from charbot.providers.anthropic_provider import _thinking_option
+
+    assert _thinking_option(False) == {}
+    assert _thinking_option(True) == {"thinking": {"type": "disabled"}}

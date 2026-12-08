@@ -18,9 +18,11 @@ class FakeProvider(Provider):
         messages: list[Message],
         max_tokens: int,
         effort: Effort | None = None,
+        no_thinking: bool = False,
     ) -> LLMResponse:
         self.calls.append(
-            {"model": model, "system": system, "messages": messages, "max_tokens": max_tokens, "effort": effort}
+            {"model": model, "system": system, "messages": messages, "max_tokens": max_tokens, "effort": effort,
+             "no_thinking": no_thinking}
         )
         if not self._replies:
             # 준비한 답보다 호출이 많으면 조용히 빈 답을 주지 않고 멈춘다.
@@ -44,9 +46,10 @@ class FakeProvider(Provider):
         messages: list[Message],
         max_tokens: int,
         effort: Effort | None = None,
+        no_thinking: bool = False,
     ) -> Iterator[str | LLMResponse]:
         # 답을 두 글자씩 끊어서 내놓는다. 조각을 이어 붙이면 원래 답이 되는지 테스트할 수 있다.
-        response = self.generate(model=model, system=system, messages=messages, max_tokens=max_tokens, effort=effort)
+        response = self.generate(model=model, system=system, messages=messages, max_tokens=max_tokens, effort=effort, no_thinking=no_thinking)
         for start in range(0, len(response.text), 2):
             yield response.text[start : start + 2]
         yield response

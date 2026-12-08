@@ -58,8 +58,14 @@ class Provider(ABC):
         messages: list[Message],
         max_tokens: int,
         effort: Effort | None = None,
+        no_thinking: bool = False,
     ) -> LLMResponse:
-        """응답 전체를 한 번에 받는다. effort를 주지 않으면 모델의 기본 동작 그대로다."""
+        """응답 전체를 한 번에 받는다. effort를 주지 않으면 모델의 기본 동작 그대로다.
+
+        no_thinking: 모델이 답하기 전에 생각하지 못하게 끈다. 기본(False)이면 요청에 아무것도 넣지 않는다.
+        진단용으로 열었다(2026-12-08). 작은 모델은 생각을 강제로 시킬 수는 없고 끌 수만 있어서,
+        "대목도 없고 생각도 안 한 답"을 받아 보려면 이 길뿐이었다(docs/experiments.md).
+        """
 
     @abstractmethod
     def stream(
@@ -70,6 +76,7 @@ class Provider(ABC):
         messages: list[Message],
         max_tokens: int,
         effort: Effort | None = None,
+        no_thinking: bool = False,
     ) -> Iterator[str | LLMResponse]:
         """글자 조각을 차례로 내놓고, 맨 마지막에 LLMResponse 하나를 내놓는다.
 

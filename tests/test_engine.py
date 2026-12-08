@@ -304,3 +304,14 @@ def test_each_turn_pairs_thrown_away_replies_with_their_reasons_and_starts_empty
 
     engine.reply("또")  # 한 번에 통과한 턴: 앞 턴의 버린 답이 남아 있지 않다
     assert engine.last_discarded == [] and len(engine.discarded) == 2
+
+
+def test_thinking_is_turned_off_only_when_asked() -> None:
+    provider = FakeProvider(["답", "답", "답"])
+
+    ChatEngine(provider, "fake", persona="p").reply("말")
+    off = ChatEngine(provider, "fake", persona="p", no_thinking=True)
+    off.reply("말")
+    list(off.reply_stream("말"))
+
+    assert [call["no_thinking"] for call in provider.calls] == [False, True, True]

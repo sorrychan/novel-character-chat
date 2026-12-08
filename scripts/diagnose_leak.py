@@ -12,6 +12,7 @@
       uv run python scripts/diagnose_leak.py --questions js-17 js-02 --times 3 --watch 점순네 마름네 --view   # 기록을 인물의 눈으로 옮겨서
       uv run python scripts/diagnose_leak.py --questions js-02 --times 3 --watch 점순네 --view --passage-note   # 대목 머리말에 한 문장을 더 붙여서
       uv run python scripts/diagnose_leak.py --questions js-02 --times 30 --watch 점순네 --view --no-retrieval   # 검색을 끄고(진단)
+      uv run python scripts/diagnose_leak.py --questions js-02 --times 3 --watch 점순네 --view --no-retrieval --no-thinking   # 검색도 생각도 끄고(진단)
 비용: 작은 모델로 호출 하나에 입력 약 5천 토큰. 20번이면 $0.02 안팎(pricing.py 기준 어림).
 """
 import argparse
@@ -46,7 +47,12 @@ def main() -> None:
     parser.add_argument("--passage-note", action="store_true", help="--view와 함께 쓴다. 원작 대목 머리말에 한 문장(ViewShift.passage_note)을 덧붙인다. 시험 중")
     parser.add_argument("--no-retrieval", action="store_true", help="원작 검색 없이 페르소나만으로 묻는다. 답에 나온 낱말이 대목에서 온 것인지 가리려고")
     parser.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"], help="모델이 답하기 전에 얼마나 생각할지(output_config.effort). 주지 않으면 모델에 맡긴다(지금까지의 조건)")
+    parser.add_argument("--no-thinking", action="store_true", help="모델이 답하기 전에 생각하지 못하게 끈다. 생각을 안 한 답만 모아 보려고(진단)")
+    # effort max로 물었더니 생각에 2000 토큰을 다 쓰고 답이 비어 왔다(30번 모두, 2026-12-08). 생각을 많이 시키는 조건에서는 늘려서 묻는다.
+    parser.add_argument("--max-tokens", type=int, default=2000, help="답 하나의 출력 한도(생각 포함). 기본은 평가 때와 같은 2000")
     args = parser.parse_args()
+    if args.no_thinking and args.effort in ("xhigh", "max"):
+        parser.error("--no-thinking은 effort가 high 이하일 때만 API가 받는다")
 
     work = WORKS["jeomsun"]
     question_set = work.question_set()
@@ -64,7 +70,8 @@ def main() -> None:
     # 기록에 남는 조건 이름. 예: base, family, view, view+note, view+noret, effort-high
     args.variant = "+".join(filter(None, [
         args.rule, args.view and "view", args.passage_note and "note", args.no_retrieval and "noret",
-        args.effort and f"effort-{args.effort}",
+        args.effort and f"effort-{args.effort}", args.no_thinking and "nothink",
+        args.max_tokens != 2000 and f"max{args.max_tokens}",
     ])) or "base"
     # 원작 대목 앞에 붙는 머리말. 평가 때와 같은 문구가 기본이고, --passage-note를 주면 한 문장이 더 붙는다.
     header = work.pack.retrieved
@@ -92,7 +99,7 @@ def ask(question, args, engine_parts, records: list[dict], path) -> None:
     print(f"질문 {question.id}: {question.question}")
     for i in range(args.times):
         # 물을 때마다 새 대화다. 평가 실행기와 같은 조건.
-        engine = ChatEngine(provider, model, persona, retriever=retriever, retrieved_header=header, effort=args.effort)
+        engine = ChatEngine(provider, model, persona, retriever=retriever, retrieved_header=header, effort=args.effort, no_thinking=args.no_thinking, max_tokens=args.max_tokens)
         response = engine.reply(question.question)
         latin = foreign_words(response.text)
         records.append({
@@ -112,6 +119,8 @@ def ask(question, args, engine_parts, records: list[dict], path) -> None:
         })
         path.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
         mark = f"한글이 아닌 낱말 {latin[:5]}" if latin else "-"
+        if not response.text:
+            mark = f"답이 비었다({response.stop_reason})"
         spans = " ".join(f"{p.para_start}~{p.para_end}" for p in engine.last_passages) or "없음"
         print(f"[{i + 1}/{args.times}] 블록 {'+'.join(response.block_types)} 생각 {response.thinking_tokens} 토큰 | 대목 {spans} | {mark}")
 

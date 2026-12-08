@@ -24,6 +24,15 @@ def _effort_option(effort: Effort | None) -> dict:
     return {} if effort is None else {"output_config": {"effort": effort}}
 
 
+def _thinking_option(no_thinking: bool) -> dict:
+    """생각을 끄는 인자를 SDK 모양으로 바꾼다. 끄지 않으면 아무것도 넣지 않는다(effort와 같은 까닭).
+
+    Haiku 5.5는 생각을 끄는 것(disabled)만 받고, 얼마만큼 생각하라고 정해 줄 수는 없다(budget_tokens는 400 오류).
+    disabled도 effort가 high 이하일 때만 받는다. 공식 문서의 모델별 표에서 확인(2026-12-08).
+    """
+    return {"thinking": {"type": "disabled"}} if no_thinking else {}
+
+
 class AnthropicProvider(Provider):
     def __init__(self, timeout_sec: float | None = None) -> None:
         """timeout_sec: 호출 하나를 이 시간까지만 기다린다. 넘으면 SDK가 두 번까지 다시 시도하고 그래도 안 되면 에러를 낸다.
@@ -44,6 +53,7 @@ class AnthropicProvider(Provider):
         messages: list[Message],
         max_tokens: int,
         effort: Effort | None = None,
+        no_thinking: bool = False,
     ) -> LLMResponse:
         started = time.perf_counter()
         message = self._client.messages.create(
@@ -52,6 +62,7 @@ class AnthropicProvider(Provider):
             system=system,
             messages=[m.model_dump() for m in messages],
             **_effort_option(effort),
+            **_thinking_option(no_thinking),
         )
         return self._to_response(message, time.perf_counter() - started, max_tokens)
 
@@ -63,6 +74,7 @@ class AnthropicProvider(Provider):
         messages: list[Message],
         max_tokens: int,
         effort: Effort | None = None,
+        no_thinking: bool = False,
     ) -> Iterator[str | LLMResponse]:
         started = time.perf_counter()
         with self._client.messages.stream(
@@ -71,6 +83,7 @@ class AnthropicProvider(Provider):
             system=system,
             messages=[m.model_dump() for m in messages],
             **_effort_option(effort),
+            **_thinking_option(no_thinking),
         ) as stream:
             # text_stream은 답의 글자 조각만 준다. 모델이 생각한 내용(thinking)은 여기로 오지 않는다.
             yield from stream.text_stream
