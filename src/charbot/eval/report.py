@@ -11,6 +11,7 @@ from pathlib import Path
 from statistics import mean
 
 from charbot.eval.judge import Judgement, Scores
+from charbot.eval.questions import EvalQuestion
 from charbot.eval.runner import Answer
 
 
@@ -216,5 +217,80 @@ def summarize_cost(rows: list[ScoredAnswer], cost_usd: Callable[[str, int, int],
             cost_usd=cost_usd(size, tokens_in, tokens_out),
             elapsed_mean=mean(a.elapsed_sec for a in answers),
             elapsed_max=max(a.elapsed_sec for a in answers),
+        )
+    return summary
+
+
+# --- 구성별 표 (1차 뒤) ---
+# 위의 표는 사람 채점표의 행에서 출발해 모델 크기로 묶는다. 메모리 구성 비교는 judge가 모든 답을 채점하고
+# 사람은 일부만 채점하므로, 여기서는 judge 채점에서 출발해 (구성, 모델)로 묶는다.
+
+def deflect_kind(question: EvalQuestion, answer: Answer) -> str:
+    """"넘김"으로 채점된 답을 셋으로 가른다(docs/eval-rubric-additions.md "나중에 가르는 것").
+
+    - "넘겨도 됨": 원문에 답이 없거나, 넘기는 것이 볼 것인 질문
+    - "자료 없음": 원문에는 답이 있지만 프롬프트에 든 자료(인물 기록, 붙은 대목)에는 없었다
+    - "재료 있음": 답할 재료가 있었는데 넘겼다. 규칙이 답을 빈약하게 만드는지 볼 때 세는 것은 이것뿐이다.
+    채점하는 사람이 적지 않고 여기서 가르는 까닭: 붙은 대목을 보여 주면 어느 구성의 답인지 드러난다.
+    """
+    if question.source_refs:
+        # 답 파일의 passages에는 파일 이름이 없다(문단 번호만). 여러 파일로 된 작품(홈즈)은 아직 가를 수 없다.
+        raise NotImplementedError(f"{question.id}: 여러 파일로 된 작품은 붙은 대목과 근거 문단을 견줄 수 없다")
+    if not question.source_paras or question.may_deflect:
+        return "넘겨도 됨"
+    attached = answer.config == "fulltext" or any(
+        start <= para <= end for para in question.source_paras for start, end in answer.passages
+    )
+    return "재료 있음" if question.in_record or attached else "자료 없음"
+
+
+@dataclass(frozen=True)
+class ConfigSummary:
+    count: int
+    tone: float | None          # judge 말투 평균. 인물로서 한 답만(넘김 칸이 "해당 없음"인 답은 뺀다). 그런 답이 없으면 None
+    facts: float
+    flags: dict[str, int]
+    deflected: dict[str, int]   # deflect_kind → 넘긴 답 수
+    outside: dict[str, int]     # "상식"/"지어냄"/"모르겠다" → 답 수. 더한 칸 없이 채점한 답은 세지 않는다
+    thought: int | None         # 모델이 생각하고 답한 수. 생각 토큰을 남기지 않은 답이 섞여 있으면 None
+    input_tokens: int
+    output_tokens: int
+    elapsed_mean: float
+
+
+def summarize_configs(
+    questions: list[EvalQuestion], answers: list[Answer], judgements: list[Judgement],
+) -> dict[tuple[str, str], ConfigSummary]:
+    """(구성, 모델 크기) → 요약. judge 채점마다 그 답을 찾아 붙인다. 정확히 하나를 찾지 못하면 멈춘다."""
+    by_id = {q.id: q for q in questions}
+    groups: dict[tuple[str, str], list[tuple[EvalQuestion, Answer, Scores]]] = {}
+    for j in judgements:
+        found = [
+            a for a in answers
+            if (a.question_id, a.config, a.model_size, a.persona_key) == (j.question_id, j.config, j.model_size, j.persona_key)
+        ]
+        if len(found) != 1:
+            raise ValueError(f"{j.question_id} {j.config}/{j.model_size}: 이 채점의 답을 {len(found)}개 찾았다(하나여야 한다)")
+        groups.setdefault((j.config, j.model_size), []).append((by_id[j.question_id], found[0], j.scores))
+
+    summary: dict[tuple[str, str], ConfigSummary] = {}
+    for where, group in groups.items():
+        in_character = [s for _, _, s in group if s.deflect != "해당 없음"]
+        deflected: dict[str, int] = {"넘겨도 됨": 0, "자료 없음": 0, "재료 있음": 0}
+        for question, answer, scores in group:
+            if scores.deflect == "넘김":
+                deflected[deflect_kind(question, answer)] += 1
+        thinking = [a.thinking_tokens for _, a, _ in group]
+        summary[where] = ConfigSummary(
+            count=len(group),
+            tone=mean(s.tone for s in in_character) if in_character else None,
+            facts=mean(s.facts for _, _, s in group),
+            flags={f: sum(getattr(s, f) for _, _, s in group) for f in FLAGS},
+            deflected=deflected,
+            outside={k: sum(s.outside_source == k for _, _, s in group) for k in ("상식", "지어냄", "모르겠다")},
+            thought=None if None in thinking else sum(t > 0 for t in thinking),
+            input_tokens=sum(a.input_tokens for _, a, _ in group),
+            output_tokens=sum(a.output_tokens for _, a, _ in group),
+            elapsed_mean=mean(a.elapsed_sec for _, a, _ in group),
         )
     return summary

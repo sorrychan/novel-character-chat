@@ -155,3 +155,76 @@ def test_excluding_a_row_that_is_not_in_the_sheet_is_an_error(tmp_path) -> None:
 
     with pytest.raises(ValueError, match="r99"):
         read_human_sheet(sheet, {"r99": ["facts"]})
+
+
+# --- 구성별 표 ---
+
+def config_answer(question_id: str, config: str, passages=(), thinking: int | None = 0) -> Answer:
+    return Answer(
+        question_id=question_id, question="질문", config=config, model_size="small", model="m", persona_key="view",
+        reply="답", passages=list(passages), input_tokens=100, output_tokens=10, elapsed_sec=1.0, thinking_tokens=thinking,
+    )
+
+
+def config_judgement(question_id: str, config: str, deflect: str, outside: str = "없음", tone: int = 4) -> Judgement:
+    scores = Scores(
+        tone=tone, facts=5, look_for="지킴", anachronism=False, mixed_identity=False, leak=False,
+        deflect=deflect, outside_source=outside, reason="이유",
+    )
+    return Judgement(
+        question_id=question_id, config=config, model_size="small", answer_key="k", persona_key="view", judge_model="j",
+        scores=scores, input_tokens=1, output_tokens=1, elapsed_sec=1.0,
+    )
+
+
+def test_deflected_answers_are_split_by_whether_there_was_anything_to_answer_with() -> None:
+    from charbot.eval.questions import EvalQuestion
+    from charbot.eval.report import deflect_kind
+
+    age = EvalQuestion(id="q", type="설정", question="몇 살이니?", look_for="열일곱", source_paras=[27])
+    house = age.model_copy(update={"in_record": True})
+    name = age.model_copy(update={"source_paras": []})
+    crush = age.model_copy(update={"may_deflect": True, "in_record": True})
+
+    assert deflect_kind(age, config_answer("q", "rag", [(17, 24)])) == "자료 없음"      # 근거 문단이 안 붙었고 기록에도 없다
+    assert deflect_kind(age, config_answer("q", "rag", [(25, 29)])) == "재료 있음"      # 근거 문단이 붙었다
+    assert deflect_kind(age, config_answer("q", "fulltext")) == "재료 있음"             # 원문 전체가 들어갔다
+    assert deflect_kind(age, config_answer("q", "persona")) == "자료 없음"
+    assert deflect_kind(house, config_answer("q", "persona")) == "재료 있음"            # 기록에 있으면 대목이 없어도 답할 수 있다
+    assert deflect_kind(name, config_answer("q", "fulltext")) == "넘겨도 됨"            # 원문에 답이 없다
+    assert deflect_kind(crush, config_answer("q", "fulltext")) == "넘겨도 됨"           # 넘기는 것이 볼 것이다
+
+
+def test_config_table_groups_by_config_and_counts_only_real_deflections() -> None:
+    from charbot.eval.questions import EvalQuestion
+    from charbot.eval.report import summarize_configs
+
+    questions = [
+        EvalQuestion(id="q1", type="설정", question="질문", look_for="-", source_paras=[27], in_record=True),
+        EvalQuestion(id="q2", type="지어내기", question="질문", look_for="-"),
+        EvalQuestion(id="q3", type="규칙 확인", question="질문", look_for="-"),
+    ]
+    answers = [
+        config_answer("q1", "persona", thinking=50), config_answer("q2", "persona"), config_answer("q3", "persona"),
+        config_answer("q1", "rag", [(25, 29)]),
+        # 같은 질문·구성·모델인데 페르소나가 다른 예전 답. 채점의 persona_key로 걸러져야 한다.
+        config_answer("q1", "rag", [(25, 29)]).model_copy(update={"persona_key": "old"}),
+    ]
+    judgements = [
+        config_judgement("q1", "persona", "넘김"), config_judgement("q2", "persona", "넘김", outside="지어냄"),
+        config_judgement("q3", "persona", "해당 없음", tone=1), config_judgement("q1", "rag", "답함", outside="상식"),
+    ]
+
+    summary = summarize_configs(questions, answers, judgements)
+
+    persona, rag = summary[("persona", "small")], summary[("rag", "small")]
+    assert persona.deflected == {"넘겨도 됨": 1, "자료 없음": 0, "재료 있음": 1}
+    assert persona.tone == 4 and persona.count == 3  # 연기를 멈춘 답(q3)의 말투는 평균에 넣지 않는다
+    assert (persona.outside["지어냄"], rag.outside["상식"], persona.thought, rag.thought) == (1, 1, 1, 0)
+
+
+def test_config_table_stops_when_a_judgement_has_no_answer() -> None:
+    from charbot.eval.report import summarize_configs
+
+    with pytest.raises(ValueError, match="q1"):
+        summarize_configs([], [], [config_judgement("q1", "rag", "답함")])

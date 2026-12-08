@@ -9,7 +9,7 @@
 - 사람 채점표와 같은 답(지금 페르소나, 지금 질문, 고른 구성과 모델)을 채점한다. 기본은 1차 모델 비교(rag, 두 모델).
 - 채점 기준은 사람과 같은 문서(docs/eval-rubric.md)를 그대로 넣는다.
 - 결과는 data/eval/results/<작품>[_<실험>]_judge.json에 쌓이고, 이미 채점한 답은 건너뛴다.
-- --run을 주면 1차 뒤에 더한 칸(docs/eval-rubric-additions.md의 넘김, 채운 것)까지 채점한다.
+- --run을 주면 1차 뒤에 더한 칸(docs/eval-rubric-additions.md의 넘김, 원문에 없는 말)까지 채점한다.
 """
 import argparse
 import logging
@@ -42,7 +42,7 @@ def main() -> None:
     questions = question_set.questions + question_set.extra
     paragraphs = work.paragraphs()
     rubric = (ROOT / "docs/eval-rubric.md").read_text(encoding="utf-8")
-    # 이름 붙인 실험은 1차 뒤의 것이라 더한 칸(넘김, 채운 것)까지 채점한다. 1차 채점은 1차 기준 그대로 둔다.
+    # 이름 붙인 실험은 1차 뒤의 것이라 더한 칸(넘김, 원문에 없는 말)까지 채점한다. 1차 채점은 1차 기준 그대로 둔다.
     more = args.run is not None
     if more:
         rubric += "\n\n" + (ROOT / "docs/eval-rubric-additions.md").read_text(encoding="utf-8")
@@ -77,7 +77,8 @@ def main() -> None:
             continue
         store.add(Judgement(
             question_id=answer.question_id, config=answer.config, model_size=answer.model_size,
-            answer_key=answer_key(answer, rubric, reference), judge_model=response.model, scores=scores,
+            answer_key=answer_key(answer, rubric, reference), persona_key=answer.persona_key,
+            judge_model=response.model, scores=scores,
             input_tokens=response.input_tokens, output_tokens=response.output_tokens, elapsed_sec=response.elapsed_sec,
         ))
         # 어느 모델의 답인지는 화면에 찍지 않는다. 사람 채점을 아직 안 끝냈을 수 있다.

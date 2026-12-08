@@ -40,6 +40,9 @@ class Answer(BaseModel):
     input_tokens: int
     output_tokens: int
     elapsed_sec: float
+    # 모델이 답하기 전에 생각한 분량. 0이면 생각하지 않고 답했다. 2026-12-08부터 남긴다(그 전의 답은 None).
+    # 12/5에 같은 질문에서 검색을 끄자 모델이 생각하기 시작했고 틀린 답이 사라졌다. 구성 비교에서 이 비율을 같이 보려고 남긴다.
+    thinking_tokens: int | None = None
 
 
 _answers = TypeAdapter(list[Answer])
@@ -65,7 +68,8 @@ class AnswerStore:
         # 답 하나를 받을 때마다 저장한다. 중간에 끊겨도 받은 답은 남는다.
         self.answers.append(answer)
         self._path.parent.mkdir(parents=True, exist_ok=True)
-        self._path.write_bytes(_answers.dump_json(self.answers, indent=2))
+        # exclude_none: 나중에 더한 칸(thinking_tokens)이 예전 답에 null로 붙어 파일 전체가 바뀌지 않게 한다.
+        self._path.write_bytes(_answers.dump_json(self.answers, indent=2, exclude_none=True))
 
 
 def persona_key(persona: str, config: MemoryConfig) -> str:
@@ -111,6 +115,7 @@ def run_eval(
                         input_tokens=response.input_tokens,
                         output_tokens=response.output_tokens,
                         elapsed_sec=response.elapsed_sec,
+                        thinking_tokens=response.thinking_tokens,
                     )
                     store.add(answer)
                     made += 1

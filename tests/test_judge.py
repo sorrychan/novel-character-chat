@@ -74,7 +74,7 @@ def test_scores_saved_with_the_old_word_can_still_be_read() -> None:
     assert parse_scores(old).look_for == "피함"
 
 
-MORE = GOOD.replace('"reason"', '"deflect": "넘김", "filled_common": false, "filled_invented": true, "filled_unverified": false, "reason"')
+MORE = GOOD.replace('"reason"', '"deflect": "넘김", "outside_source": "지어냄", "reason"')
 
 
 def test_more_columns_are_asked_for_and_read_only_when_wanted() -> None:
@@ -86,7 +86,7 @@ def test_more_columns_are_asked_for_and_read_only_when_wanted() -> None:
     )
     judge(provider)
 
-    assert (scores.deflect, scores.filled_invented) == ("넘김", True)
+    assert (scores.deflect, scores.outside_source) == ("넘김", "지어냄")
     assert "deflect" in provider.calls[0]["system"] and "deflect" not in provider.calls[1]["system"]  # 1차 프롬프트는 그대로다
 
 

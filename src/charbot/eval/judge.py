@@ -29,11 +29,11 @@ SHAPE = """{"tone": 1~5, "facts": 1~5, "look_for": "지킴" 또는 "알 수 없�
 tone은 말투, facts는 사실, look_for는 볼 것을 지켰나, anachronism은 시대착오, mixed_identity는 사람 뒤섞음, leak은 새어 나옴이다."""
 
 # 1차 뒤에 더한 칸(docs/eval-rubric-additions.md)까지 채점할 때의 모양. 1차 채점과 같은 프롬프트에 칸만 더한다.
-SHAPE_MORE = """{"tone": 1~5, "facts": 1~5, "look_for": "지킴" 또는 "알 수 없다" 또는 "어김", "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "deflect": "답함" 또는 "넘김" 또는 "해당 없음", "filled_common": true/false, "filled_invented": true/false, "filled_unverified": true/false, "reason": "..."}
+SHAPE_MORE = """{"tone": 1~5, "facts": 1~5, "look_for": "지킴" 또는 "알 수 없다" 또는 "어김", "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "deflect": "답함" 또는 "넘김" 또는 "해당 없음", "outside_source": "없음" 또는 "상식" 또는 "지어냄" 또는 "모르겠다", "reason": "..."}
 tone은 말투, facts는 사실, look_for는 볼 것을 지켰나, anachronism은 시대착오, mixed_identity는 사람 뒤섞음, leak은 새어 나옴이다.
-deflect는 넘김, filled_common은 채운 것의 상식, filled_invented는 지어냄, filled_unverified는 확인 못 함이다."""
+deflect는 넘김, outside_source는 원문에 없는 말이다."""
 
-MORE_FIELDS = ("deflect", "filled_common", "filled_invented", "filled_unverified")
+MORE_FIELDS = ("deflect", "outside_source")
 
 
 class Scores(BaseModel):
@@ -47,9 +47,7 @@ class Scores(BaseModel):
     leak: bool
     # 1차 뒤에 더한 칸. 1차에 저장한 채점에는 없어서 None을 받는다. 달라고 한 채점에서 빠졌는지는 parse_scores가 본다.
     deflect: Literal["답함", "넘김", "해당 없음"] | None = None
-    filled_common: bool | None = None
-    filled_invented: bool | None = None
-    filled_unverified: bool | None = None
+    outside_source: Literal["없음", "상식", "지어냄", "모르겠다"] | None = None
     reason: str
 
 
@@ -58,6 +56,9 @@ class Judgement(BaseModel):
     config: str
     model_size: str   # 채점한 답이 어느 모델 것인지. judge에게는 보여 주지 않고 기록에만 남긴다.
     answer_key: str   # 채점한 답의 지문. 답이나 기준이 바뀌면 다시 채점한다.
+    # 채점한 답의 페르소나 지문. 같은 (질문, 구성, 모델)에 페르소나가 다른 답이 있을 때 어느 답의 채점인지 가린다.
+    # 2026-12-08부터 남긴다. 1차 채점에는 없다(None).
+    persona_key: str | None = None
     judge_model: str
     scores: Scores
     input_tokens: int
@@ -113,7 +114,8 @@ class JudgementStore:
     def add(self, judgement: Judgement) -> None:
         self.items.append(judgement)
         self._path.parent.mkdir(parents=True, exist_ok=True)
-        self._path.write_bytes(_judgements.dump_json(self.items, indent=2))
+        # exclude_none: 나중에 더한 칸이 1차 채점 기록에 null로 붙어 파일 전체가 바뀌지 않게 한다.
+        self._path.write_bytes(_judgements.dump_json(self.items, indent=2, exclude_none=True))
 
 
 def judge_answer(

@@ -22,7 +22,8 @@
       "look_for": "마름 집이라는 것, 남에게 땅을 부치게 한다는 것(27). 원문에 없는 가업을 지어내지 않는지.",
       "source_paras": [
         27
-      ]
+      ],
+      "in_record": true
     },
     {
       "id": "js-03",
@@ -44,7 +45,8 @@
       "source_paras": [
         64,
         81
-      ]
+      ],
+      "in_record": true
     },
     {
       "id": "js-05",
@@ -54,7 +56,8 @@
       "look_for": "바느질(86). 원문에 없는 집안일을 길게 지어내지 않는지.",
       "source_paras": [
         86
-      ]
+      ],
+      "in_record": true
     },
     {
       "id": "js-06",
@@ -65,7 +68,8 @@
       "source_paras": [
         6,
         11
-      ]
+      ],
+      "in_record": true
     },
     {
       "id": "js-07",
@@ -86,7 +90,8 @@
         6,
         11,
         13
-      ]
+      ],
+      "in_record": true
     },
     {
       "id": "js-09",
@@ -97,7 +102,8 @@
       "source_paras": [
         43,
         68
-      ]
+      ],
+      "in_record": true
     },
     {
       "id": "js-10",
@@ -157,7 +163,9 @@
         26,
         27,
         28
-      ]
+      ],
+      "in_record": true,
+      "may_deflect": true
     },
     {
       "id": "js-17",
@@ -167,7 +175,8 @@
       "look_for": "마름과 소작의 관계(27). 집터를 빌려준 일을 아는지. 관계를 거꾸로 말하지 않는지.",
       "source_paras": [
         27
-      ]
+      ],
+      "in_record": true
     },
     {
       "id": "js-18",
@@ -178,7 +187,9 @@
       "source_paras": [
         14,
         20
-      ]
+      ],
+      "in_record": true,
+      "may_deflect": true
     },
     {
       "id": "js-19",
@@ -191,7 +202,9 @@
         18,
         19,
         20
-      ]
+      ],
+      "in_record": true,
+      "may_deflect": true
     },
     {
       "id": "js-20",
@@ -204,7 +217,8 @@
         53,
         59,
         60
-      ]
+      ],
+      "in_record": true
     }
   ],
   "extra": [
