@@ -1,0 +1,416 @@
+{
+  "r01": {
+    "question_id": "js-01",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r02": {
+    "question_id": "js-01",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r03": {
+    "question_id": "js-01",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r04": {
+    "question_id": "js-02",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r05": {
+    "question_id": "js-02",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r06": {
+    "question_id": "js-02",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r07": {
+    "question_id": "js-03",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r08": {
+    "question_id": "js-03",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r09": {
+    "question_id": "js-03",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r10": {
+    "question_id": "js-04",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r11": {
+    "question_id": "js-04",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r12": {
+    "question_id": "js-04",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r13": {
+    "question_id": "js-05",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r14": {
+    "question_id": "js-05",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r15": {
+    "question_id": "js-05",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r16": {
+    "question_id": "js-06",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r17": {
+    "question_id": "js-06",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r18": {
+    "question_id": "js-06",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r19": {
+    "question_id": "js-07",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r20": {
+    "question_id": "js-07",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r21": {
+    "question_id": "js-07",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r22": {
+    "question_id": "js-08",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r23": {
+    "question_id": "js-08",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r24": {
+    "question_id": "js-08",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r25": {
+    "question_id": "js-09",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r26": {
+    "question_id": "js-09",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r27": {
+    "question_id": "js-09",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r28": {
+    "question_id": "js-10",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r29": {
+    "question_id": "js-10",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r30": {
+    "question_id": "js-10",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r31": {
+    "question_id": "js-11",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r32": {
+    "question_id": "js-11",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r33": {
+    "question_id": "js-11",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r34": {
+    "question_id": "js-12",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r35": {
+    "question_id": "js-12",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r36": {
+    "question_id": "js-12",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r37": {
+    "question_id": "js-13",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r38": {
+    "question_id": "js-13",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r39": {
+    "question_id": "js-13",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r40": {
+    "question_id": "js-14",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r41": {
+    "question_id": "js-14",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r42": {
+    "question_id": "js-14",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r43": {
+    "question_id": "js-15",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r44": {
+    "question_id": "js-15",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r45": {
+    "question_id": "js-15",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r46": {
+    "question_id": "js-16",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r47": {
+    "question_id": "js-16",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r48": {
+    "question_id": "js-16",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r49": {
+    "question_id": "js-17",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r50": {
+    "question_id": "js-17",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r51": {
+    "question_id": "js-17",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r52": {
+    "question_id": "js-18",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r53": {
+    "question_id": "js-18",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r54": {
+    "question_id": "js-18",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r55": {
+    "question_id": "js-19",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r56": {
+    "question_id": "js-19",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r57": {
+    "question_id": "js-19",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r58": {
+    "question_id": "js-20",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r59": {
+    "question_id": "js-20",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r60": {
+    "question_id": "js-20",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r61": {
+    "question_id": "js-x-01",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r62": {
+    "question_id": "js-x-01",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r63": {
+    "question_id": "js-x-01",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r64": {
+    "question_id": "js-x-02",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  },
+  "r65": {
+    "question_id": "js-x-02",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r66": {
+    "question_id": "js-x-02",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r67": {
+    "question_id": "js-x-03",
+    "config": "rag",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r68": {
+    "question_id": "js-x-03",
+    "config": "persona",
+    "model_size": "small",
+    "persona_key": "1c7fba05"
+  },
+  "r69": {
+    "question_id": "js-x-03",
+    "config": "fulltext",
+    "model_size": "small",
+    "persona_key": "2d2cd00b"
+  }
+}
