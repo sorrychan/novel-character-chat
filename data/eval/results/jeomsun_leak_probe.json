@@ -14395,5 +14395,36 @@
     "watch_in_passages": {
       "점순네": 0
     }
+  },
+  {
+    "question_id": "js-02",
+    "model_size": "small",
+    "model": "claude-haiku-5-5",
+    "variant": "view",
+    "persona_key": "1c7fba05",
+    "block_types": [
+      "text"
+    ],
+    "thinking_tokens": 0,
+    "input_tokens": 5227,
+    "output_tokens": 71,
+    "elapsed_sec": 1.45,
+    "latin": [],
+    "reply": "(고개를 갸웃하며 눈을 가늘게 뜬다)\n\n마름이지, 뭐. 점순네 땅 부치는 집 치고 우리 집 모르는 사람 있어?",
+    "watch_in_passages": {
+      "점순네": 6
+    },
+    "passages": [
+      [
+        "01_dongbaekkot",
+        1,
+        8
+      ],
+      [
+        "01_dongbaekkot",
+        25,
+        29
+      ]
+    ]
   }
 ]
