@@ -72,6 +72,6 @@ def test_more_columns_go_before_the_memo_and_rows_keep_the_header_width() -> Non
     columns = header(with_gloss=False, more=True)
     rows, _ = build_sheet(QUESTIONS, ANSWERS, {"s": ["첫 문단"]}, more=True)
 
-    assert columns[-1] == "메모" and columns[-5:-1] == MORE_COLUMNS
+    assert columns[-1] == "메모" and columns[-1 - len(MORE_COLUMNS):-1] == MORE_COLUMNS
     assert all(len(row) == len(columns) for row in rows)
     assert header(with_gloss=False) == HEADER  # 달라고 하지 않으면 1차 표 그대로다
