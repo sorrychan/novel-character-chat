@@ -71,7 +71,7 @@ class Work:
         works = json.loads((ROOT / "data/processed/characters.json").read_text(encoding="utf-8"))
         return works[self.question_set().source]
 
-    def persona(self, shift_view: bool = False) -> str:
+    def persona(self, shift_view: bool = False, keep: frozenset[str] = frozenset()) -> str:
         """shift_view: 기록을 인물의 눈으로 옮긴 페르소나를 만든다. 표가 없는 작품이면 KeyError.
 
         서버와 CLI는 옮긴 페르소나를 쓰지만 여기 기본은 끈다. 이미 채점한 답은 옮기기 전 페르소나로 받은 것이라,
@@ -80,7 +80,7 @@ class Work:
         qs, record = self.question_set(), self.record()
         view = prompts.VIEW_SHIFTS[(qs.source, qs.character)] if shift_view else None
         return build_persona(
-            record["title"], ExtractionResult.model_validate(record), qs.character, qs.listener, self.pack, view
+            record["title"], ExtractionResult.model_validate(record), qs.character, qs.listener, self.pack, view, keep
         )
 
     def memory_header(self, config: str) -> str:

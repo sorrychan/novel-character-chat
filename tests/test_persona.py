@@ -132,3 +132,30 @@ def test_passage_note_goes_right_above_the_passages_and_nowhere_else() -> None:
     # 덧붙인 한 문장 말고는 평가 때 쓴 머리말과 같아야 한다. 달라지면 무엇 때문에 답이 바뀌었는지 가릴 수 없다.
     assert header.replace(f" {JEOMSUN_VIEW.passage_note}", "") == prompts.RETRIEVED
     assert "대목 원문" in header.format(passages="대목 원문")
+
+
+def test_keeping_one_part_leaves_only_that_part_unshifted() -> None:
+    """어느 묶음이 말투를 흔드는지 하나씩 되돌려 가며 재려면, 적은 묶음만 추출된 문장 그대로여야 한다."""
+    from charbot.chat.persona import KEEPABLE
+
+    root = Path(__file__).resolve().parents[1]
+    work = json.loads((root / "data/processed/characters.json").read_text(encoding="utf-8"))["dongbaekkot"]
+    result = ExtractionResult.model_validate(work)
+
+    def build(view=None, keep=()):
+        return build_persona(work["title"], result, "점순이", "또래", view=view, keep=frozenset(keep)).split("\n")
+
+    plain, shifted = build(), build(JEOMSUN_VIEW)
+    changed = {i for i, (a, b) in enumerate(zip(plain, shifted)) if a != b}
+    kept_lines: set[int] = set()
+    for part in KEEPABLE:
+        one = build(JEOMSUN_VIEW, [part])
+        back = {i for i in changed if one[i] == plain[i]}
+        # 되돌린 줄은 옮기기 전과 같고, 나머지는 옮긴 것과 같다. 되돌린 줄이 하나도 없으면 그 이름은 하는 일이 없는 것이다.
+        assert back and all(one[i] == shifted[i] for i in changed - back), part
+        assert not back & kept_lines, part
+        kept_lines |= back
+
+    # 다섯을 모두 되돌리면 옮기기 전과 같다. 달라지는 곳이 이 다섯뿐이라는 뜻이다.
+    assert kept_lines == changed
+    assert build(JEOMSUN_VIEW, KEEPABLE) == plain

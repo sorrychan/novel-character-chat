@@ -25,6 +25,10 @@ def find_character(result: ExtractionResult, name: str) -> Character:
     raise KeyError(f"'{name}'이(가) 추출 결과에 없다: {[c.name for c in result.characters]}")
 
 
+# 기록을 옮길 때 실제로 문장이 달라지는 곳. 안내문 하나와 기록 묶음 넷이다(겉모습, 성격, 말투 묶음은 옮겨도 그대로다).
+KEEPABLE = ("note", "inner", "people", "world", "events")
+
+
 def build_persona(
     title: str,
     result: ExtractionResult,
@@ -32,10 +36,14 @@ def build_persona(
     listener: str,
     pack: prompts.PromptPack = prompts.KO,
     view: prompts.ViewShift | None = None,
+    keep: frozenset[str] = frozenset(),
 ) -> str:
     """pack: 고정 문구의 언어. 인물이 답해야 하는 언어의 것을 쓴다.
 
     view: 주면 기록을 화자의 눈에서 인물의 눈으로 옮긴다(prompts.VIEW_SHIFTS). 주지 않으면 추출된 문장 그대로다.
+    keep: view와 함께 쓴다. 여기 적은 묶음(KEEPABLE)은 옮기지 않고 추출된 문장 그대로 둔다. 진단용이다(2026-12-08).
+        기록을 옮긴 뒤 또래에게 어른 말투("마름이유")로 답하는 일이 늘었는데, 옮기면서 달라진 곳은 다섯 묶음이다.
+        하나씩 되돌려 가며 물어서 어느 묶음이 말투를 흔드는지 보려고 열었다.
     """
     me = find_character(result, name)
     section = pack.sections
@@ -55,11 +63,11 @@ def build_persona(
     def record(title_key: str, lines: list[str]) -> str:
         """추출 기록으로 만드는 묶음. view가 있으면 내용을 인물의 눈으로 옮긴다."""
         text = _section(section[title_key], lines)
-        return _shift(text, view) if view is not None else text
+        return _shift(text, view) if view is not None and title_key not in keep else text
 
     has_unnamed_narrator = me.name != "나" and any(c.name == "나" for c in result.characters)
     # 기록에서 '나'가 '그 애'로 바뀌면 "기록의 '나'는 네가 아니다"라는 안내도 그에 맞는 것으로 바꿔야 한다.
-    narrator_note = pack.narrator_note if view is None else view.narrator_note
+    narrator_note = pack.narrator_note if view is None or "note" in keep else view.narrator_note
     parts = [
         pack.intro.format(title=title, name=me.name),
         narrator_note if has_unnamed_narrator else "",

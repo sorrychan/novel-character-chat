@@ -22,6 +22,7 @@ import re
 
 from charbot.chat import prompts
 from charbot.chat.engine import ChatEngine
+from charbot.chat.persona import KEEPABLE
 from charbot.chat.guard import foreign_words
 from charbot.eval.runner import MemoryConfig, persona_key
 from charbot.config import get_settings
@@ -47,10 +48,13 @@ def main() -> None:
     parser.add_argument("--passage-note", action="store_true", help="--view와 함께 쓴다. 원작 대목 머리말에 한 문장(ViewShift.passage_note)을 덧붙인다. 시험 중")
     parser.add_argument("--no-retrieval", action="store_true", help="원작 검색 없이 페르소나만으로 묻는다. 답에 나온 낱말이 대목에서 온 것인지 가리려고")
     parser.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"], help="모델이 답하기 전에 얼마나 생각할지(output_config.effort). 주지 않으면 모델에 맡긴다(지금까지의 조건)")
+    parser.add_argument("--keep", nargs="+", default=[], choices=KEEPABLE, help="--view와 함께 쓴다. 이 묶음은 옮기지 않고 그대로 둔다. 어느 묶음이 말투를 흔드는지 보려고(진단)")
     parser.add_argument("--no-thinking", action="store_true", help="모델이 답하기 전에 생각하지 못하게 끈다. 생각을 안 한 답만 모아 보려고(진단)")
     # effort max로 물었더니 생각에 2000 토큰을 다 쓰고 답이 비어 왔다(30번 모두, 2026-12-08). 생각을 많이 시키는 조건에서는 늘려서 묻는다.
     parser.add_argument("--max-tokens", type=int, default=2000, help="답 하나의 출력 한도(생각 포함). 기본은 평가 때와 같은 2000")
     args = parser.parse_args()
+    if args.keep and not args.view:
+        parser.error("--keep은 --view와 함께 쓴다(옮긴 것 중 일부를 되돌리는 옵션이다)")
     if args.no_thinking and args.effort in ("xhigh", "max"):
         parser.error("--no-thinking은 effort가 high 이하일 때만 API가 받는다")
 
@@ -62,14 +66,14 @@ def main() -> None:
     model = {"small": settings.model_small, "large": settings.model_large}[args.model]
     retriever = None if args.no_retrieval else build_retriever(work.corpus(), work.chunking, LocalEmbedder(EMBEDDING_MODEL, EMBEDDING_QUERY_KWARGS))
     provider = AnthropicProvider(timeout_sec=60)
-    persona = work.persona(shift_view=args.view)
+    persona = work.persona(shift_view=args.view, keep=frozenset(args.keep))
     if args.rule:
         # 페르소나는 번호 붙은 규칙 목록으로 끝난다. 그 다음 번호로 한 줄을 붙인다.
         last_number = int(re.findall(r"^(\d+)\. ", persona, flags=re.M)[-1])
         persona += f"\n{last_number + 1}. {prompts.TRIAL_RULES[args.rule]}"
     # 기록에 남는 조건 이름. 예: base, family, view, view+note, view+noret, effort-high
     args.variant = "+".join(filter(None, [
-        args.rule, args.view and "view", args.passage_note and "note", args.no_retrieval and "noret",
+        args.rule, args.view and "view", *(f"keep-{k}" for k in args.keep), args.passage_note and "note", args.no_retrieval and "noret",
         args.effort and f"effort-{args.effort}", args.no_thinking and "nothink",
         args.max_tokens != 2000 and f"max{args.max_tokens}",
     ])) or "base"
