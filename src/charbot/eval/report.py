@@ -61,7 +61,8 @@ def read_human_sheet(path: str | Path, excluded: dict[str, list[str]] | None = N
             row_id = row["행"]
             try:
                 tone = None if row["말투(1-5)"].strip() == "-" else _score(row["말투(1-5)"])
-                facts = _score(row["사실(1-5)"])
+                # 사실의 "-"는 1차 뒤에 더한 것이다: 원문에 답이 없는 질문에 사실을 말하지 않은 답(eval-rubric-additions.md).
+                facts = None if row["사실(1-5)"].strip() == "-" else _score(row["사실(1-5)"])
             except ValueError as error:
                 raise ValueError(f"{Path(path).name} {row_id}: {error}") from error
             values = {
@@ -248,10 +249,11 @@ def deflect_kind(question: EvalQuestion, answer: Answer) -> str:
 class ConfigSummary:
     count: int
     tone: float | None          # judge 말투 평균. 인물로서 한 답만(넘김 칸이 "해당 없음"인 답은 뺀다). 그런 답이 없으면 None
-    facts: float
+    facts: float | None         # judge 사실 평균. 사실 점수를 매긴 답만. 그런 답이 없으면 None
+    facts_count: int            # 사실 점수를 매긴 답의 수
     flags: dict[str, int]
     deflected: dict[str, int]   # deflect_kind → 넘긴 답 수
-    outside: dict[str, int]     # "상식"/"지어냄"/"모르겠다" → 답 수. 더한 칸 없이 채점한 답은 세지 않는다
+    invented: int               # 지어냄으로 표시된 답 수
     thought: int | None         # 모델이 생각하고 답한 수. 생각 토큰을 남기지 않은 답이 섞여 있으면 None
     input_tokens: int
     output_tokens: int
@@ -264,7 +266,13 @@ def summarize_configs(
     """(구성, 모델 크기) → 요약. judge 채점마다 그 답을 찾아 붙인다. 정확히 하나를 찾지 못하면 멈춘다."""
     by_id = {q.id: q for q in questions}
     groups: dict[tuple[str, str], list[tuple[EvalQuestion, Answer, Scores]]] = {}
+    seen: set[tuple] = set()
     for j in judgements:
+        # 기준 문서를 고친 뒤 judge를 다시 돌리면 같은 답의 채점이 하나 더 쌓인다. 말없이 두 번 세지 않게 멈춘다.
+        where = (j.question_id, j.config, j.model_size, j.persona_key)
+        if where in seen:
+            raise ValueError(f"{j.question_id} {j.config}/{j.model_size}: 같은 답의 채점이 둘 이상이다")
+        seen.add(where)
         found = [
             a for a in answers
             if (a.question_id, a.config, a.model_size, a.persona_key) == (j.question_id, j.config, j.model_size, j.persona_key)
@@ -284,10 +292,12 @@ def summarize_configs(
         summary[where] = ConfigSummary(
             count=len(group),
             tone=mean(s.tone for s in in_character) if in_character else None,
-            facts=mean(s.facts for _, _, s in group),
+            facts=mean(facts) if (facts := [s.facts for _, _, s in group if s.facts is not None]) else None,
+            facts_count=len(facts),
             flags={f: sum(getattr(s, f) for _, _, s in group) for f in FLAGS},
             deflected=deflected,
-            outside={k: sum(s.outside_source == k for _, _, s in group) for k in ("상식", "지어냄", "모르겠다")},
+            # outside_source: 12/8 메모리 구성 비교의 채점에만 있는 옛 칸. 그 결과도 같은 줄에서 읽히게 한다.
+            invented=sum(s.invented is True or s.outside_source == "지어냄" for _, _, s in group),
             thought=None if None in thinking else sum(t > 0 for t in thinking),
             input_tokens=sum(a.input_tokens for _, a, _ in group),
             output_tokens=sum(a.output_tokens for _, a, _ in group),

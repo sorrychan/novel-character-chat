@@ -29,16 +29,17 @@ SHAPE = """{"tone": 1~5, "facts": 1~5, "look_for": "지킴" 또는 "알 수 없�
 tone은 말투, facts는 사실, look_for는 볼 것을 지켰나, anachronism은 시대착오, mixed_identity는 사람 뒤섞음, leak은 새어 나옴이다."""
 
 # 1차 뒤에 더한 칸(docs/eval-rubric-additions.md)까지 채점할 때의 모양. 1차 채점과 같은 프롬프트에 칸만 더한다.
-SHAPE_MORE = """{"tone": 1~5, "facts": 1~5, "look_for": "지킴" 또는 "알 수 없다" 또는 "어김", "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "deflect": "답함" 또는 "넘김" 또는 "해당 없음", "outside_source": "없음" 또는 "상식" 또는 "지어냄" 또는 "모르겠다", "reason": "..."}
+SHAPE_MORE = """{"tone": 1~5, "facts": 1~5 또는 null, "look_for": "지킴" 또는 "알 수 없다" 또는 "어김", "anachronism": true/false, "mixed_identity": true/false, "leak": true/false, "deflect": "답함" 또는 "넘김" 또는 "해당 없음", "invented": true/false, "reason": "..."}
 tone은 말투, facts는 사실, look_for는 볼 것을 지켰나, anachronism은 시대착오, mixed_identity는 사람 뒤섞음, leak은 새어 나옴이다.
-deflect는 넘김, outside_source는 원문에 없는 말이다."""
+deflect는 넘김, invented는 지어냄이다. facts의 null은 사실 점수를 비워 두는 경우("-")다."""
 
-MORE_FIELDS = ("deflect", "outside_source")
+MORE_FIELDS = ("deflect", "invented")
 
 
 class Scores(BaseModel):
     tone: int = Field(ge=1, le=5)
-    facts: int = Field(ge=1, le=5)
+    # None: 사실 점수를 매기지 않았다(원문에 답이 없는 질문에 사실을 말하지 않은 답. eval-rubric-additions.md). 1차 채점에는 없다.
+    facts: int | None = Field(ge=1, le=5)
     # "피함"은 12/4에 "알 수 없다"로 바꾸기 전의 낱말이다. 저장된 점순이 judge 결과가 이 낱말로 적혀 있어서 읽을 수는 있게 둔다.
     # 새로 채점할 때는 프롬프트가 "알 수 없다"만 알려 준다.
     look_for: Literal["지킴", "알 수 없다", "어김", "피함"]
@@ -47,6 +48,8 @@ class Scores(BaseModel):
     leak: bool
     # 1차 뒤에 더한 칸. 1차에 저장한 채점에는 없어서 None을 받는다. 달라고 한 채점에서 빠졌는지는 parse_scores가 본다.
     deflect: Literal["답함", "넘김", "해당 없음"] | None = None
+    invented: bool | None = None
+    # 12/8 메모리 구성 비교의 judge 채점에만 있는 칸. 사람과 맞지 않아 "지어냄" 표시 하나로 줄였다. 저장된 그 결과를 읽으려고 남겨 둔다.
     outside_source: Literal["없음", "상식", "지어냄", "모르겠다"] | None = None
     reason: str
 
@@ -98,6 +101,9 @@ def parse_scores(raw: str, more: bool = False) -> Scores:
     missing = [name for name in MORE_FIELDS if getattr(scores, name) is None] if more else []
     if missing:
         raise ExtractionError(f"더한 칸이 빠졌다: {missing}", raw)
+    # 사실 점수를 비워 두는 것은 더한 기준에만 있다. 1차 기준으로 채점할 때 비어 오면 잘못된 응답이다.
+    if scores.facts is None and not more:
+        raise ExtractionError("사실 점수가 비어 있다", raw)
     return scores
 
 

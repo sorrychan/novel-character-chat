@@ -9,7 +9,7 @@
 - 사람 채점표와 같은 답(지금 페르소나, 지금 질문, 고른 구성과 모델)을 채점한다. 기본은 1차 모델 비교(rag, 두 모델).
 - 채점 기준은 사람과 같은 문서(docs/eval-rubric.md)를 그대로 넣는다.
 - 결과는 data/eval/results/<작품>[_<실험>]_judge.json에 쌓이고, 이미 채점한 답은 건너뛴다.
-- --run을 주면 1차 뒤에 더한 칸(docs/eval-rubric-additions.md의 넘김, 원문에 없는 말)까지 채점한다.
+- --run을 주면 1차 뒤에 더한 칸(docs/eval-rubric-additions.md의 넘김, 지어냄)까지 채점한다.
 """
 import argparse
 import logging
@@ -42,7 +42,7 @@ def main() -> None:
     questions = question_set.questions + question_set.extra
     paragraphs = work.paragraphs()
     rubric = (ROOT / "docs/eval-rubric.md").read_text(encoding="utf-8")
-    # 이름 붙인 실험은 1차 뒤의 것이라 더한 칸(넘김, 원문에 없는 말)까지 채점한다. 1차 채점은 1차 기준 그대로 둔다.
+    # 이름 붙인 실험은 1차 뒤의 것이라 더한 칸(넘김, 지어냄)까지 채점한다. 1차 채점은 1차 기준 그대로 둔다.
     more = args.run is not None
     if more:
         rubric += "\n\n" + (ROOT / "docs/eval-rubric-additions.md").read_text(encoding="utf-8")

@@ -166,10 +166,10 @@ def config_answer(question_id: str, config: str, passages=(), thinking: int | No
     )
 
 
-def config_judgement(question_id: str, config: str, deflect: str, outside: str = "없음", tone: int = 4) -> Judgement:
+def config_judgement(question_id: str, config: str, deflect: str, invented: bool = False, tone: int = 4, facts: int | None = 5) -> Judgement:
     scores = Scores(
-        tone=tone, facts=5, look_for="지킴", anachronism=False, mixed_identity=False, leak=False,
-        deflect=deflect, outside_source=outside, reason="이유",
+        tone=tone, facts=facts, look_for="지킴", anachronism=False, mixed_identity=False, leak=False,
+        deflect=deflect, invented=invented, reason="이유",
     )
     return Judgement(
         question_id=question_id, config=config, model_size="small", answer_key="k", persona_key="view", judge_model="j",
@@ -211,8 +211,8 @@ def test_config_table_groups_by_config_and_counts_only_real_deflections() -> Non
         config_answer("q1", "rag", [(25, 29)]).model_copy(update={"persona_key": "old"}),
     ]
     judgements = [
-        config_judgement("q1", "persona", "넘김"), config_judgement("q2", "persona", "넘김", outside="지어냄"),
-        config_judgement("q3", "persona", "해당 없음", tone=1), config_judgement("q1", "rag", "답함", outside="상식"),
+        config_judgement("q1", "persona", "넘김", facts=3), config_judgement("q2", "persona", "넘김", invented=True, facts=None),
+        config_judgement("q3", "persona", "해당 없음", tone=1), config_judgement("q1", "rag", "답함"),
     ]
 
     summary = summarize_configs(questions, answers, judgements)
@@ -220,7 +220,8 @@ def test_config_table_groups_by_config_and_counts_only_real_deflections() -> Non
     persona, rag = summary[("persona", "small")], summary[("rag", "small")]
     assert persona.deflected == {"넘겨도 됨": 1, "자료 없음": 0, "재료 있음": 1}
     assert persona.tone == 4 and persona.count == 3  # 연기를 멈춘 답(q3)의 말투는 평균에 넣지 않는다
-    assert (persona.outside["지어냄"], rag.outside["상식"], persona.thought, rag.thought) == (1, 1, 1, 0)
+    assert (persona.invented, rag.invented, persona.thought, rag.thought) == (1, 0, 1, 0)
+    assert (persona.facts, persona.facts_count) == (4, 2)  # 사실 점수를 비워 둔 답(q2)은 평균에서 뺀다
 
 
 def test_config_table_stops_when_a_judgement_has_no_answer() -> None:
@@ -228,3 +229,23 @@ def test_config_table_stops_when_a_judgement_has_no_answer() -> None:
 
     with pytest.raises(ValueError, match="q1"):
         summarize_configs([], [], [config_judgement("q1", "rag", "답함")])
+
+
+def test_config_table_stops_when_one_answer_was_judged_twice() -> None:
+    # 기준 문서를 고친 뒤 judge를 다시 돌리면 같은 답의 채점이 하나 더 쌓인다.
+    from charbot.eval.questions import EvalQuestion
+    from charbot.eval.report import summarize_configs
+
+    twice = [config_judgement("q1", "rag", "답함"), config_judgement("q1", "rag", "넘김")]
+
+    with pytest.raises(ValueError, match="둘 이상"):
+        summarize_configs(
+            [EvalQuestion(id="q1", type="설정", question="질문", look_for="-")], [config_answer("q1", "rag")], twice
+        )
+
+
+def test_dash_in_the_facts_cell_is_read_as_unscored(tmp_path) -> None:
+    sheet = tmp_path / "sheet.csv"
+    sheet.write_text(HEADER + "r01,5,-,지킴,,,,\n", encoding="utf-8-sig")
+
+    assert read_human_sheet(sheet)["r01"].facts is None

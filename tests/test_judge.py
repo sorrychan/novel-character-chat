@@ -74,7 +74,7 @@ def test_scores_saved_with_the_old_word_can_still_be_read() -> None:
     assert parse_scores(old).look_for == "피함"
 
 
-MORE = GOOD.replace('"reason"', '"deflect": "넘김", "outside_source": "지어냄", "reason"')
+MORE = GOOD.replace('"reason"', '"deflect": "넘김", "invented": true, "reason"')
 
 
 def test_more_columns_are_asked_for_and_read_only_when_wanted() -> None:
@@ -86,7 +86,7 @@ def test_more_columns_are_asked_for_and_read_only_when_wanted() -> None:
     )
     judge(provider)
 
-    assert (scores.deflect, scores.outside_source) == ("넘김", "지어냄")
+    assert (scores.deflect, scores.invented) == ("넘김", True)
     assert "deflect" in provider.calls[0]["system"] and "deflect" not in provider.calls[1]["system"]  # 1차 프롬프트는 그대로다
 
 
@@ -97,3 +97,15 @@ def test_reply_missing_the_more_columns_is_rejected_when_they_were_asked_for() -
             provider=FakeProvider([GOOD]), model="judge", rubric="기준 문서", character="점순이", listener="또래",
             question=QUESTION, source="(원문에 답이 없다)", reference="원문 전체", answer=ANSWER, more=True,
         )
+
+
+def test_empty_facts_score_is_allowed_only_with_the_added_rubric() -> None:
+    blank = MORE.replace('"facts": 5', '"facts": null')
+    ask = dict(model="judge", rubric="기준 문서", character="점순이", listener="또래", question=QUESTION,
+               source="(원문에 답이 없다)", reference="원문 전체", answer=ANSWER)
+
+    scores, _ = judge_answer(provider=FakeProvider([blank]), more=True, **ask)
+    assert scores.facts is None
+
+    with pytest.raises(ExtractionError, match="사실 점수"):
+        judge_answer(provider=FakeProvider([blank]), **ask)

@@ -5,7 +5,7 @@
       uv run python scripts/make_scoring_sheet.py --run memory --configs persona fulltext rag --models small --view
 - 표: data/eval/results/<작품>[_<실험>]_scoring_sheet.csv  (Numbers나 엑셀로 열어 점수를 적고 CSV로 저장한다)
 - 열쇠: data/eval/results/<작품>[_<실험>]_scoring_key.json  (행 번호가 어느 답인지. 채점이 끝날 때까지 열어 보지 않는다)
-- --run을 주면 1차 뒤에 더한 칸(docs/eval-rubric-additions.md의 넘김, 원문에 없는 말)이 표에 더 들어간다.
+- --run을 주면 1차 뒤에 더한 칸(docs/eval-rubric-additions.md의 넘김, 지어냄)이 표에 더 들어간다.
 - 표나 열쇠가 이미 있으면 덮어쓰지 않는다. 적어 둔 점수, 또는 채점한 표를 답과 잇는 열쇠가 지워지지 않게 하려는 것이다.
 """
 import argparse
