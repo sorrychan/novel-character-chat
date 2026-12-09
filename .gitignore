@@ -15,3 +15,8 @@ __pycache__/
 data/processed/*
 !data/processed/characters.json
 !data/processed/.gitkeep
+
+# 새로 더하는 작품의 원문은 올리지 않는다(2026-12-05에 정함). 한국에서는 보호기간이 끝났어도
+# 미국에서는 발표 후 95년까지 보호될 수 있는 작품이 있어서다. 출처와 받는 방법은 data/raw/SOURCES.md에 적는다.
+# 이미 올린 「동백꽃」과 홈즈는 data/raw 바로 아래에 그대로 둔다.
+data/raw/main/
