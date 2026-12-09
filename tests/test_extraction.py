@@ -75,3 +75,15 @@ def test_focus_adds_instruction_only_when_given() -> None:
     plain, focused = (call["messages"][0].content for call in provider.calls)
     assert "추가 지시" not in plain  # 「동백꽃」 추출에 쓴 프롬프트는 그대로다
     assert "Sherlock Holmes, Dr. Watson" in focused
+
+
+def test_focus_note_is_added_only_when_given() -> None:
+    """홈즈의 프롬프트는 한 글자도 달라지면 안 된다. 저장해 둔 76개 응답이 그 프롬프트의 것이다."""
+    from charbot.extraction.prompts import FOCUS_NOTES, build_user_prompt
+
+    plain = build_user_prompt("제목", "[0] 본문", ["Sherlock Holmes"])
+    noted = build_user_prompt("제목", "[0] 본문", ["유불란"], FOCUS_NOTES["main"])
+
+    assert plain == build_user_prompt("제목", "[0] 본문", ["Sherlock Holmes"], "")
+    assert "유탐정" not in plain and "유탐정" in noted
+    assert noted.index("유탐정") < noted.index("원문:\n")

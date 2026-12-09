@@ -41,11 +41,12 @@ def request_extraction(
     chunk: Chunk,
     max_tokens: int,
     focus: list[str] | None = None,
+    focus_note: str = "",
 ) -> LLMResponse:
     """LLM 호출만 한다. 파싱과 나눠 둔 이유: 응답을 저장해 두면 파싱을 고쳐도 다시 부를 필요가 없다."""
     return provider.generate(
         model=model,
         system=SYSTEM,
-        messages=[Message(role="user", content=build_user_prompt(title, number_paragraphs(chunk), focus))],
+        messages=[Message(role="user", content=build_user_prompt(title, number_paragraphs(chunk), focus, focus_note))],
         max_tokens=max_tokens,
     )

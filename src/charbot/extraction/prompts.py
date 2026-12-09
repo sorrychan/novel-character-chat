@@ -33,11 +33,23 @@ FOCUS = """추가 지시
 - text, summary, description은 원문과 같은 언어로 쓴다. basis의 값은 스키마에 적힌 그대로 쓴다."""
 
 
-def build_user_prompt(title: str, numbered_text: str, focus: list[str] | None = None) -> str:
+# 작품마다 FOCUS 뒤에 덧붙이는 말. 없는 작품(홈즈)은 FOCUS만 쓴다.
+# 「마인」(2026-12-09): 탐정 유불란은 앞부분에서 이선배, 김수일이라는 이름으로 나오고, 같은 사람이라는 것은 열한째 장에서야 밝혀진다.
+# 청크 하나만 보는 모델은 그것을 알 수 없고, 알려 주면 "주어진 원문만 근거로 쓴다"는 규칙을 우리가 먼저 깨게 된다.
+# 그래서 세 이름을 따로 뽑게 하고, 한 사람으로 묶는 일은 병합 단계에서 원문의 그 대목을 근거로 한다.
+FOCUS_NOTES = {
+    "main": (
+        "- 유불란은 '유탐정', '유불란 탐정', '유선생'으로도 불린다. 그렇게 불린 사람도 name은 '유불란'으로 적는다.\n"
+        "- 위 인물들은 서로 같은 사람인지 따지지 말고, 원문에 불린 이름대로 따로 적는다."
+    ),
+}
+
+
+def build_user_prompt(title: str, numbered_text: str, focus: list[str] | None = None, focus_note: str = "") -> str:
     # 스키마를 손으로 다시 적지 않고 Pydantic 모델에서 뽑는다.
     # 모델을 고치면 프롬프트도 같이 바뀌어서 둘이 어긋나지 않는다.
     schema = json.dumps(ExtractionResult.model_json_schema(), ensure_ascii=False)
-    extra = FOCUS.format(names=", ".join(focus)) + "\n\n" if focus else ""
+    extra = FOCUS.format(names=", ".join(focus)) + ("\n" + focus_note if focus_note else "") + "\n\n" if focus else ""
     return (
         f"작품: {title}\n\n"
         f"출력할 JSON의 스키마:\n{schema}\n\n"
