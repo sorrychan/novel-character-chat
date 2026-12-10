@@ -2,6 +2,7 @@
 
 Pydantic은 모양(필드, 타입)만 본다. 내용이 원문에 있는지는 여기서 따로 확인한다.
 """
+import unicodedata
 from collections.abc import Iterator
 from typing import Literal
 
@@ -51,3 +52,30 @@ def check_evidence(result: ExtractionResult, paragraphs: list[str]) -> list[Evid
             EvidenceProblem(where=where, quote=ev.quote, para=ev.para, kind=kind, found_in=found_in)
         )
     return problems
+
+
+def locate_quote(quote: str, paragraph: str) -> str | None:
+    """구절이 문단에 표기만 다르게 들어 있으면, 문단에 적힌 글자 그대로를 잘라 돌려준다. 없으면 None.
+
+    「마인」에서 원문 대조에 실패한 근거 20개 중 19개가 내용이 아니라 표기 차이였다(2026-12-10).
+    - 원문의 한자 일부가 호환용 구역 코드(U+F900~)인데 모델은 보통 한자 코드로 옮겼다. 눈으로는 같은 글자다.
+    - 원문은 낱말 중간이 띄어진 곳이 많은데("오 첨 지였지요") 모델이 붙여서 옮겼다.
+    대조 검사(check_evidence)를 느슨하게 바꾸면 모델이 고친 글이 기록에 남는다. 그래서 검사는 그대로 두고,
+    한자 코드와 공백을 무시하고 자리만 찾은 뒤 원문 글자를 가져온다. 기록에 남는 인용은 전부 원문 그대로가 된다.
+    """
+    if quote in paragraph:
+        return quote
+    # 문단을 한 글자씩 정규화하면서, 정규화된 글자가 원문의 몇 번째 글자에서 왔는지 적어 둔다.
+    folded: list[str] = []
+    origin: list[int] = []
+    for index, char in enumerate(paragraph):
+        if char.isspace():
+            continue
+        for piece in unicodedata.normalize("NFKC", char):
+            folded.append(piece)
+            origin.append(index)
+    target = "".join(unicodedata.normalize("NFKC", quote).split())
+    start = "".join(folded).find(target) if target else -1
+    if start == -1:
+        return None
+    return paragraph[origin[start] : origin[start + len(target) - 1] + 1]

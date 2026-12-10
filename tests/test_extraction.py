@@ -87,3 +87,15 @@ def test_focus_note_is_added_only_when_given() -> None:
     assert plain == build_user_prompt("제목", "[0] 본문", ["Sherlock Holmes"], "")
     assert "유탐정" not in plain and "유탐정" in noted
     assert noted.index("유탐정") < noted.index("원문:\n")
+
+
+def test_locate_quote_returns_the_source_spelling() -> None:
+    """표기만 다른 인용은 원문 글자로 되돌리고, 내용이 다른 인용은 살리지 않는다."""
+    from charbot.extraction.evidence import locate_quote
+
+    paragraph = "그 때 그「택시」의 운전수가 오 첨 지였지요. 명탐정 유불란(劉不亂)씨였다."
+
+    assert locate_quote("운전수가 오 첨지였지요.", paragraph) == "운전수가 오 첨 지였지요."
+    assert locate_quote("유불란(劉不亂)씨", paragraph) == "유불란(劉不亂)씨"
+    assert locate_quote("운전수가 오 첨 지였지요.", paragraph) == "운전수가 오 첨 지였지요."
+    assert locate_quote("운전수가 박 첨지였지요.", paragraph) is None
