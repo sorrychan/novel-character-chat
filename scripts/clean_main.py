@@ -18,6 +18,15 @@
 그래서 「동백꽃」의 줄 잇기처럼, 어느 것이 장 제목인지는 사람이 읽을 수 있는 표에 적고 스크립트는 그대로 따르게 했다.
 표의 제목이 원문에 차례대로 다 있지 않으면 멈춘다.
 
+표를 만들 때도 두 번 더 틀렸고, 추출과 병합을 다 돌린 뒤에야 알았다(2026-12-10).
+- 장 제목 일곱을 놓쳐 서른 장을 스물넷으로 갈랐다. 읽기를 꺾쇠가 아니라 둥근 괄호에 넣은 제목("大空(대공)의 惡魔( 악마)"),
+  한자로 시작하지 않는 제목("「로미오」와 「 쥴리엣 」", "제사차[第四次]의 참극"), 줄 가운데에 든 제목("罪惡( 죄악) 의 실마리")이었다.
+  위키문헌 「마인」의 차례(29장)와 맞춰 보고 찾았다. 위키문헌에는 "魔術師" 장이 따로 없고 둘째 장에 들어 있다. 우리는 받은 파일을 따른다.
+- 둘째 편에 다른 작품의 글이 끼어 있다. "새로운 幻影[ 환영]"이라는 제목과 그 뒤 134문단은 「마인」이 아니라
+  같은 작가의 「백조의 곡」의 한 장이다(위키문헌 「백조의 곡」의 같은 제목 장과 앞부분이 일치한다). 병합된 사건 목록에
+  처음 보는 인물(영훈, 은주)이 나와서 알았다. 표의 work 칸에 어느 작품인지 적고, 「마인」이 아닌 대목은 파일로 쓰지 않는다.
+  끼어든 자리에서 「마인」의 글이 빠졌는지는 알 수 없다. 위키문헌 「마인」도 같은 글이 같은 자리에 끼어 있어 견줄 판이 없다.
+
 실행: uv run python scripts/clean_main.py
 """
 import csv
@@ -87,18 +96,22 @@ def main() -> None:
 
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("[0-9]*.txt"):
-        old.unlink()  # 편을 더 받아 다시 돌릴 때 장 번호가 밀려 옛 파일이 남는 일이 없게 한다
-    # 파일 이름에 쓸 한글 제목. 제목에서 자동으로 만들면 "의 오변호사의추리"처럼 어긋나는 것이 있어 표에 적었다.
-    names = [row["name"] for row in rows]
-    for number, ((heading, paragraphs), name) in enumerate(zip(chapters, names, strict=True), 1):
+        old.unlink()  # 장을 더 찾아 다시 돌릴 때 장 번호가 밀려 옛 파일이 남는 일이 없게 한다
+    number = total = count = 0
+    for (heading, paragraphs), row in zip(chapters, rows, strict=True):
         if not paragraphs:
             raise SystemExit(f"{heading}: 본문이 없는 장이다(제목을 잘못 짚었을 수 있다)")
-        path = OUT / f"{number:02d}_{name.replace(' ', '_')}.txt"
+        size = sum(map(len, paragraphs))
+        if row["work"] != "마인":
+            # 다른 작품의 글이 끼어든 대목이다. 파일로 쓰지 않아서 추출에도 검색에도 들어가지 않는다.
+            print(f"  (뺌) {row['name']}: 「{row['work']}」의 글이다. 문단 {len(paragraphs)}개, {size:,}자")
+            continue
+        number, total, count = number + 1, total + size, count + len(paragraphs)
+        # 파일 이름에 쓸 한글 제목은 표에 적었다. 제목에서 자동으로 만들면 "의 오변호사의추리"처럼 어긋나는 것이 있다.
+        path = OUT / f"{number:02d}_{row['name'].replace(' ', '_')}.txt"
         path.write_text("\n\n".join([heading, *paragraphs]) + "\n", encoding="utf-8")
-        print(f"  {path.name}: 문단 {len(paragraphs)}개, {sum(map(len, paragraphs)):,}자")
-    total = sum(len(p) for _, ps in chapters for p in ps)
-    print(f"장 {len(chapters)}개, 문단 {sum(len(ps) for _, ps in chapters)}개, {total:,}자 → {OUT.relative_to(ROOT)}")
-
+        print(f"  {path.name}: 문단 {len(paragraphs)}개, {size:,}자")
+    print(f"장 {number}개, 문단 {count}개, {total:,}자 → {OUT.relative_to(ROOT)}")
 
 if __name__ == "__main__":
     main()

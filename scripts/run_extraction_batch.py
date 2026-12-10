@@ -1,10 +1,10 @@
-"""긴 작품을 청크로 나눠 추출한다(청크 하나에 LLM 호출 1번. 홈즈 12편은 76번, 「마인」은 133번).
+"""긴 작품을 청크로 나눠 추출한다(청크 하나에 LLM 호출 1번. 홈즈 12편은 76번, 「마인」은 134번).
 
 실행 순서
   uv run python scripts/run_extraction_batch.py large --limit 3    # 먼저 3개만 시험
   uv run python scripts/run_extraction_batch.py large              # 나머지 전부
   uv run python scripts/run_extraction_batch.py large --work main --dry-run                    # 「마인」: 청크 수만 본다
-  uv run python scripts/run_extraction_batch.py large --work main --chapter 08 --limit 3       # 「마인」: 유불란이 처음 나오는 장으로 시험
+  uv run python scripts/run_extraction_batch.py large --work main --chapter 09 --limit 3       # 「마인」: 유불란이 처음 나오는 장으로 시험
 
 - 청크마다 응답을 파일로 저장한다. 다시 실행하면 저장된 청크는 건너뛰므로 중간에 끊겨도 이어서 할 수 있다.
 - 여러 개를 동시에 보낸다(기본 4개). 하나씩 보내면 한 시간 넘게 걸린다.
