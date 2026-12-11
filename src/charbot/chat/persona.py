@@ -3,10 +3,24 @@
 LLM을 부르지 않고 코드로 조립한다. 같은 입력이면 늘 같은 페르소나가 나와야
 모델 비교에서 "같은 페르소나 프롬프트" 조건을 지킬 수 있고, 키 없이 테스트할 수 있다.
 """
+import json
 import re
+from pathlib import Path
 
 from charbot.chat import prompts
 from charbot.extraction.schemas import Character, ExtractionResult, Fact
+
+
+def load_record(processed: Path, source: str) -> dict:
+    """작품 하나의 합쳐진 추출 기록을 읽는다. processed는 data/processed 폴더다.
+
+    「동백꽃」과 홈즈의 기록은 저장소에 올리는 characters.json에 함께 들어 있다.
+    「마인」의 기록은 원문 구절이 수백 개 들어 있어서 저장소에 올리지 않는 자리(data/processed/main)에 따로 쓴다(2026-12-10).
+    그래서 작품 폴더에 기록이 있으면 그것을 먼저 읽는다.
+    """
+    own = processed / source / "characters.json"
+    path = own if own.exists() else processed / "characters.json"
+    return json.loads(path.read_text(encoding="utf-8"))[source]
 
 
 def _lines(facts: list[Fact], *, judged: bool) -> list[str]:

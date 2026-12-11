@@ -1,6 +1,7 @@
 """터미널에서 캐릭터와 대화한다. 한 번 말할 때마다 LLM을 1번 부른다.
 
-실행: uv run python scripts/chat_cli.py small         # 페르소나만
+실행: uv run python scripts/chat_cli.py small         # 페르소나만 (점순이)
+      uv run python scripts/chat_cli.py small yubullan         # 유불란과 대화한다. 아래 옵션은 인물과 상관없이 같다
       uv run python scripts/chat_cli.py small rag     # 페르소나 + 원문 검색 (large도 같다)
       uv run python scripts/chat_cli.py small rag summary   # + 대화 요약
       uv run python scripts/chat_cli.py small rag stream    # 답을 글자가 오는 대로 찍는다
@@ -15,7 +16,7 @@ from pathlib import Path
 from charbot.chat.engine import ChatEngine, Retract
 from charbot.chat.guard import check_jeomsun
 from charbot.chat import prompts
-from charbot.chat.persona import build_persona
+from charbot.chat.persona import build_persona, load_record
 from charbot.config import get_settings
 from charbot.extraction.chunking import RETRIEVAL_KO
 from charbot.extraction.schemas import ExtractionResult
@@ -27,7 +28,15 @@ logging.basicConfig(level=logging.INFO, format="    (%(message)s)")
 logging.getLogger("httpx2").setLevel(logging.WARNING)
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE, NAME, LISTENER = "dongbaekkot", "점순이", "동리에 새로 이사 온 또래"
+# 대화할 수 있는 인물. 처음에는 점순이가 상수로 박혀 있었고, 유불란을 더하면서 표로 바꿨다(2026-12-11).
+# check: 답을 내보내기 전에 코드로 하는 검사. 유불란은 외래어와 한자를 쓰는 사람이라 점순이의 검사(한글만)를 쓸 수 없고, 아직 없다.
+# fallback: 검사에 두 번 걸렸을 때 대신 내보내는 말. 인물의 말투로 미리 써 둔다.
+CHARACTERS = {
+    "jeomsun": {"source": "dongbaekkot", "name": "점순이", "listener": "동리에 새로 이사 온 또래",
+                "check": check_jeomsun, "fallback": prompts.FALLBACK_REPLY},
+    "yubullan": {"source": "main", "name": "유불란", "listener": "사건이 끝난 뒤 찾아온 처음 보는 손님",
+                 "check": None, "fallback": "실례지만, 다시 한 번 말씀해 주시겠읍니까?"},
+}
 
 
 def main() -> None:
@@ -35,10 +44,14 @@ def main() -> None:
     settings = get_settings()
     model = {"small": settings.model_small, "large": settings.model_large}[size]
 
-    work = json.loads((ROOT / "data/processed/characters.json").read_text(encoding="utf-8"))[SOURCE]
-    # 서버와 같은 페르소나를 쓴다: 기록을 인물의 눈으로 옮긴 것(12/5).
+    who = next((word for word in sys.argv[2:] if word in CHARACTERS), "jeomsun")
+    character = CHARACTERS[who]
+    SOURCE, NAME, LISTENER = character["source"], character["name"], character["listener"]
+    work = load_record(ROOT / "data/processed", SOURCE)
+    # 점순이는 서버와 같은 페르소나를 쓴다: 기록을 인물의 눈으로 옮긴 것(12/5). 옮기는 표가 없는 인물은 기록 그대로다.
     persona = build_persona(
-        work["title"], ExtractionResult.model_validate(work), NAME, LISTENER, view=prompts.VIEW_SHIFTS[(SOURCE, NAME)]
+        work["title"], ExtractionResult.model_validate(work), NAME, LISTENER,
+        prompts.PACKS[prompts.WORK_LANGUAGE[SOURCE]], prompts.VIEW_SHIFTS.get((SOURCE, NAME)),
     )
     use_rag = "rag" in sys.argv[2:]
     retriever = None
@@ -56,7 +69,8 @@ def main() -> None:
         if use_summary
         else {}
     )
-    engine = ChatEngine(AnthropicProvider(), model, persona, retriever=retriever, reply_check=check_jeomsun, **summary_options)
+    engine = ChatEngine(AnthropicProvider(), model, persona, retriever=retriever, reply_check=character["check"],
+                        fallback_reply=character["fallback"], **summary_options)
 
     print(f"{NAME}와 대화한다({model}, 원문 검색 {'켬' if use_rag else '끔'}, 요약 {'켬' if use_summary else '끔'}). 빈 줄에서 Enter를 치면 끝난다.\n")
     turns = []
