@@ -6,9 +6,9 @@
 import pytest
 from pydantic import ValidationError
 
-from charbot.config import Settings
+from charbot.config import DatabaseSettings, Settings
 
-NAMES = ["ANTHROPIC_API_KEY", "MODEL_SMALL", "MODEL_LARGE", "MODEL_JUDGE"]
+NAMES = ["ANTHROPIC_API_KEY", "MODEL_SMALL", "MODEL_LARGE", "MODEL_JUDGE", "DATABASE_URL"]
 
 
 @pytest.fixture(autouse=True)
@@ -50,3 +50,22 @@ def test_api_key_is_masked_when_printed(monkeypatch: pytest.MonkeyPatch) -> None
 
     assert "test-value" not in repr(settings.anthropic_api_key)
     assert settings.anthropic_api_key.get_secret_value() == "test-value"
+
+
+def test_one_env_file_serves_both_settings(tmp_path) -> None:
+    """2026-12-12: .env에 DATABASE_URL을 더하면 Settings가 모르는 이름이라며 멈췄다. 이제 각자 제 값만 읽는다."""
+    env = tmp_path / ".env"
+    env.write_text("\n".join(f"{name}=test-{name.lower()}" for name in NAMES), encoding="utf-8")
+
+    assert Settings(_env_file=env).model_small == "test-model_small"
+    assert DatabaseSettings(_env_file=env).database_url.get_secret_value() == "test-database_url"
+
+
+def test_database_settings_need_no_api_key(tmp_path) -> None:
+    """마이그레이션은 API 키 없이 돌아야 한다."""
+    env = tmp_path / ".env"
+    env.write_text("DATABASE_URL=postgresql+psycopg://user:secret@localhost/db", encoding="utf-8")
+
+    settings = DatabaseSettings(_env_file=env)
+
+    assert "secret" not in repr(settings)  # 주소에 든 비밀번호가 로그에 찍히지 않는다
