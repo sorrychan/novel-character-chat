@@ -1,0 +1,29 @@
+# 개발용 PostgreSQL. 켜기: docker compose up -d --wait / 끄기: docker compose down
+# 주의: docker compose down -v 는 볼륨까지 지운다. 대화 기록이 모두 사라진다.
+services:
+  db:
+    # 버전을 끝까지 적는다. latest로 두면 어느 날 메이저 버전이 올라가고, 그러면 예전 데이터 폴더를 읽지 못한다.
+    image: postgres:18.7
+    environment:
+      # 내 컴퓨터 안에서만 여는 개발용 값이라 그대로 적는다(.env.example의 DATABASE_URL과 같다).
+      # 볼륨이 비어 있는 첫 실행 때만 쓰인다. 나중에 여기만 고쳐도 이미 만든 DB의 비밀번호는 바뀌지 않는다.
+      POSTGRES_USER: charbot
+      POSTGRES_PASSWORD: charbot
+      POSTGRES_DB: charbot
+    ports:
+      # 앞에 127.0.0.1을 붙여야 이 컴퓨터에서만 접속된다. "5432:5432"로 적으면 같은 네트워크의 다른 기기에도 열린다.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # 컨테이너를 지워도 데이터가 남게 볼륨에 둔다.
+      # 18부터 경로가 /var/lib/postgresql 이다. 17 이하 예제에 나오는 /var/lib/postgresql/data 를 쓰면 안 된다.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      # 컨테이너가 떴다고 DB가 접속을 받는 것은 아니다. 받을 준비가 됐는지 따로 확인한다.
+      # -h 127.0.0.1: 첫 실행 때 초기화용 임시 서버는 TCP를 열지 않는다. 그것을 준비된 것으로 착각하지 않으려고 TCP로 묻는다.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "charbot", "-d", "charbot"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:
