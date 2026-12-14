@@ -58,7 +58,7 @@
   - `MODEL_JUDGE`: 채점용. 비교 대상보다 상위 모델을 쓴다.
 - 임베딩: 로컬 다국어 임베딩 모델(외부 임베딩 API를 쓰지 않는다). 구체적인 모델은 RAG 단계에서 근대 국어 표기 문장과 영어 원문 문장으로 확인하고 고른다.
 - 검색: numpy 코사인 유사도로 시작한다. 작품 분량이 크지 않아 벡터 DB가 필요 없다.
-- 저장: 대화 기록은 SQLite에서 PostgreSQL로 옮기는 중이다(12/12 시작). `ChatStore`의 안쪽을 바꾸기 전까지 서버는 SQLite를 쓴다. 평가 결과는 JSON 파일에 둔다.
+- 저장: 대화 기록은 PostgreSQL(Docker Compose로 띄운다, 12/14에 SQLite에서 옮겼다). 테이블은 SQLAlchemy 모델과 Alembic 마이그레이션으로 관리한다. 평가 결과는 JSON 파일에 둔다.
 
 ## 비용 규칙
 
@@ -80,7 +80,8 @@ src/charbot/
   retrieval/       임베딩, 원문 검색
   chat/            페르소나 구성, 3단 메모리, 대화 엔진
   eval/            질문 세트 로딩, 실행, judge, 비교표 생성
-  storage/         대화 기록(SQLite, PostgreSQL로 옮기는 중)
+  storage/         대화 기록(PostgreSQL), 테이블 정의, 예전 SQLite 기록 옮기기
+migrations/        Alembic 마이그레이션
   api/             FastAPI 앱과 라우터
 scripts/           CLI 진입점(스모크 테스트, 추출 실행, 평가 실행)
 tests/             pytest
@@ -95,6 +96,8 @@ app/               Flutter 클라이언트(1차에서는 만들지 않았다)
 
 ```bash
 uv sync                                         # 의존성 설치
+docker compose up -d --wait                     # 개발용 PostgreSQL 켜기(테스트에도 필요하다)
+uv run alembic upgrade head                     # 테이블을 최신 모양으로
 uv run pytest -m "not live"                     # API를 실제로 부르지 않는 테스트(기본)
 uv run pytest -m live                           # 실제 API 호출 테스트(비용 발생)
 uv run uvicorn charbot.api.main:app --reload    # 서버 실행

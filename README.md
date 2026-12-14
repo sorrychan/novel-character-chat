@@ -163,12 +163,14 @@ IP 권리를 존중하기 위해 만료 저작물만 사용한다. 작가가 196
 
 ## 실행 방법
 
-Python 3.11 이상과 [uv](https://docs.astral.sh/uv/)가 필요하다.
+Python 3.11 이상, [uv](https://docs.astral.sh/uv/), Docker(Compose 포함)가 필요하다. 대화 기록은 PostgreSQL에 둔다.
 
 ```bash
 uv sync
 cp .env.example .env            # ANTHROPIC_API_KEY를 채운다
-uv run pytest -m "not live"     # API를 부르지 않는 테스트. 키 없이 돈다
+docker compose up -d --wait     # 개발용 PostgreSQL
+uv run alembic upgrade head     # 테이블 만들기
+uv run pytest -m "not live"     # API를 부르지 않는 테스트. 키 없이 돌지만 PostgreSQL은 켜져 있어야 한다
 ```
 
 ```bash

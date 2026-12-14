@@ -48,7 +48,7 @@ flowchart TD
 
     API["FastAPI<br/>POST /chat, /chat/stream(SSE)"] --> ENGINE
     GUARD -- "통과한 답만" --> API
-    ENGINE --> DB[("SQLite<br/>대화 기록")]
+    ENGINE --> DB[("PostgreSQL<br/>대화 기록")]
     APP["채팅 화면<br/>서버의 / (chat.html)"] --> API
     PROVIDER["providers/<br/>Provider 인터페이스 (완료)<br/>generate, stream"]
     EXT -.-> PROVIDER

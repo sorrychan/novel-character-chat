@@ -53,6 +53,7 @@ def _real_dependencies() -> dict:
     from charbot.providers import AnthropicProvider
     from charbot.retrieval.embedder import EMBEDDING_MODEL, EMBEDDING_QUERY_KWARGS, LocalEmbedder
     from charbot.retrieval.retriever import build_retriever
+    from charbot.storage.db import make_engine
 
     settings = get_settings()
     work = json.loads((ROOT / "data/processed/characters.json").read_text(encoding="utf-8"))[SOURCE]
@@ -63,7 +64,8 @@ def _real_dependencies() -> dict:
 
     return {
         "provider": AnthropicProvider(),
-        "store": ChatStore(ROOT / "data/processed/charbot.sqlite"),
+        # 대화 기록은 PostgreSQL에 둔다(2026-12-14). 먼저 `docker compose up -d --wait`와 `uv run alembic upgrade head`.
+        "store": ChatStore(make_engine()),
         # 기록을 인물의 눈으로 옮긴 페르소나를 쓴다(12/5). 평가 실행기(eval/works.py)는 옮기지 않은 페르소나 그대로다.
         # 이미 채점한 답과 같은 조건으로 남겨 두려는 것이라, 화면의 점순이와 평가표의 점순이는 이만큼 다르다.
         "persona": build_persona(
