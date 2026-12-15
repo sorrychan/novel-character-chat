@@ -1,11 +1,11 @@
 """PostgreSQL 테이블 정의(2026-12-12). 마이그레이션은 이 파일과 실제 DB를 비교해서 만든다.
 
 여기를 고친다고 DB가 바뀌지는 않는다. 고친 뒤 migrations/에 마이그레이션을 만들어 적용해야 바뀐다.
-ChatStore는 아직 이 정의를 쓰지 않는다. 지금 서버는 chat_store.py의 SQLite로 돈다.
+2026-12-14부터 ChatStore가 이 정의로 PostgreSQL에 읽고 쓴다.
 """
 from datetime import datetime
 
-from sqlalchemy import BigInteger, CheckConstraint, DateTime, ForeignKey, Identity, MetaData, Text, func
+from sqlalchemy import BigInteger, CheckConstraint, DateTime, ForeignKey, Identity, Index, MetaData, Text, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -45,12 +45,19 @@ class ConversationRow(Base):
 class MessageRow(Base):
     """대화 속의 말 하나. 여러 개인 쪽이라 이쪽이 대화 번호를 든다.
 
-    conversation_id에 인덱스가 없다. PostgreSQL은 외래 키에 인덱스를 저절로 만들지 않는다.
-    일부러 비워 두고, 인덱스를 걸기 전과 뒤를 잰 다음에 넣는다.
+    PostgreSQL은 외래 키에 인덱스를 저절로 만들지 않는다. 처음에는 일부러 비워 두고 잰 다음에 넣었다(2026-12-14).
+    대화 1만 개(말 20만 개)에서 한 대화의 말을 꺼내는 데 표 전체를 훑어 4.6ms가 들었다. 숫자는 docs/experiments.md.
+    한 열(conversation_id)로만 건다. 처음에는 (conversation_id, id) 두 열로 걸면 번호 순서로 이미 정리돼 있어
+    따로 정렬하지 않을 거라 보고 그렇게 만들었다. 재 보니 PostgreSQL은 두 열 인덱스가 있어도 찾은 20줄을 따로 정렬했고
+    (20줄 정렬은 거의 공짜라서), 시간은 한 열과 같았으며(0.02ms) 인덱스 크기만 8.5MB 대 1.5MB로 컸다.
+    한 열 인덱스는 같은 값이 되풀이되면 한 번만 적어 두는데(중복 제거), 두 열은 (대화, 번호) 짝이 모두 달라 그러지 못한다.
     """
 
     __tablename__ = "messages"
-    __table_args__ = (CheckConstraint("role IN ('user', 'assistant')", name="role"),)
+    __table_args__ = (
+        CheckConstraint("role IN ('user', 'assistant')", name="role"),
+        Index(None, "conversation_id"),  # 이름은 Base의 규칙대로 ix_messages_conversation_id
+    )
 
     id: Mapped[int] = mapped_column(Identity(always=False), primary_key=True)
     conversation_id: Mapped[int] = mapped_column(ForeignKey("conversations.id"))
@@ -64,7 +71,12 @@ class MessageRow(Base):
 
 
 class DiscardedReplyRow(Base):
-    """검사에 걸려 버린 답. 답 하나에 0개 이상이라 이쪽이 메시지 번호를 든다."""
+    """검사에 걸려 버린 답. 답 하나에 0개 이상이라 이쪽이 메시지 번호를 든다.
+
+    여기에는 인덱스를 걸지 않았다(2026-12-14). 답이 걸려 버려지는 일이 드물어 표가 작고,
+    대화 1만 개에 버린 답 1천 개를 넣어 재 보니 표 전체를 훑어도 0.03ms였다. 인덱스는 넣을 때마다 함께 고쳐야 해서 공짜가 아니다.
+    대화를 지우는 기능이 생기면 다시 본다. 대화를 지울 때 이 표에서 그 대화를 가리키는 줄을 찾느라 표 전체를 훑는다.
+    """
 
     __tablename__ = "discarded_replies"
     __table_args__ = (CheckConstraint("checker IN ('code', 'llm')", name="checker"),)
