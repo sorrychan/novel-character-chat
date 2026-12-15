@@ -10,7 +10,7 @@
     SELECT checker, count(*) FROM discarded_replies GROUP BY checker;
     SELECT reason, content FROM discarded_replies;
 """
-from sqlalchemy import Engine, select
+from sqlalchemy import Engine, Select, select
 from sqlalchemy.orm import Session
 
 from pydantic import BaseModel
@@ -24,6 +24,27 @@ class Conversation(BaseModel):
     id: int
     model: str  # "small" 또는 "large". 대화 도중에 모델이 바뀌지 않게 대화에 묶어 둔다.
     rag: bool
+
+
+def messages_query(conversation_id: int) -> Select:
+    """한 대화의 말을 말한 순서대로. 번호 순서가 곧 말한 순서다(한 대화의 턴은 차례로 들어온다).
+
+    메서드 밖에 둔 이유(2026-12-14): 인덱스 전후를 잴 때(scripts/explain_messages.py) 서버가 실제로 보내는 쿼리와 똑같은 것을 재려고.
+    """
+    return (
+        select(MessageRow.role, MessageRow.content)
+        .where(MessageRow.conversation_id == conversation_id)
+        .order_by(MessageRow.id)
+    )
+
+
+def discarded_query(conversation_id: int) -> Select:
+    """한 대화에서 버린 답들을 버린 순서대로."""
+    return (
+        select(DiscardedReplyRow.content, DiscardedReplyRow.reason, DiscardedReplyRow.checker)
+        .where(DiscardedReplyRow.conversation_id == conversation_id)
+        .order_by(DiscardedReplyRow.id)
+    )
 
 
 class ChatStore:
@@ -71,20 +92,9 @@ class ChatStore:
 
     def discarded(self, conversation_id: int) -> list[tuple[str, str, str]]:
         """이 대화에서 버린 답들: (버린 글, 걸린 이유, 검사)."""
-        query = (
-            select(DiscardedReplyRow.content, DiscardedReplyRow.reason, DiscardedReplyRow.checker)
-            .where(DiscardedReplyRow.conversation_id == conversation_id)
-            .order_by(DiscardedReplyRow.id)
-        )
         with Session(self._engine) as session:
-            return [tuple(row) for row in session.execute(query)]
+            return [tuple(row) for row in session.execute(discarded_query(conversation_id))]
 
     def messages(self, conversation_id: int) -> list[Message]:
-        # 번호 순서가 곧 말한 순서다. 한 대화의 턴은 차례로 들어오므로 대화 안에서는 번호가 섞이지 않는다.
-        query = (
-            select(MessageRow.role, MessageRow.content)
-            .where(MessageRow.conversation_id == conversation_id)
-            .order_by(MessageRow.id)
-        )
         with Session(self._engine) as session:
-            return [Message(role=role, content=content) for role, content in session.execute(query)]
+            return [Message(role=role, content=content) for role, content in session.execute(messages_query(conversation_id))]
