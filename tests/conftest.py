@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TEST_DATABASE_URL = os.environ.get(
     "TEST_DATABASE_URL", "postgresql+psycopg://charbot:charbot@127.0.0.1:5432/charbot_test"
 )
-TABLES = "discarded_replies, messages, conversations"
+TABLES = "discarded_replies, messages, conversations, users"
 
 
 def _create_database_if_missing(url: str) -> None:

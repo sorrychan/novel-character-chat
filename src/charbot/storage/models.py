@@ -29,6 +29,23 @@ class Base(DeclarativeBase):
     }
 
 
+class UserRow(Base):
+    """가입한 사람(2026-12-16, 서버 확장 4단계). 대화의 주인은 5단계에서 잇는다. 지금은 어느 표도 이 표를 가리키지 않는다."""
+
+    __tablename__ = "users"
+    # 대문자가 섞인 이메일은 DB가 거절한다. PostgreSQL은 A@b.com과 a@b.com을 다른 글자로 봐서,
+    # UNIQUE만 있으면 같은 사람이 두 번 가입할 수 있다. 소문자로 바꾸는 일은 가입 코드가 하고, 여기는 빠뜨렸을 때의 마지막 문이다.
+    __table_args__ = (CheckConstraint("email = lower(email)", name="email_lower"),)
+
+    id: Mapped[int] = mapped_column(Identity(always=False), primary_key=True)
+    # 코드에서 "이미 있나" 확인하고 넣으면, 동시에 온 가입 두 개가 둘 다 확인을 통과할 수 있다. 그래서 DB가 막는다.
+    # UNIQUE는 인덱스를 저절로 만든다. 로그인할 때 이메일로 찾는 쿼리가 이 인덱스를 쓸 수 있어 따로 걸지 않는다.
+    email: Mapped[str] = mapped_column(unique=True)
+    # 비밀번호가 아니라 해시다. 이름을 password로 하면 원래 비밀번호를 넣는 실수를 하기 쉽다.
+    password_hash: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
 class ConversationRow(Base):
     """대화 하나. 클래스 이름에 Row를 붙인 이유: chat_store.py의 Conversation(API로 오가는 값)과 헷갈리지 않으려고."""
 
