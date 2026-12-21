@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>감자네 서버</title>
-<meta name="claude:search" content="백엔드 실무를 게임처럼 배우는 한국어 강좌. 지하 창고부터 옥상까지 층마다 Docker, SQL, 트랜잭션, 인덱스, API, 로그인, 장애 대응을 다룬다. 강의를 읽고, 직접 조작하고, AI가 쓴 코드를 검토하고, 이어지는 장애 상황을 풀고, 개념을 문장 카드로 조립해 설명한다. 틀린 문제는 복습 노트에 모이고, 공부하면 감자를 캐서 도감에 모으고, 캔 감자가 발전소에서 전기를 만든다. 노란 하늘 아래 건물 단면과 감자 캐릭터가 보인다.">
+<meta name="claude:search" content="백엔드 실무를 게임처럼 배우는 한국어 강좌. 지하 창고부터 옥상까지 층마다 Docker, SQL, 트랜잭션, 인덱스, API, 로그인, 장애 대응을 다룬다. 강의를 읽고, 직접 조작하고, AI가 쓴 코드를 검토하고, 이어지는 장애 상황을 풀고, 개념 설명과 실무 글을 문장 카드로 조립한다. 틀린 문제는 복습 노트에 모이고, 공부하면 감자를 캐서 도감에 모으고, 캔 감자가 발전소에서 전기를 만든다. 노란 하늘 아래 건물 단면과 감자 캐릭터가 보인다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap">
@@ -376,7 +376,7 @@ let snd=false,ac;try{snd=localStorage.getItem('potato-sound')=='1'}catch(e){}
 const beep=(...fs)=>{if(!snd)return;try{ac??=new AudioContext;fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)})}catch(e){}};
 
 const ICON={plant:'<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>',home:'<path d="M4 21V8l8-5 8 5v13zM9 21v-6h6v6M8 10h3M13 10h3"/>',note:'<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>',iv:'<path d="M3 4h18v12h-9l-5 5v-5H3zM8 10h8"/>',dex:'<path d="M12 8c6-1 8 3 8 7s-3 6-8 6-8-2-8-6 2-8 8-7zM12 8c0-3 2-5 5-5M9 13v1M15 13v1"/>',log:'<path d="M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z"/>'};
-const NAV=[['home','건물'],['plant','발전소'],['note','복습 노트'],['dex','감자 도감'],['log','기록']];
+const NAV=[['home','건물'],['plant','발전소'],['note','복습 노트'],['iv','글쓰기 연습'],['dex','감자 도감'],['log','기록']];
 const go=v=>({home,plant,note,iv,dex,log})[v]();
 function shell(v,h){const keep=view==v;view=v;run=cur=null;const n=due().length,r=ripe().length;
  put(`<div id="shell"><nav aria-label="메뉴">${NAV.map(([k,t])=>`<button data-go="${k}" ${k==v?'aria-current="page"':''} class="${k=='note'&&n||k=='dex'&&r||k=='plant'&&flow()>=cap()?'new':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${t}</button>`).join('')}</nav>${h}</div>`,keep?0:1);on('[data-go]',x=>go(x.dataset.go))}
@@ -386,7 +386,7 @@ let at=null;
 function home(){const next=FLOORS.find(f=>got(f)<steps(f)),d=due().length,r=ripe().length,t=S.days[day()]||0,mine=DEX.filter(x=>S.have[x[0]]).slice(-3);
  shell('home',`<div id="home"><div class="sky" aria-hidden="true"><i class="sun"></i>${[[9,0,1],[24,-34,.7],[52,-52,.85]].map(([y,w,z])=>`<i class="cloud" style="top:${y}%;animation-delay:${w}s;scale:${z}"></i>`).join('')}</div><header class="side"><h1>감자네 서버</h1><p>지하 창고부터 옥상까지, 배우고 만져 보고 장애를 고치며 한 층씩 불을 켜세요.</p><div class="nums"><div><b>${streak()}일</b>연속 공부</div><div><b>${total()}점</b>${rank().n}</div></div>
  <div class="goal">${t>=GOAL?`오늘 목표를 채웠어요 (${t}점)`:`오늘 목표 ${GOAL}점 중 ${t}점`}<div><i style="width:${Math.min(100,t/GOAL*100)}%"></i></div></div>
- ${r?`<button class="btn" id="dig">감자 ${r}개가 다 자랐어요. 캐러 가기</button>`:d?`<button class="btn" id="rev">오늘 복습 ${Math.min(d,15)}문제 풀기</button>`:next?`<button class="btn" id="go">${next.floor} ${next.name} ${got(next)?'이어 하기':'들어가기'}</button>`:'<p>모든 층에 불이 켜졌어요. 복습 노트에서 헷갈린 문제를 다시 풀어 보세요.</p>'}<p class="save">${where}</p>${themeUI()}${potato(next?'ok':'joy','hero')}</header>
+ ${r?`<button class="btn" id="dig">감자 ${r}개가 다 자랐어요. 캐러 가기</button>`:d?`<button class="btn" id="rev">오늘 복습 ${Math.min(d,15)}문제 풀기</button>`:next?`<button class="btn" id="go">${next.floor} ${next.name} ${got(next)?'이어 하기':'들어가기'}</button>`:'<p>모든 층에 불이 켜졌어요. 글쓰기 연습에서 실무 글을 조립해 보세요.</p>'}<p class="save">${where}</p>${themeUI()}${potato(next?'ok':'joy','hero')}</header>
  <div class="house"><div class="roof"></div><div class="tower"><div class="shaft" aria-hidden="true"><div class="car"><div>${potato('ok')}</div></div></div><ol>${[...FLOORS].reverse().map(f=>{const g=got(f)/steps(f);return`<li><button class="fl ${g==1?'on':''}" data-f="${f.id}"><span class="glow" style="transform:scaleX(${g==1?1:0})"></span><span class="txt"><b>${f.floor} ${f.name}</b><span>${f.topic}</span><span>${g==1?'불 켜짐':g?`${steps(f)}개 중 ${got(f)}개 마침`:`강의 ${f.units.filter(u=>u.g).length}개, 문제 ${f.q.length}개`}</span></span><svg class="room" viewBox="0 0 180 90" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${ART[f.id]}</svg></button></li>`}).join('')}</ol></div><div class="ground" aria-hidden="true">${mine.map((x,i)=>`<div class="walk" style="--t:${26+i*9}s;--d:${-i*13-4}s">${potato('ok','',x[0])}</div>`).join('')}</div><button class="gen" data-go="plant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z" fill="#f2c85b"/></svg><span><b>감자 발전소</b><span data-pct></span></span><i class="cell" aria-hidden="true"><i data-fill></i></i></button></div></div>`);tick();
  at??=next?.id||'docker';place(at);
  on('[data-f]',x=>ride(x.dataset.f));
@@ -403,7 +403,7 @@ const answer=q=>q.t=='v'?`<ol>${q.say.map(x=>`<li>${md(x)}</li>`).join('')}</ol>
 const when=k=>{const d=S.q[k].due;return d<=day()?'오늘':d==day(1)?'내일':`${+d.slice(5,7)}월 ${+d.slice(8)}일`};
 let tab='hard';
 function note(){const all=Object.keys(S.q).filter(k=>QS[k]&&!QS[k].s),d=due(),hard=all.filter(k=>!S.q[k].n),firm=all.filter(k=>S.q[k].n>2),L={hard,due:d,all}[tab];
- const groups=[...FLOORS.map(f=>[f.floor+' '+f.name,L.filter(k=>QS[k].f==f.id)])].filter(g=>g[1].length);
+ const groups=[...FLOORS.map(f=>[f.floor+' '+f.name,L.filter(k=>QS[k].f==f.id)]),['글쓰기 연습',L.filter(k=>QS[k].f=='iv')]].filter(g=>g[1].length);
  shell('note',`<div>${head('복습 노트','틀린 문제는 다음 날, 맞힌 문제는 간격을 늘려 다시 나와요. 세 번 연속으로 맞히면 익힌 문제가 돼요.',`<svg viewBox="0 0 180 90" aria-hidden="true">${ART.index}</svg>`,d.length?`<button class="btn" id="rev">오늘 복습 ${Math.min(d.length,15)}문제 풀기</button>`:'')}
  <div class="page"><div class="big"><div><b>${d.length}</b>오늘 복습</div><div><b>${hard.length}</b>헷갈린 문제</div><div><b>${firm.length}</b>익힌 문제</div></div>
  <section><div class="acts">${[['hard','헷갈린 문제'],['due','오늘 복습'],['all','푼 문제 전체']].map(([k,t])=>`<button data-tab="${k}" class="${k==tab?'sel':''}" aria-pressed="${k==tab}">${t}</button>`).join('')}${tab=='hard'&&hard.length?'<button id="hard">헷갈린 것만 풀기</button>':''}</div>
@@ -413,9 +413,9 @@ function note(){const all=Object.keys(S.q).filter(k=>QS[k]&&!QS[k].s),d=due(),ha
 function iv(){const V=Object.values(QS).filter(q=>q.t=='v'),P=V.filter(q=>q.k!='글'),W=V.filter(q=>q.k=='글');
  const pick=(a,n)=>shuf(a).sort((x,y)=>(S.q[x.id]?S.q[x.id].n+1:0)-(S.q[y.id]?S.q[y.id].n+1:0)).slice(0,n).map(q=>q.id);
  const li=a=>`<ul class="list">${a.map(q=>`<li><button data-v="${q.id}">${md(q.q)}<span>${!S.q[q.id]?'':S.q[q.id].n?'조립함':'헷갈림'}</span></button></li>`).join('')}</ul>`;
- shell('iv',`<div>${head('설명 연습','문장 카드로 답을 조립하면 무가 채점해요. 빼야 할 문장이 섞여 있고, 맞히면 꼬리 질문이 이어져요.',radish.replace('<svg','<svg style="width:120px;margin-bottom:-14px"'),'<button class="btn" id="mock">설명 5문제 시작</button>')}
- <div class="page"><div class="cols"><section><h2>설명 문제 ${P.length}개</h2>${li(P)}</section><section><h2>일하면서 쓰는 글 ${W.length}개</h2><p class="note">장애 알림, PR 설명, AI에게 보낼 요청처럼 자주 쓰는 글이에요. 이해를 돕기 위해 지어낸 상황이에요.</p>${li(W)}<div class="acts"><button id="wr">글 조립 3문제 이어서 풀기</button></div></section></div></div></div>`);
- on('[data-v]',x=>quiz('iv',[x.dataset.v]));$('#mock').onclick=()=>quiz('iv',pick(P,5));$('#wr').onclick=()=>quiz('iv',pick(W,3))}
+ shell('iv',`<div>${head('글쓰기 연습','문장 카드로 글을 조립하면 무가 채점해요. 빼야 할 문장이 섞여 있고, 맞히면 꼬리 질문이 이어져요.',radish.replace('<svg','<svg style="width:120px;margin-bottom:-14px"'),'<button class="btn" id="mock">글 조립 3문제 시작</button>')}
+ <div class="page"><div class="cols"><section><h2>일하면서 쓰는 글 ${W.length}개</h2><p class="note">장애 알림, PR 설명, AI에게 보낼 요청처럼 자주 쓰는 글이에요. 이해를 돕기 위해 지어낸 상황이에요.</p>${li(W)}</section></div></div></div>`);
+ on('[data-v]',x=>quiz('iv',[x.dataset.v]));$('#mock').onclick=()=>quiz('iv',pick(W,3))}
 
 function dex(){const n=DEX.filter(d=>S.have[d[0]]||d[0]=='base').length,r=ripe();
  shell('dex',`<div style="display:grid;grid-template-rows:auto 1fr">${head('감자 도감',`${DEX.length}개 중 ${n}개를 캤어요. 캔 감자를 누르면 내 캐릭터가 돼요.`,potato('joy').replace('<svg','<svg style="width:120px;margin-bottom:-10px"'),r.length?`<button class="btn" id="dig">다 자란 감자 ${r.length}개 캐기</button>`:'')}
@@ -544,7 +544,7 @@ function ask(){view='quiz';if(!run.queue.length)return finish();
 function finish(){view='end';const f=FLOORS.find(x=>x.id==run.from),lit=f&&got(f)==steps(f),u=f&&f.units[run.u],ms=[...new Set(run.miss)],x=f&&plan(f).find(x=>x.n<x.all),nf=lit&&FLOORS.slice(FLOORS.indexOf(f)+1).find(y=>got(y)<steps(y));
  let fix=0;if(run.from=='plant'){fix=Math.max(3000,Math.round(rate()*3600*(ms.length?1:2)));make(fix);S.x.chk=Date.now();save()}if(lit||ms.length==0||u?.m)party();const pots=ripe().length;beep(523,659,784);
  const t=run.from=='iv'?(ms.length?'연습이 끝났어요':'다 맞혔어요'):fix?'점검을 마쳤어요':!f?'오늘 복습을 마쳤어요':lit?`${f.floor} ${f.name}에 불이 켜졌어요`:u?.m?'상황을 해결했어요':'한 단계를 마쳤어요';
- put(`<div id="play">${top(100,`${run.n}/${run.n}`)}<div class="body end">${potato('joy','hop')}<h1>${t}</h1><p>${run.n}개 중 ${run.n-ms.length}개를 한 번에 맞혔고, ${run.pts}점을 모았어요.${ms.length&&!u?.m?' 헷갈린 문제는 내일 복습에 나와요.':''}${run.zap||fix?` 발전소에 전기 ${num((run.zap||0)+fix)}도 보냈어요.`:''}</p><div class="acts">${pots?`<button class="sel" data-p>다 자란 감자 ${pots}개 캐기</button>`:''}${x?`<button class="${pots?'':'sel'}" data-n>다음: ${x.lab?LABS[f.id].title:x.u.n}</button>`:nf?`<button class="sel" data-n>${nf.floor} ${nf.name}${/방$/.test(nf.name)?'으로':'로'} 올라가기</button>`:''}${f&&!lit?'<button data-d>층 안내로</button>':''}${f?'':`<button data-b class="${pots?'':'sel'}">${run.from=='iv'?'돌아가기':fix?'발전소로':'복습 노트로'}</button>`}<button data-h>건물로 돌아가기</button></div></div></div>`);
+ put(`<div id="play">${top(100,`${run.n}/${run.n}`)}<div class="body end">${potato('joy','hop')}<h1>${t}</h1><p>${run.n}개 중 ${run.n-ms.length}개를 한 번에 맞혔고, ${run.pts}점을 모았어요.${ms.length&&!u?.m?' 헷갈린 문제는 내일 복습에 나와요.':''}${run.zap||fix?` 발전소에 전기 ${num((run.zap||0)+fix)}도 보냈어요.`:''}</p><div class="acts">${pots?`<button class="sel" data-p>다 자란 감자 ${pots}개 캐기</button>`:''}${x?`<button class="${pots?'':'sel'}" data-n>다음: ${x.lab?LABS[f.id].title:x.u.n}</button>`:nf?`<button class="sel" data-n>${nf.floor} ${nf.name}${/방$/.test(nf.name)?'으로':'로'} 올라가기</button>`:''}${f&&!lit?'<button data-d>층 안내로</button>':''}${f?'':`<button data-b class="${pots?'':'sel'}">${run.from=='iv'?'글쓰기 연습으로':fix?'발전소로':'복습 노트로'}</button>`}<button data-h>건물로 돌아가기</button></div></div></div>`);
  const back=run.from=='iv'?iv:fix?plant:note;on('[data-home],[data-h]',home);on('[data-b]',back);on('[data-p]',()=>dig());on('[data-d]',()=>enter(f.id));on('[data-n]',()=>x?open(f,x):enter(nf.id))}
 
 addEventListener('keydown',e=>{if(view!='quiz'||e.metaKey||e.ctrlKey||e.altKey)return;if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;const n=+e.key;if(n>0&&n<10){$(`[data-o="${n-1}"]:not(:disabled)`)?.click()}
